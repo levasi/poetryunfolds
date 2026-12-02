@@ -3,7 +3,8 @@
 .reader-settings {
   position: fixed;
   inset-inline: 0;
-  z-index: 65;
+  // Above quick-read (200) so reading settings stay usable while a poem is open.
+  z-index: 210;
   max-height: 70vh;
   overflow-y: auto;
   border-top-left-radius: 1rem;
@@ -16,7 +17,6 @@
 
   @media (min-width: $bp-md) {
     bottom: 0;
-    z-index: 211;
     max-height: 24rem;
     border-radius: 0;
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -164,6 +164,25 @@
 
   &--border {
     border-right: 1px solid ph-rgb(edge-subtle);
+  }
+}
+
+.reader-settings__step-value {
+  display: flex;
+  min-width: 3rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid ph-rgb(edge-subtle);
+  padding-inline: $p-2;
+  font-family: $ph-font-mono;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: ph-rgb(content-secondary);
+  user-select: none;
+
+  @media (min-width: $bp-md) {
+    height: 2.25rem;
   }
 }
 

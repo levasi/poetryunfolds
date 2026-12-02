@@ -94,7 +94,9 @@ const panelEl = ref<HTMLElement | null>(null)
 watchEffect((onCleanup) => {
   if (!open.value) return
   const onEsc = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') close()
+    if (e.key !== 'Escape') return
+    e.preventDefault()
+    close()
   }
   document.addEventListener('keydown', onEsc)
   onCleanup(() => document.removeEventListener('keydown', onEsc))
@@ -108,7 +110,11 @@ watchEffect((onCleanup) => {
       const target = e.target
       if (!(target instanceof Node)) return
       if (panelEl.value?.contains(target)) return
-      if (target instanceof Element && target.closest('[data-reading-settings-toggle]')) return
+      if (!(target instanceof Element)) return
+      // Keep open while using quick-read (or opening it) so both can coexist.
+      if (target.closest('[data-reading-settings-toggle]')) return
+      if (target.closest('[data-quick-read-toggle]')) return
+      if (target.closest('.quick-read')) return
       close()
     }
     document.addEventListener('pointerdown', onPointerDown, true)
@@ -209,6 +215,10 @@ watchEffect((onCleanup) => {
                       aria-hidden="true"
                     />
                   </button>
+                  <span
+                    class="reader-settings__step-value"
+                    aria-live="polite"
+                  >{{ fontSizePx }}px</span>
                   <button
                     type="button"
                     class="reader-settings__step"
@@ -239,6 +249,10 @@ watchEffect((onCleanup) => {
                       aria-hidden="true"
                     />
                   </button>
+                  <span
+                    class="reader-settings__step-value"
+                    aria-live="polite"
+                  >{{ lineHeight.toFixed(2) }}</span>
                   <button
                     type="button"
                     class="reader-settings__step"
@@ -269,6 +283,10 @@ watchEffect((onCleanup) => {
                       aria-hidden="true"
                     />
                   </button>
+                  <span
+                    class="reader-settings__step-value"
+                    aria-live="polite"
+                  >{{ letterSpacingEm.toFixed(3) }}</span>
                   <button
                     type="button"
                     class="reader-settings__step"

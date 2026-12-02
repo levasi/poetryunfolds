@@ -65,10 +65,10 @@
 }
 
 .poetry-card__title {
-  font-family: $ph-font-typewriter;
+  font-family: $ph-font-serif;
   font-weight: 600;
   line-height: 1.375;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.025em;
   color: ph-rgb(content-secondary);
 
   &--list {
@@ -395,12 +395,43 @@
 }
 
 .quick-read__header-main {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0%;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.quick-read__author-avatar-link {
+  flex-shrink: 0;
+  border-radius: $ph-radius-full;
+  transition: box-shadow 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 0 0 2px rgb(var(--color-brand) / 0.35);
+  }
+
+  &:focus-visible {
+    outline: 2px solid ph-rgb(brand);
+    outline-offset: 2px;
+  }
+}
+
+.quick-read__author-avatar {
+  display: block;
+  height: 2.5rem;
+  width: 2.5rem;
+  border-radius: $ph-radius-full;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px ph-rgb(edge-subtle);
+}
+
+.quick-read__header-text {
   min-width: 0;
   flex: 1 1 0%;
 }
 
 .quick-read__title-row {
-  margin-top: $m-1;
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
@@ -428,12 +459,18 @@
 
 .quick-read__author {
   margin-top: $m-1;
+  display: block;
   font-family: $ph-font-sans;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 0.875rem;
   color: ph-rgb(content-secondary);
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: ph-rgb(brand);
+  }
 }
 
 .quick-read__close-row {

@@ -51,8 +51,19 @@ const favorites = computed(() => {
       <DsSkeleton v-for="n in 3" :key="n" :lines="4" />
     </div>
 
-    <div v-else-if="count > 0 && favorites.length" class="favorites-page__grid">
-      <PoetryCard v-for="poem in favorites" :key="poem.id" :poem="poem" :quick-read-list="favorites" />
+    <div
+      v-else-if="count > 0 && favorites.length"
+      class="home-poem-masonry home-poem-masonry--cols-3"
+      role="list"
+    >
+      <div
+        v-for="poem in favorites"
+        :key="poem.id"
+        class="home-poem-masonry-wrap"
+        role="listitem"
+      >
+        <PoetryCard :poem="poem" layout="masonry" :quick-read-list="favorites" />
+      </div>
     </div>
 
     <div v-else-if="count > 0 && !favorites.length" class="favorites-page__missing">

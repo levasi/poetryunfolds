@@ -7,11 +7,11 @@
 }
 
 .poem-text {
-  font-family: $ph-font-typewriter;
+  font-family: $ph-font-serif;
   font-size: 0.9rem;
   line-height: 1.4;
   color: ph-rgb(content);
-  letter-spacing: 0.04em;
+  letter-spacing: -0.025em;
 }
 
 .poem-body,

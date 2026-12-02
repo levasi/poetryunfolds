@@ -4,7 +4,8 @@
   position: fixed;
   inset-inline: 0;
   bottom: 0;
-  z-index: 70;
+  // Above reader-settings (210) / quick-read (200) so settings can be toggled while reading.
+  z-index: 220;
   border-top: 1px solid ph-rgb(edge-subtle);
   background-color: rgb(var(--color-surface-raised) / 0.95);
   padding-top: $p-1;

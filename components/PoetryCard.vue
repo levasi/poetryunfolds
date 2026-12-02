@@ -48,10 +48,11 @@ const moodLabel = computed(() => {
   return labelForTag(m.slug, m.name)
 })
 
-// First 3 lines of poem content for a real poetry preview
+// First 3 lines of poem content; trailing · · · when more remains to read
 const previewLines = computed(() => {
   const lines = props.poem.content.split('\n').filter((l) => l.trim())
-  return lines.slice(0, 3).join('\n')
+  const shown = lines.slice(0, 3).join('\n')
+  return lines.length > 3 ? `${shown}\n· · ·` : shown
 })
 
 const accentColor = computed(() => moodTag.value?.color ?? null)
@@ -70,6 +71,10 @@ const quickReadNavLoading = ref(false)
 
 const readerPoem = computed(() => modalPoem.value ?? props.poem)
 const readerAuthor = computed(() => readerPoem.value.author ?? null)
+const readerAuthorAvatar = computed(() => authorAvatarUrl(readerAuthor.value))
+const readerAuthorHref = computed(() =>
+  readerAuthor.value ? `/authors/${readerAuthor.value.slug}` : null,
+)
 
 const readerPoemHref = computed(() => {
   const p = readerPoem.value
@@ -157,10 +162,14 @@ async function quickReadGoNext() {
   }
 }
 
+const readingSettingsOpen = useState('reading-settings-open', () => false)
+
 watchEffect((onCleanup) => {
   if (!import.meta.client || !quickReadOpen.value) return
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'Escape') {
+      // Settings sits above quick-read; let it consume Escape first.
+      if (readingSettingsOpen.value) return
       closeQuickRead()
       return
     }
@@ -260,6 +269,7 @@ watchEffect((onCleanup) => {
         <div class="poetry-card__action-row">
           <button
             type="button"
+            data-quick-read-toggle
             class="poetry-card__icon-btn"
             :aria-label="t('card.quickRead')"
             :title="t('card.quickRead')"
@@ -370,6 +380,7 @@ watchEffect((onCleanup) => {
             <div class="poetry-card__action-row">
               <button
                 type="button"
+                data-quick-read-toggle
                 class="poetry-card__icon-btn"
                 :aria-label="t('card.quickRead')"
                 :title="t('card.quickRead')"
@@ -431,25 +442,47 @@ watchEffect((onCleanup) => {
         >
           <header class="quick-read__header">
             <div class="quick-read__header-main">
-              <div class="quick-read__title-row">
+              <NuxtLink
+                v-if="readerAuthor && readerAuthorHref"
+                :to="readerAuthorHref"
+                class="quick-read__author-avatar-link"
+                :aria-label="readerAuthor.name"
+                @click="closeQuickRead"
+              >
+                <img
+                  :src="readerAuthorAvatar"
+                  alt=""
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                  class="quick-read__author-avatar"
+                >
+              </NuxtLink>
+              <div class="quick-read__header-text">
+                <div class="quick-read__title-row">
+                  <NuxtLink
+                    :to="readerPoemHref"
+                    class="quick-read__title-link"
+                    @click="closeQuickRead"
+                  >
+                    <h3 class="quick-read__title">
+                      {{ readerPoem.title }}
+                    </h3>
+                  </NuxtLink>
+                  <PoemCarouselIcon
+                    :slug="readerPoem.slug"
+                    size="sm"
+                  />
+                </div>
                 <NuxtLink
-                  :to="readerPoemHref"
-                  class="quick-read__title-link"
+                  v-if="readerAuthor && readerAuthorHref"
+                  :to="readerAuthorHref"
+                  class="quick-read__author"
                   @click="closeQuickRead"
                 >
-                  <h3 class="quick-read__title">
-                    {{ readerPoem.title }}
-                  </h3>
+                  {{ readerAuthor.name }}
                 </NuxtLink>
-                <PoemCarouselIcon
-                  :slug="readerPoem.slug"
-                  size="sm"
-                />
               </div>
-              <p
-                v-if="readerAuthor"
-                class="quick-read__author"
-              >{{ readerAuthor.name }}</p>
             </div>
             <div class="quick-read__close-row">
               <CloseButton
