@@ -60,13 +60,13 @@ poetry-unfolds/
 
 | Route | File | Description |
 |-------|------|-------------|
-| `/` | `pages/index.vue` | Homepage: hero, featured, recent, mood/theme browsing |
-| `/poems` | `pages/poems/index.vue` | Poems grid/list with filters + search |
-| `/poems/[slug]` | `pages/poems/[slug].vue` | Poem reader + insight panel + related poems |
-| `/authors` | `pages/authors/index.vue` | Authors list with search |
+| `/` | `pages/index.vue` | Homepage: hero, random poem, most saved, authors spotlight |
+| `/descopera` | `pages/descopera/index.vue` | Discover feed (for you / newest / staff), authors rail, search |
+| `/poems` | `pages/poems/index.vue` | 301 stub → `/descopera` (bookmark compatibility) |
+| `/poems/[slug]` | `pages/poems/[slug].vue` | Poem reader (redirects toward author + poem when possible) |
+| `/authors` | `pages/authors/index.vue` | 301 stub → `/descopera` (bookmark compatibility) |
 | `/authors/[slug]` | `pages/authors/[slug].vue` | Author profile: bio, bibliography, poems |
 | `/search` | `pages/search.vue` | Global search (client-side fuse.js) |
-| `/daily` | `pages/daily.vue` | Poem of the day |
 | `/favorites` | `pages/favorites.vue` | Saved poems (local + server sync) |
 | `/login` | `pages/login.vue` | User login |
 | `/signup` | `pages/signup.vue` | User registration |
@@ -91,7 +91,6 @@ poetry-unfolds/
 |--------|------|------|-------------|
 | GET | `/api/poems` | — | List with filters: `page`, `limit`, `author`, `tag`, `source`, `featured`, `search`, `excludeSlug` |
 | GET | `/api/poems/[slug]` | — | Single poem + navigation (cached 45s SWR) |
-| GET | `/api/poems/daily` | — | Poem of the day |
 | GET | `/api/poems/random` | — | Random poem (optional `author` param) |
 | GET | `/api/poems/by-ids` | — | Batch fetch by comma-separated IDs (order preserved) |
 | GET | `/api/poems/[slug]/insight` | — | Claude AI literary insight (cached 24h) |
@@ -104,7 +103,6 @@ poetry-unfolds/
 |--------|------|------|-------------|
 | GET | `/api/authors` | — | List with search |
 | GET | `/api/authors/[slug]` | — | Profile + works + paginated poems |
-| GET | `/api/authors/random` | — | Random author |
 | POST | `/api/authors` | admin JWT | Create |
 | PUT | `/api/authors/[slug]` | admin JWT | Update |
 | DELETE | `/api/authors/[slug]` | admin JWT | Delete (cascades poems) |
@@ -143,10 +141,8 @@ poetry-unfolds/
 | `PoetryViewer.vue` | Full poem reader: body, actions bar (save, share, stanza view), slide mode |
 | `ReaderSettingsPanel.vue` | Theme/font/size/spacing settings sheet (header + mobile tab bar) |
 | `PoemTitle.vue` | Reusable title with carousel icon link, `variant` prop |
-| `AuthorCard.vue` | Author preview: portrait, poem count, bio excerpt |
-| `Dice3D.vue` | 3D animated dice for homepage random poem |
+| `HomeHeroPoem.vue` | Homepage random poem under hero (reader prefs, favorite, share) |
 | `FavoritesFlash.vue` | Toast notification for favorite add/remove |
-| `FilterPanel.vue` | Mood/theme/source/language filter sidebar (URL-synced) |
 | `TagBadge.vue` | Clickable tag pill (mood/theme, styled by category) |
 | `PaginationNav.vue` | Page navigation |
 | `PoemCarouselIcon.vue` | Icon linking to carousel generator with `?slug=` pre-loaded |
@@ -159,8 +155,7 @@ poetry-unfolds/
 |-----------|---------|
 | `useAuth.ts` | User session: login, register, logout, `isLoggedIn` |
 | `useFavorites.ts` | Toggle, clear, sync server↔local, shared state |
-| `usePoems.ts` | Fetch + paginate poems, `useDailyPoem`, `usePoem`, random |
-| `useFilters.ts` | URL-synced filter state (author, tag, source, search, page) |
+| `usePoems.ts` | Poem types + `fetchRandomPoem` |
 | `useSearch.ts` | Debounced full-text search |
 | `useColorScheme.ts` | Color scheme state (paper/ink/sepia/qi), DOM + localStorage |
 | `useReaderPreferences.ts` | Font/size/line-height/letter-spacing, account sync or localStorage |

@@ -26,9 +26,9 @@
 | Poem reader (14 fonts, size, line height, letter spacing) | ✅ | Prefs synced to account or localStorage |
 | Stanza view (slide-by-slide with keyboard nav) | ✅ | Keyboard ← → + Esc |
 | Reading progress bar | ✅ | Fixed top bar |
-| Daily poem page | ✅ | `/daily` |
+| Daily poem page | ❌ removed | Was `/daily`; homepage random poem covers discovery |
 | Favorites (local + server sync on login) | ✅ | `useFavorites.ts` |
-| Authors directory + profiles | ✅ | Bio, bibliography, pagination |
+| Authors directory + profiles | ✅ | Profiles at `/authors/:slug`; list redirects to `/descopera` |
 | Global search (fuse.js client-side) | ✅ | Debounced, counts |
 | Instagram carousel generator | ✅ | 4 themes, 13 fonts, PNG/ZIP export |
 | AI-generated poems | ❌ removed | Source type removed from UI, admin forms, filters, and cards |
@@ -56,7 +56,7 @@
 - `og:image` dynamic generation (currently uses author portrait)
 - `hreflang` alternates for ro/en pages
 - JSON-LD structured data (Poem + Person schemas)
-- Daily poem archive (`/daily/archive`)
+- Optional daily poem archive (reintroduce `/daily` + `/daily/archive`)
 
 ---
 
@@ -82,7 +82,7 @@
 - `carousel-generator.vue` is 43KB — needs splitting (see Architecture section)
 - Empty favorites state: "Discover poems →" is weak; should show 3 inline featured poem cards
 - No "active filter" indicator in the page header when filters are applied
-- FilterPanel lacks counts per tag ("Melancholy (47)")
+- Discover filters lack counts per tag ("Melancholy (47)")
 
 **GSAP opportunities:**
 - Stanza view transitions: spring physics on slide change
@@ -105,7 +105,7 @@
 **Viral loops to build:**
 - Shareable favorites: `/favorites/[username]` public page
 - Copy-poem-as-image button (for WhatsApp sharing)
-- "Daily poem" email capture at `/daily` page
+- "Daily poem" email capture (needs a daily surface again)
 
 ### Technical Debt
 
@@ -135,8 +135,8 @@
 - [ ] Server-side full-text search endpoint (`/api/search?q=` using Postgres `ILIKE` or `pg_trgm`)
 - [ ] Shareable favorites page (`/favorites/[username]`, add `isPublic` to User model)
 - [ ] `/write` save drafts to server (new `Draft` model + Pinia sync)
-- [ ] Daily poem archive (`/daily/archive` — last 30 days)
-- [ ] Tag counts in FilterPanel (already returned from `/api/tags`)
+- [ ] Reintroduce daily poem + archive (`/daily`, `/daily/archive` — last 30 days)
+- [ ] Tag counts on discover filters (already returned from `/api/tags`)
 - [ ] hreflang alternates + JSON-LD structured data
 
 ### 🚀 Long-term (1–3 months)
