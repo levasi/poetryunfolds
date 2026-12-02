@@ -1080,7 +1080,11 @@ function onTouchEnd(e: TouchEvent) {
 </script>
 
 <template>
-  <div class="carousel-page" :class="CAROUSEL_MOBILE_CLEARANCE">
+  <div
+    class="carousel-page"
+    :class="CAROUSEL_MOBILE_CLEARANCE"
+    :style="{ '--carousel-poem-font': carouselFontFamily }"
+  >
     <!-- Tools bar: poem source + save/export actions -->
     <div class="carousel-page__toolbar" aria-label="Instrumente post Instagram">
       <div class="carousel-page__toolbar-row">
@@ -1215,7 +1219,7 @@ function onTouchEnd(e: TouchEvent) {
             <p v-if="poemWrittenYear.trim()" class="carousel-page__poem-readonly-meta">
               {{ t('viewer.writtenInYear', { year: poemWrittenYear.trim() }) }}
             </p>
-            <pre class="carousel-page__poem-readonly-body poem-text">{{ poemText }}</pre>
+            <pre class="carousel-page__poem-readonly-body">{{ poemText }}</pre>
           </div>
         </section>
       </div>

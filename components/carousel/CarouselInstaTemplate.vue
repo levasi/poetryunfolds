@@ -502,8 +502,9 @@ const canvasStyle = computed(() => ({
   height: `${props.canvasHeight}px`,
   padding: '56px',
   boxSizing: 'border-box' as const,
-  fontFamily: props.fontFamily,
   ...tok.value.rootStyle,
+  // Keep last so theme backgrounds never override the shared slide typeface.
+  fontFamily: props.fontFamily,
 }))
 </script>
 
