@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "cleanup-code-audit": {
+      "commit": "1ada95116493fb8ddbcde4ba74d5cae9cc217bce",
+      "computedHash": "1c69133273187c0ad272c5471a2b5046f32dd9cd8e8eae1a4c17562be3f06183",
+      "skillPath": "skills/cleanup-code-audit/SKILL.md",
+      "source": "levasi/webskills",
+      "sourceType": "github"
+    },
+    "commit-batch-feature": {
+      "commit": "1ada95116493fb8ddbcde4ba74d5cae9cc217bce",
+      "computedHash": "832678148c24d153dd7d9af20eeebee02e47c81c7039b75937485b5e07e6d48e",
+      "skillPath": "skills/commit-batch-feature/SKILL.md",
+      "source": "levasi/webskills",
+      "sourceType": "github"
+    },
+    "design-ux-audit": {
+      "commit": "1ada95116493fb8ddbcde4ba74d5cae9cc217bce",
+      "computedHash": "7d0ad3f1e38ccafa2c03bad457a34757336ef8a7f9059aacfc792c92e96e63d7",
+      "skillPath": "skills/design-ux-audit/SKILL.md",
+      "source": "levasi/webskills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
