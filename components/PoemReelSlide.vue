@@ -4,6 +4,7 @@ import { Icon } from '@iconify/vue'
 import type { Poem } from '~/composables/usePoems'
 import { useFavorites } from '~/composables/useFavorites'
 import { authorAvatarUrl } from '~/utils/authorAvatar'
+import { shareOrCopyUrl } from '~/utils/shareUrl'
 
 const props = defineProps<{
   poem: Poem
@@ -127,15 +128,8 @@ async function sharePoem() {
     ? poemHref.value
     : `${poemHref.value.path}?poem=${poemHref.value.query.poem}`
   const url = `${window.location.origin}${path}`
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: props.poem.title, url })
-      return
-    } catch {
-      // cancelled — fall through
-    }
-  }
-  await navigator.clipboard.writeText(url)
+  const result = await shareOrCopyUrl({ title: props.poem.title, url })
+  if (result !== 'copied') return
   copied.value = true
   setTimeout(() => {
     copied.value = false

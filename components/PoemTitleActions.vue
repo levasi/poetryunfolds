@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
 import { useFavorites } from '~/composables/useFavorites'
+import { shareOrCopyUrl } from '~/utils/shareUrl'
 
 const { t } = useI18n()
 const { toggle, isFavorite } = useFavorites()
@@ -20,24 +21,21 @@ const props = withDefaults(
 const liked = computed(() => (props.poemId ? isFavorite(props.poemId) : false))
 const showActions = computed(() => Boolean(props.poemId || props.showCarousel))
 const copied = ref(false)
+let copiedTimer: ReturnType<typeof setTimeout> | null = null
 
 async function sharePoem() {
-  if (!import.meta.client) return
-  const url = window.location.href
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: props.title, url })
-      return
-    } catch {
-      // cancelled — fall through
-    }
-  }
-  await navigator.clipboard.writeText(url)
+  const result = await shareOrCopyUrl({ title: props.title, url: window.location.href })
+  if (result !== 'copied') return
   copied.value = true
-  window.setTimeout(() => {
+  if (copiedTimer) clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => {
     copied.value = false
   }, 2000)
 }
+
+onUnmounted(() => {
+  if (copiedTimer) clearTimeout(copiedTimer)
+})
 </script>
 
 <template>

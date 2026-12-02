@@ -5,6 +5,7 @@ import { useFavorites } from '~/composables/useFavorites'
 import { parseStrictPoemWrittenYear } from '~/utils/carouselWrittenIn'
 import { getFetchErrorDataCode, getFetchErrorMessage, getFetchErrorStatus } from '~/utils/fetchApiError'
 import { READER_MOBILE_CLEARANCE } from '~/utils/pageShell'
+import { shareOrCopyUrl } from '~/utils/shareUrl'
 
 const { t } = useI18n()
 
@@ -203,16 +204,11 @@ onMounted(() => {
 const copied = ref(false)
 
 async function sharePoem() {
-  const url = window.location.href
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: props.poem.title, url })
-    } catch {
-      // User cancelled or share failed — fall through to copy
-    }
-    return
-  }
-  await navigator.clipboard.writeText(url)
+  const result = await shareOrCopyUrl({
+    title: props.poem.title,
+    url: window.location.href,
+  })
+  if (result !== 'copied') return
   copied.value = true
   setTimeout(() => { copied.value = false }, 2000)
 }

@@ -3,6 +3,7 @@ import { Icon } from '@iconify/vue'
 import type { Poem } from '~/composables/usePoems'
 import { authorAvatarUrl } from '~/utils/authorAvatar'
 import { useFavorites } from '~/composables/useFavorites'
+import { copyTextToClipboard } from '~/utils/shareUrl'
 
 const props = defineProps<{
   poem: Poem
@@ -62,16 +63,13 @@ function onShareKeydown(event: KeyboardEvent) {
 }
 
 async function copyShareLink() {
-  try {
-    await navigator.clipboard.writeText(shareUrl.value)
-    copied.value = true
-    if (copiedTimer) clearTimeout(copiedTimer)
-    copiedTimer = setTimeout(() => {
-      copied.value = false
-    }, 2000)
-  } catch {
-    // Clipboard may be unavailable; leave button state unchanged.
-  }
+  const ok = await copyTextToClipboard(shareUrl.value)
+  if (!ok) return
+  copied.value = true
+  if (copiedTimer) clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => {
+    copied.value = false
+  }, 2000)
 }
 
 watch(shareOpen, (isOpen) => {
