@@ -41,8 +41,7 @@ useHead({ title: 'Reading & discovery — Poetry Unfolds documentation' })
     <h2>Key components</h2>
     <ul>
       <li><code>PoetryCard</code>, <code>PoemTitle</code>, <code>TagBadge</code></li>
-      <li><code>SearchBar</code>, <code>FilterPanel</code></li>
-      <li><code>HomeAuthorsColumn</code></li>
+      <li><code>SearchBar</code>, <code>HomeAuthorsColumn</code></li>
     </ul>
   </DocsProse></div>
 </template>

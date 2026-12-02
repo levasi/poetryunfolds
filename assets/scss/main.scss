@@ -19,14 +19,12 @@
 @use 'components/app-footer';
 @use 'components/app-logo';
 @use 'components/auth';
-@use 'components/author-card';
 @use 'components/carousel' as cmp-carousel;
 @use 'components/close-button';
 @use 'components/color-scheme';
 @use 'components/docs' as cmp-docs;
 @use 'components/ds-sheet';
 @use 'components/favorites-flash';
-@use 'components/filter-panel';
 @use 'components/home-authors';
 @use 'components/language-switch';
 @use 'components/page-loading';
