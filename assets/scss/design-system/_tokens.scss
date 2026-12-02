@@ -1,8 +1,9 @@
 // Semantic color helpers — RGB triplets from color-schemes.css
 @function ph-rgb($name, $alpha: 1) {
-  @if $alpha == 1 {
+  @if $alpha ==1 {
     @return rgb(var(--color-#{$name}));
   }
+
   @return rgb(var(--color-#{$name}) / #{$alpha});
 }
 
@@ -50,8 +51,21 @@ $ph-space-14: 3.5rem;
 $ph-space-16: 4rem;
 $ph-space-22: 5.5rem;
 
-/** Default UI glyph size (Iconify / SVG icons in buttons, nav, forms). */
-$ph-icon-size: 1rem;
+/** Icon glyph sizes (Iconify / SVG icons in buttons, nav, forms). */
+$ph-icon-size-sm: 0.875rem;
+$ph-icon-size-md: 1rem;
+$ph-icon-size-lg: 1.25rem;
+$ph-icon-size-xl: 1.5rem;
+$ph-icon-size-2xl: 1.75rem;
+$ph-icon-size-3xl: 2rem;
+$ph-icon-size-4xl: 2.25rem;
+$ph-icon-size-5xl: 2.5rem;
+$ph-icon-size-6xl: 2.75rem;
+$ph-icon-size-7xl: 3rem;
+$ph-icon-size-8xl: 3.25rem;
+
+/** Default UI glyph size — alias of `$ph-icon-size-md`. */
+$ph-icon-size: $ph-icon-size-md;
 
 @mixin ph-icon($size: $ph-icon-size) {
   width: $size;
