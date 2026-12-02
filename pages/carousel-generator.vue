@@ -8,14 +8,13 @@ import {
   CAROUSEL_THEME_IDS,
   CAROUSEL_LINES_PER_BODY_SLIDE,
   DEFAULT_CAROUSEL_ASPECT_RATIO_ID,
-  elementToPngBlob,
-  blobsToZipDownload,
   fontScaleForBody,
   fontScaleForTitle,
   formatAuthorLifespan,
   getCarouselAspectRatio,
-  slideFilename,
 } from '~/composables/useCarouselGenerator'
+import { exportCarouselSlidesZip } from '~/composables/useCarouselExport'
+import { copyTextToClipboard } from '~/utils/shareUrl'
 import type { Poem } from '~/composables/usePoems'
 import type { ReaderFontKey } from '~/composables/useReaderPreferences'
 import { READER_FONT_STACKS } from '~/composables/useReaderPreferences'
@@ -850,21 +849,14 @@ async function exportZip() {
     return
   }
   exporting.value = true
-  const n = slideModels.value.length
-  const files: Array<{ name: string; blob: Blob }> = []
   try {
-    for (let i = 0; i < n; i++) {
-      exportIndex.value = i
-      await nextTick()
-      await new Promise<void>((r) => requestAnimationFrame(() => r()))
-      await document.fonts.ready
-      const el = getCaptureRoot()
-      if (!el) throw new Error('capture root')
-      const blob = await elementToPngBlob(el, { scale: 2, ...exportCanvasSize.value })
-      files.push({ name: slideFilename(title.value, i), blob })
-    }
-    const zipName = `${title.value.replace(/\s+/g, '-').slice(0, 40) || 'poem'}-insta-post.zip`
-    await blobsToZipDownload(files, zipName)
+    await exportCarouselSlidesZip({
+      title: title.value,
+      slideCount: slideModels.value.length,
+      canvasSize: exportCanvasSize.value,
+      getCaptureRoot,
+      setExportIndex: (i) => { exportIndex.value = i },
+    })
   } catch (e) {
     console.error(e)
     alert(t('carousel.exportError'))
@@ -883,7 +875,7 @@ const captionText = computed(() =>
 )
 
 function copyCaption() {
-  void navigator.clipboard.writeText(captionText.value)
+  void copyTextToClipboard(captionText.value)
 }
 
 async function loadFromSavedInstaPost(id: string) {

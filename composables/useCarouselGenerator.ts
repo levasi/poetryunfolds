@@ -69,11 +69,6 @@ export function getCarouselAspectRatio(id: CarouselAspectRatioId): CarouselAspec
   return CAROUSEL_ASPECT_RATIOS.find((r) => r.id === id) ?? CAROUSEL_ASPECT_RATIOS[0]!
 }
 
-/** @deprecated Use CAROUSEL_WIDTH — kept for older imports */
-export const CAROUSEL_SIZE = CAROUSEL_WIDTH
-
-export const CAROUSEL_SAFE_PADDING = 56
-
 /** Golden ratio φ — carousel cover typography and vertical rhythm. */
 export const PHI = 1.618033988749895
 
