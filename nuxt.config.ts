@@ -312,7 +312,6 @@ export default defineNuxtConfig({
     '/api/poems/by-ids': { headers: { 'cache-control': 'private, no-store' } },
     '/api/poems/**': { headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' } },
     '/api/authors': { headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' } },
-    '/api/authors/random': { headers: { 'cache-control': 'private, no-store' } },
     '/api/authors/**': { headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' } },
     '/admin/aspect': { redirect: { to: '/admin/setari', statusCode: 301 } },
   },

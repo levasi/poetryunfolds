@@ -19,7 +19,6 @@ export const apiRouteGroups: ApiRouteGroup[] = [
       { method: 'GET', path: '/api/home', summary: 'Homepage payload (featured, authors, tags)', auth: 'public' },
       { method: 'GET', path: '/api/home/for-you', summary: 'Personalized recommendations for authenticated users', auth: 'user' },
       { method: 'GET', path: '/api/poems/random', summary: 'Random poem', auth: 'public' },
-      { method: 'GET', path: '/api/authors/random', summary: 'Random author', auth: 'public' },
     ],
   },
   {
