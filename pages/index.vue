@@ -68,21 +68,23 @@ const showFavoritesSection = computed(() => homeFavorites.value.length > 0)
 const { query: searchQuery, results: searchResults, loading: searchLoading, error: searchError, searched, clear: clearSearch } = useSearch()
 const showSearchResults = computed(() => searched.value || searchLoading.value)
 
+const { data: heroPoem } = await useFetch<Poem>('/api/poems/random', {
+  key: 'home-hero-random-poem',
+})
+
 const randomLoading = ref(false)
 
-async function openRandomPoem() {
+async function loadRandomPoem() {
   if (randomLoading.value) return
   randomLoading.value = true
   try {
-    const poem = await $fetch<Poem>('/api/poems/random')
-    const authorSlug = poem.author?.slug
-    if (authorSlug) {
-      await navigateTo({ path: `/authors/${authorSlug}`, query: { poem: poem.slug } })
-    } else {
-      await navigateTo(`/poems/${poem.slug}`)
+    let poem = await fetchRandomPoem()
+    if (heroPoem.value?.id && poem.id === heroPoem.value.id) {
+      poem = await fetchRandomPoem()
     }
+    heroPoem.value = poem
   } catch {
-    await navigateTo('/descopera')
+    // Keep the current poem visible if the refresh fails.
   } finally {
     randomLoading.value = false
   }
@@ -119,7 +121,7 @@ async function openRandomPoem() {
                 {{ t('home.explorePoems') }}
               </NuxtLink>
               <button type="button" class="ds-btn-secondary home-page__cta" :disabled="randomLoading"
-                :aria-busy="randomLoading" @click="openRandomPoem">
+                :aria-busy="randomLoading" @click="loadRandomPoem">
                 <span v-if="randomLoading" class="home-page__spinner" aria-hidden="true" />
                 <Icon
                   v-else
@@ -139,7 +141,7 @@ async function openRandomPoem() {
               {{ t('home.explorePoems') }}
             </NuxtLink>
             <button type="button" class="ds-btn-secondary home-page__cta-mobile-btn"
-              :disabled="randomLoading" :aria-busy="randomLoading" @click="openRandomPoem">
+              :disabled="randomLoading" :aria-busy="randomLoading" @click="loadRandomPoem">
               <span v-if="randomLoading" class="home-page__spinner" aria-hidden="true" />
               <Icon
                 v-else
@@ -169,6 +171,11 @@ async function openRandomPoem() {
           {{ t('home.subtitle') }}
         </p>
       </div>
+      <HomeHeroPoem
+        v-if="heroPoem"
+        :poem="heroPoem"
+        :loading="randomLoading"
+      />
       <div class="ds-masthead-rule home-page__masthead-rule" />
     </section>
 

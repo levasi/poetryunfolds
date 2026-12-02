@@ -229,6 +229,197 @@
   object-fit: cover;
 }
 
+.home-page__hero-poem {
+  min-width: 0;
+  margin-inline: $p-4;
+  margin-top: $m-8;
+  text-align: center;
+  transition: opacity 0.2s ease;
+
+  @media (min-width: $bp-md) {
+    margin-inline: $p-8;
+  }
+
+  @media (min-width: $bp-lg) {
+    margin-inline: auto;
+    margin-top: $m-10;
+    max-width: 36rem;
+  }
+
+  &--loading {
+    opacity: 0.55;
+  }
+}
+
+.home-page__hero-poem-title {
+  margin-top: $m-2;
+  font-family: $ph-font-serif;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: ph-rgb(content);
+}
+
+.home-page__hero-poem-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: ph-rgb(brand);
+  }
+}
+
+.home-page__hero-poem-poet {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: $m-4;
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover {
+    .home-page__hero-poem-author {
+      color: ph-rgb(brand);
+    }
+  }
+}
+
+.home-page__hero-poem-avatar {
+  height: 3.5rem;
+  width: 3.5rem;
+  border-radius: $ph-radius-full;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px ph-rgb(edge-subtle);
+}
+
+.home-page__hero-poem-author {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: ph-rgb(content-muted);
+  transition: color 0.15s ease;
+}
+
+.home-page__hero-poem-body {
+  margin-inline: auto;
+  margin-top: $m-6;
+  max-width: 36rem;
+  text-align: left;
+}
+
+.home-page__hero-poem-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: $m-6;
+}
+
+.home-page__hero-poem-action {
+  border-radius: $ph-radius-md;
+  padding: $p-2;
+  color: ph-rgb(content-hint);
+  transition: color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    background-color: ph-rgb(brand-tint);
+    color: ph-rgb(brand);
+  }
+
+  &--liked {
+    color: ph-rgb(brand);
+    background-color: ph-rgb(brand-tint);
+  }
+}
+
+.home-page__hero-poem-action-icon {
+  @include ph-icon;
+}
+
+.home-page__hero-share-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $p-4;
+}
+
+.home-page__hero-share-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background-color: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(2px);
+  cursor: pointer;
+}
+
+.home-page__hero-share-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 22rem;
+  border-radius: $ph-radius-xl;
+  border: 1px solid ph-rgb(edge-subtle);
+  background-color: ph-rgb(surface-raised);
+  padding: $p-4;
+  box-shadow:
+    0 25px 50px -12px rgb(0 0 0 / 0.25),
+    0 0 0 1px rgb(0 0 0 / 0.05);
+}
+
+.home-page__hero-share-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: $m-4;
+}
+
+.home-page__hero-share-title {
+  font-family: $ph-font-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: ph-rgb(content);
+}
+
+.home-page__hero-share-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.home-page__hero-share-input {
+  min-width: 0;
+  flex: 1;
+}
+
+.home-page__hero-share-copy {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  border-radius: $ph-radius-md;
+  border: 1px solid ph-rgb(edge-subtle);
+  background-color: ph-rgb(surface-subtle);
+  color: ph-rgb(content-secondary);
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    border-color: ph-rgb(edge);
+    background-color: ph-rgb(brand-tint);
+    color: ph-rgb(brand);
+  }
+}
+
+.home-page__hero-share-copy-icon {
+  @include ph-icon;
+}
+
 .home-page__mobile-copy {
   padding-inline: $p-4;
   text-align: center;
