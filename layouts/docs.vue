@@ -19,7 +19,7 @@ watch(() => route.path, () => {
       <aside class="docs-layout__sidebar">
         <div class="docs-layout__brand">
           <NuxtLink to="/docs" class="docs-layout__brand-link">
-            <p class="docs-layout__brand-title">Documentație</p>
+            <p class="docs-layout__brand-title">Documentation</p>
             <p class="docs-layout__brand-subtitle">Poetry Unfolds — stack, API, features</p>
           </NuxtLink>
         </div>
@@ -30,7 +30,7 @@ watch(() => route.path, () => {
 
         <div class="docs-layout__sidebar-footer">
           <NuxtLink to="/" class="docs-layout__back-link">
-            ← Înapoi la aplicație
+            ← Back to app
           </NuxtLink>
         </div>
       </aside>
@@ -56,7 +56,7 @@ watch(() => route.path, () => {
       </main>
     </div>
 
-    <DsSheet v-model:open="mobileNavOpen" title="Documentație" id-prefix="docs-nav">
+    <DsSheet v-model:open="mobileNavOpen" title="Documentation" id-prefix="docs-nav">
       <DocsSidebarNav :on-navigate="() => { mobileNavOpen = false }" />
     </DsSheet>
   </div>

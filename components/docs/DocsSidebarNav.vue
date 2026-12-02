@@ -13,7 +13,7 @@ const activeSection = computed(() => docsTabForPath(route.path))
 <template>
   <nav
     class="docs-sidebar-nav"
-    aria-label="Documentație"
+    aria-label="Documentation"
   >
     <div
       v-for="group in docsTabGroups"

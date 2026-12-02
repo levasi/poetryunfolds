@@ -2,24 +2,24 @@
 import { apiRouteGroups } from '~/utils/docsApiRoutes'
 
 definePageMeta({ layout: 'docs' })
-useHead({ title: 'API — Documentație Poetry Unfolds' })
+useHead({ title: 'API — Poetry Unfolds documentation' })
 </script>
 
 <template>
   <div class="docs-page"><DocsProse>
     <span class="docs-eyebrow">API</span>
-    <h1>Rute API</h1>
+    <h1>API routes</h1>
     <p class="lead">
-      Toate endpoint-urile Nitro sunt file-based în <code>server/api/</code>. Convenția de nume determină metoda HTTP
-      și parametrul din path (<code>[slug]</code>, <code>[id]</code>).
+      All Nitro endpoints are file-based under <code>server/api/</code>. Naming conventions set the HTTP method
+      and path params (<code>[slug]</code>, <code>[id]</code>).
     </p>
 
-    <h2>Convenții</h2>
+    <h2>Conventions</h2>
     <ul>
       <li><code>*.get.ts</code> → GET, <code>*.post.ts</code> → POST, <code>*.put.ts</code> → PUT, etc.</li>
-      <li>Parametri dinamici: foldere <code>[slug]</code>, <code>[id]</code></li>
-      <li>Răspunsuri JSON; erori via <code>createError({ statusCode, message })</code></li>
-      <li>Auth: cookie JWT — niveluri public / user / staff / admin</li>
+      <li>Dynamic params: <code>[slug]</code>, <code>[id]</code> folders</li>
+      <li>JSON responses; errors via <code>createError({ statusCode, message })</code></li>
+      <li>Auth: JWT cookie — public / user / staff / admin levels</li>
     </ul>
 
     <DocsApiTable :groups="apiRouteGroups" />

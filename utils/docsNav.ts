@@ -15,7 +15,7 @@ export const docsTabGroups: DocsTabGroup[] = [
     id: 'start',
     label: 'Start',
     items: [
-      { label: 'Prezentare generală', to: '/docs', description: 'Arhitectură și fluxuri principale' },
+      { label: 'Overview', to: '/docs', description: 'Architecture and main flows' },
     ],
   },
   {
@@ -23,8 +23,8 @@ export const docsTabGroups: DocsTabGroup[] = [
     label: 'Stack',
     items: [
       { label: 'Frontend', to: '/docs/stack/frontend', description: 'Nuxt, Vue, Tailwind, Pinia' },
-      { label: 'Backend', to: '/docs/stack/backend', description: 'Nitro, auth, validare' },
-      { label: 'Bază de date', to: '/docs/stack/database', description: 'PostgreSQL, Prisma' },
+      { label: 'Backend', to: '/docs/stack/backend', description: 'Nitro, auth, validation' },
+      { label: 'Database', to: '/docs/stack/database', description: 'PostgreSQL, Prisma' },
       { label: 'Deployment', to: '/docs/stack/deployment', description: 'Vercel, env, CI' },
     ],
   },
@@ -32,17 +32,17 @@ export const docsTabGroups: DocsTabGroup[] = [
     id: 'api',
     label: 'API',
     items: [
-      { label: 'Rute API', to: '/docs/api', description: 'Toate endpoint-urile Nitro' },
+      { label: 'API routes', to: '/docs/api', description: 'All Nitro endpoints' },
     ],
   },
   {
     id: 'features',
     label: 'Features',
     items: [
-      { label: 'Citire & descoperire', to: '/docs/features/reading' },
-      { label: 'Scrie (Write)', to: '/docs/features/write' },
-      { label: 'Carousel Instagram', to: '/docs/features/carousel' },
-      { label: 'Cont & autentificare', to: '/docs/features/account' },
+      { label: 'Reading & discovery', to: '/docs/features/reading' },
+      { label: 'Write', to: '/docs/features/write' },
+      { label: 'Instagram carousel', to: '/docs/features/carousel' },
+      { label: 'Account & auth', to: '/docs/features/account' },
       { label: 'Admin', to: '/docs/features/admin' },
     ],
   },
@@ -51,7 +51,7 @@ export const docsTabGroups: DocsTabGroup[] = [
     label: 'Dev',
     items: [
       { label: 'Storybook', to: '/docs/development/storybook' },
-      { label: 'Testare', to: '/docs/development/testing' },
+      { label: 'Testing', to: '/docs/development/testing' },
       { label: 'Design system', to: '/docs/development/design-system' },
     ],
   },

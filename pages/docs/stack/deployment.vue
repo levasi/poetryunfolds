@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'docs' })
-useHead({ title: 'Deployment — Documentație Poetry Unfolds' })
+useHead({ title: 'Deployment — Poetry Unfolds documentation' })
 </script>
 
 <template>
@@ -8,32 +8,32 @@ useHead({ title: 'Deployment — Documentație Poetry Unfolds' })
     <span class="docs-eyebrow">Stack</span>
     <h1>Deployment</h1>
     <p class="lead">
-      Poetry Unfolds este configurat pentru deploy pe <strong>Vercel</strong> cu funcții serverless Nitro și PostgreSQL extern.
+      Poetry Unfolds is configured for deploy on <strong>Vercel</strong> with Nitro serverless functions and external PostgreSQL.
     </p>
 
     <h2>Vercel</h2>
     <ul>
-      <li>Preset Nitro: <code>vercel</code> în <code>nuxt.config.ts</code></li>
+      <li>Nitro preset: <code>vercel</code> in <code>nuxt.config.ts</code></li>
       <li>Build: <code>prisma generate && nuxt build</code></li>
       <li>Node engines: <code>^20.19.0 || >=22.12.0</code></li>
       <li>CLI helpers: <code>npm run vercel:link</code>, <code>npm run env:pull:prod</code></li>
     </ul>
 
-    <h2>Variabile de mediu</h2>
+    <h2>Environment variables</h2>
     <table>
       <thead>
         <tr>
-          <th>Variabilă</th>
-          <th>Scop</th>
+          <th>Variable</th>
+          <th>Purpose</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td><code>DATABASE_URL</code></td><td>Conexiune PostgreSQL</td></tr>
-        <tr><td><code>JWT_SECRET</code></td><td>Semnare token sesiune</td></tr>
-        <tr><td><code>NUXT_PUBLIC_APP_URL</code></td><td>URL public aplicație</td></tr>
-        <tr><td><code>NUXT_OAUTH_GOOGLE_*</code></td><td>OAuth Google</td></tr>
-        <tr><td><code>ANTHROPIC_API_KEY</code></td><td>Enrichment AI opțional</td></tr>
-        <tr><td><code>ADMIN_EMAIL / ADMIN_PASSWORD</code></td><td>Seed admin inițial</td></tr>
+        <tr><td><code>DATABASE_URL</code></td><td>PostgreSQL connection</td></tr>
+        <tr><td><code>JWT_SECRET</code></td><td>Session token signing</td></tr>
+        <tr><td><code>NUXT_PUBLIC_APP_URL</code></td><td>Public app URL</td></tr>
+        <tr><td><code>NUXT_OAUTH_GOOGLE_*</code></td><td>Google OAuth</td></tr>
+        <tr><td><code>ANTHROPIC_API_KEY</code></td><td>Optional AI enrichment</td></tr>
+        <tr><td><code>ADMIN_EMAIL / ADMIN_PASSWORD</code></td><td>Initial admin seed</td></tr>
       </tbody>
     </table>
 
@@ -41,19 +41,19 @@ useHead({ title: 'Deployment — Documentație Poetry Unfolds' })
     <p>Workflow <code>.github/workflows/ci.yml</code>:</p>
     <ol>
       <li><code>npm test</code> — Vitest (unit, API, component)</li>
-      <li><code>npm run test:e2e</code> — Playwright cu Postgres de test</li>
-      <li>Verificare tokeni legacy CSS (<code>check:legacy-tokens</code>)</li>
+      <li><code>npm run test:e2e</code> — Playwright with test Postgres</li>
+      <li>Legacy CSS token check (<code>check:legacy-tokens</code>)</li>
     </ol>
 
-    <h2>Cache & performanță</h2>
+    <h2>Cache & performance</h2>
     <ul>
-      <li>Assets <code>/_nuxt/**</code> — cache immutable 1 an</li>
-      <li>API publice — <code>defineCachedEventHandler</code> cu invalidare pe tag</li>
-      <li>Home payload agregat în <code>server/utils/homePagePayload.ts</code></li>
+      <li><code>/_nuxt/**</code> assets — immutable cache for 1 year</li>
+      <li>Public APIs — <code>defineCachedEventHandler</code> with tag invalidation</li>
+      <li>Aggregated home payload in <code>server/utils/homePagePayload.ts</code></li>
     </ul>
 
     <h2>Storybook (static)</h2>
     <pre><code>npm run build-storybook   # Output: storybook-static/</code></pre>
-    <p>Poate fi hostat separat sau ca preview static; nu face parte din deploy-ul principal Nuxt.</p>
+    <p>Can be hosted separately or as a static preview; not part of the main Nuxt deploy.</p>
   </DocsProse></div>
 </template>

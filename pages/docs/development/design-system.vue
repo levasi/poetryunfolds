@@ -1,6 +1,6 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'docs' })
-useHead({ title: 'Design system — Documentație Poetry Unfolds' })
+useHead({ title: 'Design system — Poetry Unfolds documentation' })
 </script>
 
 <template>
@@ -8,67 +8,67 @@ useHead({ title: 'Design system — Documentație Poetry Unfolds' })
     <span class="docs-eyebrow">Dev</span>
     <h1>Design system</h1>
     <p class="lead">
-      Tokeni semantici, componente DS și convenții vizuale pentru un produs literar, calm și accesibil.
+      Semantic tokens, DS components, and visual conventions for a calm, accessible literary product.
     </p>
 
-    <h2>Surse de adevăr</h2>
+    <h2>Sources of truth</h2>
     <ul>
-      <li><code>assets/scss/main.scss</code> — entry SCSS (runtime)</li>
-      <li><code>assets/scss/design-system/_design-system.scss</code> — clase <code>.ds-*</code>, masonry, poem body</li>
-      <li><code>assets/scss/design-system/_tokens.scss</code> + <code>assets/css/color-schemes.css</code> — variabile teme</li>
-      <li><code>assets/scss/design-system/_carousel-export.scss</code> — utilitare statice doar pentru export canvas carousel</li>
-      <li><code>components/ds/</code> — primitive Vue reutilizabile</li>
+      <li><code>assets/scss/main.scss</code> — SCSS entry (runtime)</li>
+      <li><code>assets/scss/design-system/_design-system.scss</code> — <code>.ds-*</code> classes, masonry, poem body</li>
+      <li><code>assets/scss/design-system/_tokens.scss</code> + <code>assets/css/color-schemes.css</code> — theme variables</li>
+      <li><code>assets/scss/design-system/_carousel-export.scss</code> — static utilities for carousel canvas export only</li>
+      <li><code>components/ds/</code> — reusable Vue primitives</li>
     </ul>
 
-    <h2>Culori semantice</h2>
+    <h2>Semantic colors</h2>
     <table>
       <thead>
-        <tr><th>Token</th><th>Utilizare</th></tr>
+        <tr><th>Token</th><th>Use</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>surface-page</code>, <code>surface-raised</code></td><td>Fundaluri</td></tr>
-        <tr><td><code>content</code>, <code>content-muted</code>, <code>content-soft</code></td><td>Ierarhie text</td></tr>
-        <tr><td><code>edge</code>, <code>edge-subtle</code></td><td>Borduri</td></tr>
-        <tr><td><code>brand</code>, <code>brand-soft</code></td><td>Accent auriu / CTA</td></tr>
-        <tr><td><code>danger</code>, <code>danger-soft</code></td><td>Erori, acțiuni distructive</td></tr>
+        <tr><td><code>surface-page</code>, <code>surface-raised</code></td><td>Backgrounds</td></tr>
+        <tr><td><code>content</code>, <code>content-muted</code>, <code>content-soft</code></td><td>Text hierarchy</td></tr>
+        <tr><td><code>edge</code>, <code>edge-subtle</code></td><td>Borders</td></tr>
+        <tr><td><code>brand</code>, <code>brand-soft</code></td><td>Gold accent / CTA</td></tr>
+        <tr><td><code>danger</code>, <code>danger-soft</code></td><td>Errors, destructive actions</td></tr>
       </tbody>
     </table>
 
-    <h2>Componente DS</h2>
+    <h2>DS components</h2>
     <ul>
-      <li><code>DsBanner</code> — mesaje informative</li>
-      <li><code>DsEmpty</code> — stări goale</li>
-      <li><code>DsFleuron</code> — ornament decorativ</li>
-      <li><code>DsSheet</code> — panou mobil (drawer)</li>
-      <li><code>DsTabs</code> / <code>DsTab</code> — navigare tab-uri</li>
+      <li><code>DsBanner</code> — informative messages</li>
+      <li><code>DsEmpty</code> — empty states</li>
+      <li><code>DsFleuron</code> — decorative ornament</li>
+      <li><code>DsSheet</code> — mobile panel (drawer)</li>
+      <li><code>DsTabs</code> / <code>DsTab</code> — tab navigation</li>
       <li><code>DsSkeleton</code> — loading placeholders</li>
     </ul>
 
-    <h2>Clase CSS</h2>
+    <h2>CSS classes</h2>
     <ul>
       <li><code>.ds-card</code>, <code>.ds-btn-primary</code>, <code>.ds-btn-secondary</code></li>
       <li><code>.ds-input</code>, <code>.ds-link</code>, <code>.ds-icon-btn</code></li>
-      <li><code>.poem-body</code>, <code>.poem-text</code> — corp poezie</li>
-      <li><code>.section-title</code>, <code>.ds-eyebrow</code> — titluri secțiune</li>
+      <li><code>.poem-body</code>, <code>.poem-text</code> — poem body</li>
+      <li><code>.section-title</code>, <code>.ds-eyebrow</code> — section titles</li>
     </ul>
 
-    <h2>Tipografie & spacing</h2>
+    <h2>Typography & spacing</h2>
     <ul>
-      <li><code>max-w-content</code> (72rem) — shell pagină</li>
-      <li><code>max-w-reading</code> — lungime optimă citire</li>
-      <li><code>text-display-sm</code> — titluri hero fluide</li>
+      <li><code>max-w-content</code> (72rem) — page shell</li>
+      <li><code>max-w-reading</code> — optimal reading measure</li>
+      <li><code>text-display-sm</code> — fluid hero titles</li>
       <li>Shadows: <code>shadow-ds-nav</code>, <code>shadow-ds-card</code>, <code>shadow-ds-popover</code></li>
       <li>Radius: <code>rounded-ds-sm</code> … <code>rounded-ds-xl</code></li>
     </ul>
 
     <h2>Storybook</h2>
     <p>
-      Componentele DS au stories colocate pentru documentație vizuală.
-      Vezi <NuxtLink to="/docs/development/storybook">secțiunea Storybook</NuxtLink>.
+      DS components have colocated stories for visual documentation.
+      See the <NuxtLink to="/docs/development/storybook">Storybook section</NuxtLink>.
     </p>
 
-    <h2>Verificare tokeni</h2>
+    <h2>Token checks</h2>
     <pre><code>npm run check:legacy-tokens   # scripts/check-legacy-tokens.mjs</code></pre>
-    <p>Script CI care previne reintroducerea scalelor legacy <code>ink</code> / <code>gold</code> / <code>rose</code>.</p>
+    <p>CI script that prevents reintroducing legacy <code>ink</code> / <code>gold</code> / <code>rose</code> scales.</p>
   </DocsProse></div>
 </template>

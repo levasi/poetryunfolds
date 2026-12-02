@@ -1,40 +1,40 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'docs' })
-useHead({ title: 'Carousel Instagram — Documentație Poetry Unfolds' })
+useHead({ title: 'Instagram carousel — Poetry Unfolds documentation' })
 </script>
 
 <template>
   <div class="docs-page"><DocsProse>
     <span class="docs-eyebrow">Features</span>
-    <h1>Carousel Instagram</h1>
+    <h1>Instagram carousel</h1>
     <p class="lead">
-      Generator de slide-uri Instagram din poezii — export imagine, teme tipografice, CTA brand.
+      Instagram slide generator from poems — image export, typographic themes, brand CTA.
     </p>
 
-    <h2>Pagini</h2>
+    <h2>Pages</h2>
     <ul>
-      <li><code>/carousel-generator</code> — editor public (selectează poezie, personalizează, export)</li>
-      <li><code>/admin/insta-post</code> — preview/admin defaults site</li>
-      <li><code>/account/insta-posts</code> — postări salvate de utilizator</li>
+      <li><code>/carousel-generator</code> — public editor (select poem, customize, export)</li>
+      <li><code>/admin/insta-post</code> — preview/admin site defaults</li>
+      <li><code>/account/insta-posts</code> — user-saved posts</li>
     </ul>
 
-    <h2>Funcționalități</h2>
+    <h2>Features</h2>
     <ul>
-      <li>Șabloane slide (<code>CarouselInstaTemplate</code>, <code>CarouselSlideBrand</code>, CTA)</li>
-      <li>Selectare font, greutate, layout versuri — <code>useCarouselGenerator</code></li>
-      <li>Defaults site în <code>CarouselSiteDefaults</code>; override per poezie în <code>carouselFontSettings</code></li>
-      <li>Export PNG via <code>html2canvas</code>; arhivă ZIP cu <code>jszip</code></li>
-      <li>Salvare postări — <code>UserInstaPost</code> (payload JSON)</li>
+      <li>Slide templates (<code>CarouselInstaTemplate</code>, <code>CarouselSlideBrand</code>, CTA)</li>
+      <li>Font, weight, verse layout selection — <code>useCarouselGenerator</code></li>
+      <li>Site defaults in <code>CarouselSiteDefaults</code>; per-poem override in <code>carouselFontSettings</code></li>
+      <li>PNG export via <code>html2canvas</code>; ZIP archive with <code>jszip</code></li>
+      <li>Saved posts — <code>UserInstaPost</code> (JSON payload)</li>
     </ul>
 
     <h2>API</h2>
     <ul>
-      <li><code>GET /api/carousel/defaults</code> — config public</li>
+      <li><code>GET /api/carousel/defaults</code> — public config</li>
       <li><code>PUT /api/carousel/defaults</code> — admin carousel defaults</li>
-      <li><code>/api/user/insta-posts/*</code> — CRUD postări user</li>
+      <li><code>/api/user/insta-posts/*</code> — user post CRUD</li>
     </ul>
 
-    <h2>Testare</h2>
+    <h2>Testing</h2>
     <ul>
       <li><code>tests/unit/composables/useCarouselGenerator.test.ts</code></li>
       <li><code>tests/unit/utils/carousel*.test.ts</code> — defaults, font weights, written-in</li>

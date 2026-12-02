@@ -35,7 +35,7 @@ const authLabel: Record<string, string> = {
             <tr class="docs-api-table__head-row">
               <th class="docs-api-table__th-method">Method</th>
               <th>Path</th>
-              <th class="docs-api-table__th-desc">Descriere</th>
+              <th class="docs-api-table__th-desc">Description</th>
               <th class="docs-api-table__th-auth">Auth</th>
             </tr>
           </thead>

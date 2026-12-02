@@ -1,61 +1,61 @@
 <script setup lang="ts">
 definePageMeta({ layout: 'docs' })
-useHead({ title: 'Bază de date — Documentație Poetry Unfolds' })
+useHead({ title: 'Database — Poetry Unfolds documentation' })
 </script>
 
 <template>
   <div class="docs-page"><DocsProse>
     <span class="docs-eyebrow">Stack</span>
-    <h1>Bază de date</h1>
+    <h1>Database</h1>
     <p class="lead">
-      Poetry Unfolds folosește <strong>PostgreSQL</strong> cu <strong>Prisma ORM</strong>. Schema este în <code>prisma/schema.prisma</code>.
+      Poetry Unfolds uses <strong>PostgreSQL</strong> with <strong>Prisma ORM</strong>. The schema lives in <code>prisma/schema.prisma</code>.
     </p>
 
-    <h2>Provider & conexiune</h2>
+    <h2>Provider & connection</h2>
     <ul>
       <li>Provider: <code>postgresql</code></li>
       <li>URL: <code>DATABASE_URL</code> (env)</li>
-      <li>Compatibil: Neon, Supabase, orice Postgres gestionat</li>
-      <li>Binary targets Prisma: <code>native</code>, <code>rhel-openssl-3.0.x</code> (Vercel/Lambda)</li>
+      <li>Compatible: Neon, Supabase, any managed Postgres</li>
+      <li>Prisma binary targets: <code>native</code>, <code>rhel-openssl-3.0.x</code> (Vercel/Lambda)</li>
     </ul>
 
-    <h2>Modele principale</h2>
-    <h3>Conținut</h3>
+    <h2>Main models</h2>
+    <h3>Content</h3>
     <ul>
-      <li><strong>Author</strong> — autori (slug, bio, ani viață, naționalitate, portret)</li>
-      <li><strong>Poem</strong> — poezii (conținut text, excerpt, limbă, sursă, featured, setări carousel JSON)</li>
-      <li><strong>Tag</strong> + <strong>PoemTag</strong> — tag-uri pe categorii (mood, theme, era…)</li>
+      <li><strong>Author</strong> — authors (slug, bio, lifespan years, nationality, portrait)</li>
+      <li><strong>Poem</strong> — poems (text content, excerpt, language, source, featured, carousel JSON settings)</li>
+      <li><strong>Tag</strong> + <strong>PoemTag</strong> — tags by category (mood, theme, era…)</li>
     </ul>
-    <h3>Utilizatori</h3>
+    <h3>Users</h3>
     <ul>
-      <li><strong>User</strong> — cont public (email, Google ID, rol, preferințe cititor, profil poet)</li>
-      <li><strong>Favorite</strong> — poezii favorite (many-to-many user ↔ poem)</li>
-      <li><strong>UserPoemDraft</strong> — draft-uri din workspace Write</li>
-      <li><strong>UserInstaPost</strong> — postări carousel salvate (payload JSON)</li>
-      <li><strong>AdminUser</strong> — conturi panou admin separat</li>
+      <li><strong>User</strong> — public account (email, Google ID, role, reader preferences, poet profile)</li>
+      <li><strong>Favorite</strong> — favorite poems (many-to-many user ↔ poem)</li>
+      <li><strong>UserPoemDraft</strong> — drafts from the Write workspace</li>
+      <li><strong>UserInstaPost</strong> — saved carousel posts (JSON payload)</li>
+      <li><strong>AdminUser</strong> — separate admin panel accounts</li>
     </ul>
-    <h3>Configurare site</h3>
+    <h3>Site configuration</h3>
     <ul>
-      <li><strong>SiteSettings</strong> — singleton (ex. afișare switch limbă)</li>
-      <li><strong>CarouselSiteDefaults</strong> — defaults generator Instagram</li>
-      <li><strong>ImportLog</strong> — jurnal importuri bulk</li>
+      <li><strong>SiteSettings</strong> — singleton (e.g. language switch visibility)</li>
+      <li><strong>CarouselSiteDefaults</strong> — Instagram generator defaults</li>
+      <li><strong>ImportLog</strong> — bulk import journal</li>
     </ul>
-    <h3>Lexicon Write</h3>
+    <h3>Write lexicon</h3>
     <ul>
-      <li><strong>WriteLexiconWord</strong> — cuvinte românești (silabe, rime, definiții, sinonime)</li>
-      <li><strong>WriteCachedLookup</strong> — cache definiții externe</li>
+      <li><strong>WriteLexiconWord</strong> — Romanian words (syllables, rhymes, definitions, synonyms)</li>
+      <li><strong>WriteCachedLookup</strong> — external definition cache</li>
     </ul>
 
-    <h2>Comenzi Prisma</h2>
+    <h2>Prisma commands</h2>
     <pre><code>npm run db:push      # Sync schema (dev)
-npm run db:migrate   # Migrări dev
-npm run db:seed      # Seed date
-npm run db:studio    # UI explorare date</code></pre>
+npm run db:migrate   # Dev migrations
+npm run db:seed      # Seed data
+npm run db:studio    # Data explorer UI</code></pre>
 
-    <h2>Indexare</h2>
+    <h2>Indexing</h2>
     <p>
-      Schema include indexuri compuse pentru pattern-uri frecvente: listări pe limbă + dată publicare,
-      featured, slug-uri, căutări lexicon pe <code>endingKey</code> și <code>syllableCount</code>.
+      The schema includes composite indexes for common patterns: listings by language + publish date,
+      featured, slugs, lexicon lookups on <code>endingKey</code> and <code>syllableCount</code>.
     </p>
   </DocsProse></div>
 </template>
