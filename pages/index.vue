@@ -97,17 +97,12 @@ async function loadRandomPoem() {
     <section class="home-page__hero">
       <div class="home-page__hero-stage">
         <!-- Mobile: banner as atmospheric background -->
-        <div
-          class="home-page__hero-bg"
-          role="img" :aria-label="t('home.heroBannerAlt')" />
-        <div
-          class="home-page__hero-veil"
-          aria-hidden="true" />
+        <div class="home-page__hero-bg" role="img" :aria-label="t('home.heroBannerAlt')" />
+        <div class="home-page__hero-veil" aria-hidden="true" />
 
         <div class="home-page__hero-inner">
           <!-- Desktop copy column -->
           <div class="home-page__hero-copy">
-            <DsFleuron class="home-page__fleuron" />
             <h1 class="home-page__title">
               <span class="home-page__title-line">{{ t('home.heroLine1') }}</span>
               <span class="home-page__title-line home-page__title-line--brand">{{ t('home.heroLine2') }}</span>
@@ -123,12 +118,7 @@ async function loadRandomPoem() {
               <button type="button" class="ds-btn-secondary home-page__cta" :disabled="randomLoading"
                 :aria-busy="randomLoading" @click="loadRandomPoem">
                 <span v-if="randomLoading" class="home-page__spinner" aria-hidden="true" />
-                <Icon
-                  v-else
-                  icon="mdi:dice-5"
-                  class="home-page__cta-icon"
-                  aria-hidden="true"
-                />
+                <Icon v-else icon="mdi:dice-5" class="home-page__cta-icon" aria-hidden="true" />
                 {{ t('home.randomPoem') }}
               </button>
             </div>
@@ -140,15 +130,10 @@ async function loadRandomPoem() {
               <Icon icon="mdi:compass-outline" class="home-page__cta-icon" aria-hidden="true" />
               {{ t('home.explorePoems') }}
             </NuxtLink>
-            <button type="button" class="ds-btn-secondary home-page__cta-mobile-btn"
-              :disabled="randomLoading" :aria-busy="randomLoading" @click="loadRandomPoem">
+            <button type="button" class="ds-btn-secondary home-page__cta-mobile-btn" :disabled="randomLoading"
+              :aria-busy="randomLoading" @click="loadRandomPoem">
               <span v-if="randomLoading" class="home-page__spinner" aria-hidden="true" />
-              <Icon
-                v-else
-                icon="mdi:dice-5"
-                class="home-page__cta-icon"
-                aria-hidden="true"
-              />
+              <Icon v-else icon="mdi:dice-5" class="home-page__cta-icon" aria-hidden="true" />
               {{ t('home.randomPoem') }}
             </button>
           </div>
@@ -162,7 +147,6 @@ async function loadRandomPoem() {
         </div>
       </div>
       <div class="home-page__mobile-copy">
-        <DsFleuron class="home-page__fleuron home-page__fleuron--mobile" />
         <h1 class="home-page__mobile-title">
           <span class="home-page__title-line">{{ t('home.heroLine1') }}</span>
           <span class="home-page__title-line home-page__title-line--brand">{{ t('home.heroLine2') }}</span>
@@ -171,30 +155,18 @@ async function loadRandomPoem() {
           {{ t('home.subtitle') }}
         </p>
       </div>
-      <HomeHeroPoem
-        v-if="heroPoem"
-        :poem="heroPoem"
-        :loading="randomLoading"
-      />
+      <HomeHeroPoem v-if="heroPoem" :poem="heroPoem" :loading="randomLoading" />
       <div class="ds-masthead-rule home-page__masthead-rule" />
     </section>
 
     <div class="home-page__body">
       <section class="home-page__search" :aria-label="t('nav.search')">
-        <SearchBar
-          v-model="searchQuery"
-          class="home-page__search-bar"
-          @clear="clearSearch"
-        />
+        <SearchBar v-model="searchQuery" class="home-page__search-bar" @clear="clearSearch" />
       </section>
 
       <!-- Search results -->
       <section v-if="showSearchResults" class="home-page__results">
-        <p
-          v-if="searchError"
-          class="home-page__alert"
-          role="alert"
-        >
+        <p v-if="searchError" class="home-page__alert" role="alert">
           {{ searchError }}
         </p>
 
@@ -203,30 +175,16 @@ async function loadRandomPoem() {
         </div>
 
         <template v-else-if="searched">
-          <p
-            v-if="searchResults.length"
-            class="home-page__results-meta"
-          >
+          <p v-if="searchResults.length" class="home-page__results-meta">
             {{ t('search.resultsLine', { count: searchResults.length, q: searchQuery.trim() }) }}
           </p>
 
-          <div
-            v-if="searchResults.length"
-            class="home-page__grid"
-          >
-            <PoetryCard
-              v-for="poem in searchResults"
-              :key="poem.id"
-              :poem="poem"
-              :quick-read-list="searchResults"
-            />
+          <div v-if="searchResults.length" class="home-page__grid">
+            <PoetryCard v-for="poem in searchResults" :key="poem.id" :poem="poem" :quick-read-list="searchResults" />
           </div>
 
-          <DsEmpty
-            v-else
-            :title="t('search.noResults', { q: searchQuery.trim() })"
-            :description="t('search.tryBrowse')"
-          >
+          <DsEmpty v-else :title="t('search.noResults', { q: searchQuery.trim() })"
+            :description="t('search.tryBrowse')">
             <NuxtLink to="/descopera" class="ds-btn-primary">
               {{ t('nav.discover') }}
             </NuxtLink>
@@ -235,113 +193,113 @@ async function loadRandomPoem() {
       </section>
 
       <template v-else>
-      <!-- Most saved -->
-      <section v-if="mostSavedPoems.length" class="home-page__section">
-        <div class="home-page__section-head">
-          <div>
-            <h2 class="section-title">
-              {{ t('home.mostSaved') }}
-            </h2>
-            <p class="home-page__section-lead">
-              {{ t('home.mostSavedLead') }}
-            </p>
+        <!-- Most saved -->
+        <section v-if="mostSavedPoems.length" class="home-page__section">
+          <div class="home-page__section-head">
+            <div>
+              <h2 class="section-title">
+                {{ t('home.mostSaved') }}
+              </h2>
+              <p class="home-page__section-lead">
+                {{ t('home.mostSavedLead') }}
+              </p>
+            </div>
+            <NuxtLink to="/descopera" class="ds-link home-page__section-link">
+              {{ t('home.seeAll') }}
+            </NuxtLink>
           </div>
-          <NuxtLink to="/descopera" class="ds-link home-page__section-link">
-            {{ t('home.seeAll') }}
-          </NuxtLink>
-        </div>
-        <div class="home-page__grid home-page__grid--gap-6">
-          <PoetryCard v-for="poem in mostSavedPoems" :key="poem.id" :poem="poem" :quick-read-list="mostSavedPoems" />
-        </div>
-      </section>
+          <div class="home-page__grid home-page__grid--gap-6">
+            <PoetryCard v-for="poem in mostSavedPoems" :key="poem.id" :poem="poem" :quick-read-list="mostSavedPoems" />
+          </div>
+        </section>
 
-      <!-- Authors spotlight -->
-      <section v-if="spotlightAuthors.length" class="home-page__section home-page__section--ruled">
-        <div class="home-page__section-head">
-          <h2 class="section-title">
-            {{ t('home.authorsSpotlight') }}
+        <!-- Authors spotlight -->
+        <section v-if="spotlightAuthors.length" class="home-page__section home-page__section--ruled">
+          <div class="home-page__section-head">
+            <h2 class="section-title">
+              {{ t('home.authorsSpotlight') }}
+            </h2>
+            <NuxtLink to="/descopera" class="ds-link home-page__section-link">
+              {{ t('home.allAuthors') }}
+            </NuxtLink>
+          </div>
+          <div class="home-page__authors-rail">
+            <NuxtLink v-for="author in spotlightAuthors" :key="author.id" :to="`/authors/${author.slug}`"
+              class="home-page__author-chip">
+              <img :src="authorAvatarUrl(author)" :alt="author.name" width="56" height="56" loading="lazy"
+                class="home-page__author-avatar">
+              <span class="home-page__author-name">
+                {{ author.name }}
+              </span>
+              <span class="home-page__author-count">
+                {{ t('authors.poemCount', author._count.poems) }}
+              </span>
+            </NuxtLink>
+          </div>
+        </section>
+
+        <!-- Continue from favorites -->
+        <section v-if="showFavoritesSection" class="home-page__section home-page__section--ruled">
+          <div class="home-page__section-head">
+            <h2 class="section-title">
+              {{ t('home.continueFavorites') }}
+            </h2>
+            <NuxtLink to="/favorites" class="ds-link home-page__section-link">
+              {{ t('home.sidebarLikedAll') }}
+            </NuxtLink>
+          </div>
+          <div class="home-page__grid home-page__grid--gap-6 home-page__grid--two">
+            <PoetryCard v-for="poem in homeFavorites" :key="poem.id" :poem="poem" :quick-read-list="homeFavorites" />
+          </div>
+        </section>
+
+        <!-- Tools -->
+        <section class="home-page__section home-page__section--ruled">
+          <h2 class="section-title home-page__tools-title">
+            {{ t('home.toolsTitle') }}
           </h2>
-          <NuxtLink to="/descopera" class="ds-link home-page__section-link">
-            {{ t('home.allAuthors') }}
-          </NuxtLink>
-        </div>
-        <div class="home-page__authors-rail">
-          <NuxtLink v-for="author in spotlightAuthors" :key="author.id" :to="`/authors/${author.slug}`"
-            class="home-page__author-chip">
-            <img :src="authorAvatarUrl(author)" :alt="author.name" width="56" height="56" loading="lazy"
-              class="home-page__author-avatar">
-            <span class="home-page__author-name">
-              {{ author.name }}
-            </span>
-            <span class="home-page__author-count">
-              {{ t('authors.poemCount', author._count.poems) }}
-            </span>
-          </NuxtLink>
-        </div>
-      </section>
-
-      <!-- Continue from favorites -->
-      <section v-if="showFavoritesSection" class="home-page__section home-page__section--ruled">
-        <div class="home-page__section-head">
-          <h2 class="section-title">
-            {{ t('home.continueFavorites') }}
-          </h2>
-          <NuxtLink to="/favorites" class="ds-link home-page__section-link">
-            {{ t('home.sidebarLikedAll') }}
-          </NuxtLink>
-        </div>
-        <div class="home-page__grid home-page__grid--gap-6 home-page__grid--two">
-          <PoetryCard v-for="poem in homeFavorites" :key="poem.id" :poem="poem" :quick-read-list="homeFavorites" />
-        </div>
-      </section>
-
-      <!-- Tools -->
-      <section class="home-page__section home-page__section--ruled">
-        <h2 class="section-title home-page__tools-title">
-          {{ t('home.toolsTitle') }}
-        </h2>
-        <div class="home-page__grid home-page__grid--gap-6 home-page__grid--tools">
-          <NuxtLink to="/write" class="ds-card home-page__tool-card">
-            <p class="ds-eyebrow">
-              {{ t('nav.write') }}
-            </p>
-            <p class="home-page__tool-title">
-              {{ t('home.toolWriteTitle') }}
-            </p>
-            <p class="home-page__tool-lead">
-              {{ t('home.toolWriteLead') }}
-            </p>
-          </NuxtLink>
-          <NuxtLink to="/descopera" class="ds-card home-page__tool-card">
-            <p class="ds-eyebrow">
-              {{ t('nav.discover') }}
-            </p>
-            <p class="home-page__tool-title">
-              {{ t('home.toolDiscoverTitle') }}
-            </p>
-            <p class="home-page__tool-lead">
-              {{ t('home.toolDiscoverLead') }}
-            </p>
-          </NuxtLink>
-          <NuxtLink to="/carousel-generator" class="ds-card home-page__tool-card">
-            <p class="ds-eyebrow">
-              {{ t('nav.carousel') }}
-            </p>
-            <p class="home-page__tool-title">
-              {{ t('home.toolCarouselTitle') }}
-            </p>
-            <p class="home-page__tool-lead">
-              {{ t('home.toolCarouselLead') }}
-            </p>
-          </NuxtLink>
-        </div>
-        <p v-if="!isLoggedIn && !showFavoritesSection" class="home-page__signin-hint">
-          {{ t('favorites.hint') }}
-          <NuxtLink to="/login" class="home-page__signin-link">
-            {{ t('favorites.signInToSync') }}
-          </NuxtLink>
-        </p>
-      </section>
+          <div class="home-page__grid home-page__grid--gap-3 home-page__grid--tools">
+            <NuxtLink to="/write" class="ds-card home-page__tool-card">
+              <p class="ds-eyebrow">
+                {{ t('nav.write') }}
+              </p>
+              <p class="home-page__tool-title">
+                {{ t('home.toolWriteTitle') }}
+              </p>
+              <p class="home-page__tool-lead">
+                {{ t('home.toolWriteLead') }}
+              </p>
+            </NuxtLink>
+            <NuxtLink to="/descopera" class="ds-card home-page__tool-card">
+              <p class="ds-eyebrow">
+                {{ t('nav.discover') }}
+              </p>
+              <p class="home-page__tool-title">
+                {{ t('home.toolDiscoverTitle') }}
+              </p>
+              <p class="home-page__tool-lead">
+                {{ t('home.toolDiscoverLead') }}
+              </p>
+            </NuxtLink>
+            <NuxtLink to="/carousel-generator" class="ds-card home-page__tool-card">
+              <p class="ds-eyebrow">
+                {{ t('nav.carousel') }}
+              </p>
+              <p class="home-page__tool-title">
+                {{ t('home.toolCarouselTitle') }}
+              </p>
+              <p class="home-page__tool-lead">
+                {{ t('home.toolCarouselLead') }}
+              </p>
+            </NuxtLink>
+          </div>
+          <p v-if="!isLoggedIn && !showFavoritesSection" class="home-page__signin-hint">
+            {{ t('favorites.hint') }}
+            <NuxtLink to="/login" class="home-page__signin-link">
+              {{ t('favorites.signInToSync') }}
+            </NuxtLink>
+          </p>
+        </section>
       </template>
     </div>
   </div>

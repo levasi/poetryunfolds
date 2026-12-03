@@ -99,19 +99,6 @@
   }
 }
 
-.home-page__fleuron {
-  margin-bottom: $m-6;
-
-  @media (min-width: $bp-lg) {
-    margin-inline: 0;
-  }
-
-  &--mobile {
-    margin-inline: auto;
-    margin-top: $m-6;
-  }
-}
-
 .home-page__title {
   font-family: $ph-font-serif;
   font-size: clamp(1.5rem, 4vw, 1.875rem);
