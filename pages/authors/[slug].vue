@@ -132,6 +132,14 @@ async function loadActivePoem(s: string | null) {
 
 watch(selectedSlug, loadActivePoem, { immediate: true })
 
+/** Other titles under the poem panel (“Mai multe de …”), excluding the active one. */
+const MORE_WORKS_LIMIT = 12
+const moreWorks = computed(() =>
+  works.value
+    .filter((w) => w.slug !== selectedSlug.value)
+    .slice(0, MORE_WORKS_LIMIT),
+)
+
 function selectWork(workSlug: string) {
   router.replace({ query: { ...route.query, poem: workSlug } })
 }
@@ -805,6 +813,28 @@ async function submitNewPoemFromModal() {
               </p>
             </div>
           </div>
+
+          <section
+            v-if="moreWorks.length && author"
+            class="author-page__more"
+            aria-labelledby="author-more-heading"
+          >
+            <h3 id="author-more-heading" class="author-page__more-title">
+              {{ t('poem.moreBy', { name: author.name }) }}
+            </h3>
+            <ul class="author-page__more-list" role="list">
+              <li v-for="w in moreWorks" :key="w.slug">
+                <button
+                  type="button"
+                  class="author-page__more-item"
+                  @click="selectWork(w.slug)"
+                >
+                  <span class="author-page__more-item-title">{{ w.title }}</span>
+                  <PoemCarouselIcon :slug="w.slug" size="sm" class="shrink-0" />
+                </button>
+              </li>
+            </ul>
+          </section>
         </div>
       </section>
 
