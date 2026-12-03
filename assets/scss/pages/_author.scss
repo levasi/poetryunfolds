@@ -479,6 +479,80 @@
   }
 }
 
+.author-page__more {
+  grid-column: 1 / -1;
+  margin-top: $m-2;
+  border-top: 1px solid ph-rgb(edge, 0.8);
+  padding-top: $p-8;
+
+  @media (min-width: $bp-lg) {
+    margin-top: $m-4;
+    padding-top: $p-10;
+  }
+}
+
+.author-page__more-title {
+  margin-bottom: $m-4;
+  font-family: $ph-font-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: ph-rgb(content);
+
+  @media (min-width: $bp-md) {
+    font-size: 1.375rem;
+  }
+}
+
+.author-page__more-list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem 1.25rem;
+  }
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.author-page__more-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: $ph-radius-md;
+  border: 1px solid transparent;
+  padding: $ph-space-2-5 $p-3;
+  text-align: left;
+  color: ph-rgb(content-secondary);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: ph-rgb(edge-subtle);
+    background-color: ph-rgb(surface-subtle);
+    color: ph-rgb(content);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px ph-rgb(brand, 0.35);
+  }
+}
+
+.author-page__more-item-title {
+  min-width: 0;
+  flex: 1;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: inherit;
+}
+
 .author-page__poem-card {
   border-radius: $ph-radius-lg;
   background-color: ph-rgb(surface-raised, 0.4);

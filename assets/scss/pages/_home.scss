@@ -24,7 +24,6 @@
 
 .home-page__hero-stage {
   position: relative;
-  aspect-ratio: 4 / 3;
   width: 100%;
 
   @media (min-width: $bp-lg) {
@@ -52,12 +51,10 @@
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    ph-rgb(surface-page, 0.35),
-    ph-rgb(surface-page, 0.2),
-    ph-rgb(surface-page, 0.82)
-  );
+  background: linear-gradient(to bottom,
+      ph-rgb(surface-page, 0.35),
+      ph-rgb(surface-page, 0.2),
+      ph-rgb(surface-page, 0.82));
 
   @media (min-width: $bp-lg) {
     display: none;
@@ -99,19 +96,6 @@
 
   @media (min-width: $bp-lg) {
     display: block;
-  }
-}
-
-.home-page__fleuron {
-  margin-bottom: $m-6;
-
-  @media (min-width: $bp-lg) {
-    margin-inline: 0;
-  }
-
-  &--mobile {
-    margin-inline: auto;
-    margin-top: $m-6;
   }
 }
 
@@ -441,6 +425,11 @@
   letter-spacing: -0.02em;
   line-height: 1.2;
   color: ph-rgb(content);
+  display: none;
+
+  @media (min-width: $bp-lg) {
+    display: block;
+  }
 }
 
 .home-page__mobile-subtitle {

@@ -90,9 +90,6 @@ onUnmounted(() => {
     aria-live="polite"
     :aria-busy="loading"
   >
-    <p class="ds-eyebrow">
-      {{ t('home.heroBannerTitle') }}
-    </p>
     <h2 class="home-page__hero-poem-title">
       <NuxtLink :to="poemHref" class="home-page__hero-poem-title-link">
         {{ poem.title }}
