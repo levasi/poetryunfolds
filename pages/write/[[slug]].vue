@@ -1008,17 +1008,18 @@ onMounted(async () => {
 
 // ── Split panes (desktop) ───────────────────────────────────────────────────
 const WRITE_RIGHT_WIDTH_KEY = 'poetry-unfolds-write-right-width'
-const DEFAULT_RIGHT_WIDTH_PX = 280
 /** Coloana dreaptă poate merge între ¼ și ¾ din lățimea containerului (și stânga la fel). */
 const RIGHT_COL_MIN_FRAC = 0.25
 const RIGHT_COL_MAX_FRAC = 0.75
+/** Default: middle handle centered (½ / ½). */
+const DEFAULT_RIGHT_WIDTH_FRAC = 0.5
 
 const splitContainerRef = ref<HTMLElement | null>(null)
-const rightWidthPx = ref(DEFAULT_RIGHT_WIDTH_PX)
+const rightWidthPx = ref(0)
 const isResizingSplit = ref(false)
 
 let resizeStartX = 0
-let resizeStartWidth = DEFAULT_RIGHT_WIDTH_PX
+let resizeStartWidth = 0
 
 function clampRightWidth(w: number, containerWidth: number) {
   const min = containerWidth * RIGHT_COL_MIN_FRAC
@@ -1087,22 +1088,32 @@ function clampRightToContainer() {
   rightWidthPx.value = clampRightWidth(rightWidthPx.value, cw)
 }
 
-onMounted(() => {
-  if (!import.meta.client) return
-  autosaveEnabled.value = readAutosavePref()
+function restoreRightWidth() {
+  const el = splitContainerRef.value
+  if (!el) return
+  const cw = el.getBoundingClientRect().width
   try {
     const raw = localStorage.getItem(WRITE_RIGHT_WIDTH_KEY)
     if (raw) {
       const n = Number.parseInt(raw, 10)
       if (!Number.isNaN(n)) {
-        const el = splitContainerRef.value
-        const cw = el?.getBoundingClientRect().width ?? 1200
         rightWidthPx.value = clampRightWidth(n, cw)
+        return
       }
     }
   } catch {
     // ignore
   }
+  rightWidthPx.value = clampRightWidth(cw * DEFAULT_RIGHT_WIDTH_FRAC, cw)
+}
+
+watch(workspaceReady, (ready) => {
+  if (ready) nextTick(restoreRightWidth)
+})
+
+onMounted(() => {
+  if (!import.meta.client) return
+  autosaveEnabled.value = readAutosavePref()
   window.addEventListener('resize', clampRightToContainer)
   document.addEventListener('keydown', onSaveKeydown)
 })
