@@ -9,7 +9,12 @@ function toInt(v: unknown, fallback: number) {
 
 function parseExcludeIds(v: unknown): string[] {
   if (!v) return []
-  if (Array.isArray(v)) return v.map(String).flatMap((s) => s.split(',')).map((s) => s.trim()).filter(Boolean)
+  if (Array.isArray(v))
+    return v
+      .map(String)
+      .flatMap((s) => s.split(','))
+      .map((s) => s.trim())
+      .filter(Boolean)
   return String(v)
     .split(',')
     .map((s) => s.trim())

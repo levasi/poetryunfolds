@@ -32,11 +32,15 @@ const isOwner = computed(() =>
 
 const canManageDefaults = computed(() =>
   user.value?.email
-    ? userCanManageCarouselDefaults({ email: user.value.email, role: user.value.role }, runtimeEmail)
+    ? userCanManageCarouselDefaults(
+        { email: user.value.email, role: user.value.role },
+        runtimeEmail,
+      )
     : false,
 )
 
-const { data: defaults, refresh } = await useFetch<CarouselSiteDefaultsPayload>('/api/carousel/defaults')
+const { data: defaults, refresh } =
+  await useFetch<CarouselSiteDefaultsPayload>('/api/carousel/defaults')
 
 const theme = ref<CarouselTheme>('dark')
 const carouselFontKey = ref<ReaderFontKey>('literata')
@@ -70,10 +74,7 @@ const showSaved = ref(false)
 
 function payloadFromForm(): CarouselSiteDefaultsPayload {
   const base = defaults.value
-  const ctaOut =
-    isOwner.value && base
-      ? ctaLocal.value.trim()
-      : (base?.ctaText ?? '').trim()
+  const ctaOut = isOwner.value && base ? ctaLocal.value.trim() : (base?.ctaText ?? '').trim()
   return {
     theme: theme.value,
     carouselFontKey: carouselFontKey.value as CarouselSiteDefaultsPayload['carouselFontKey'],
@@ -112,7 +113,7 @@ async function save() {
 <template>
   <div class="admin-page admin-page--narrow">
     <p class="ds-eyebrow admin-page__eyebrow">{{ t('admin.panel') }}</p>
-    <h1 class="admin-page__title admin-page__title--lg" style="margin-bottom:0.75rem">
+    <h1 class="admin-page__title admin-page__title--lg" style="margin-bottom: 0.75rem">
       {{ t('admin.instaPost.title') }}
     </h1>
     <p class="admin-page__lead">
@@ -123,16 +124,16 @@ async function save() {
       {{ t('admin.instaPost.placeholderPoemIntro') }}
       <NuxtLink
         class="admin-page__link-inline"
-        :to="{ path: `/authors/${PLACEHOLDER_AUTHOR_SLUG}`, query: { poem: PLACEHOLDER_POEM_SLUG } }"
+        :to="{
+          path: `/authors/${PLACEHOLDER_AUTHOR_SLUG}`,
+          query: { poem: PLACEHOLDER_POEM_SLUG },
+        }"
       >
         {{ t('admin.instaPost.placeholderPoemLink') }}
       </NuxtLink>
     </p>
 
-    <section
-      v-if="canManageDefaults"
-      class="admin-page__card-block admin-page__card-block--stack"
-    >
+    <section v-if="canManageDefaults" class="admin-page__card-block admin-page__card-block--stack">
       <div>
         <h2 class="admin-page__card-title admin-page__card-title--mb4">
           {{ t('admin.instaPost.sectionCarouselDefaults') }}
@@ -147,11 +148,7 @@ async function save() {
             :key="th"
             type="button"
             class="admin-page__chip"
-            :class="
-              theme === th
-                ? 'admin-page__chip--active'
-                : ''
-            "
+            :class="theme === th ? 'admin-page__chip--active' : ''"
             @click="theme = th"
           >
             {{ t(`carousel.theme.${th}`) }}
@@ -190,8 +187,9 @@ async function save() {
             step="0.05"
             class="admin-page__range"
           />
-          <span class="admin-page__range-val admin-page__range-val--wide">{{ Math.round(bodyFontSizeScale * 100)
-          }}%</span>
+          <span class="admin-page__range-val admin-page__range-val--wide"
+            >{{ Math.round(bodyFontSizeScale * 100) }}%</span
+          >
         </div>
 
         <label class="admin-page__field-label admin-page__field-label--upper">{{
@@ -206,12 +204,16 @@ async function save() {
             step="0.05"
             class="admin-page__range"
           />
-          <span class="admin-page__range-val admin-page__range-val--wide">{{ bodyLineHeight.toFixed(2) }}</span>
+          <span class="admin-page__range-val admin-page__range-val--wide">{{
+            bodyLineHeight.toFixed(2)
+          }}</span>
         </div>
 
-        <label class="admin-page__field-label admin-page__field-label--upper" for="insta-body-weight">{{
-          t('carousel.fieldBodyFontWeight')
-        }}</label>
+        <label
+          class="admin-page__field-label admin-page__field-label--upper"
+          for="insta-body-weight"
+          >{{ t('carousel.fieldBodyFontWeight') }}</label
+        >
         <select
           id="insta-body-weight"
           class="admin-page__select"
@@ -229,9 +231,11 @@ async function save() {
           </option>
         </select>
 
-        <label class="admin-page__field-label admin-page__field-label--upper" for="insta-title-weight">{{
-          t('carousel.fieldTitleFontWeight')
-        }}</label>
+        <label
+          class="admin-page__field-label admin-page__field-label--upper"
+          for="insta-title-weight"
+          >{{ t('carousel.fieldTitleFontWeight') }}</label
+        >
         <select
           id="insta-title-weight"
           class="admin-page__select"
@@ -249,9 +253,11 @@ async function save() {
           </option>
         </select>
 
-        <label class="admin-page__field-label admin-page__field-label--upper" for="insta-keywords">{{
-          t('carousel.fieldKeywords')
-        }}</label>
+        <label
+          class="admin-page__field-label admin-page__field-label--upper"
+          for="insta-keywords"
+          >{{ t('carousel.fieldKeywords') }}</label
+        >
         <input
           id="insta-keywords"
           v-model="keywordLocal"
@@ -264,7 +270,9 @@ async function save() {
       </div>
 
       <div class="admin-page__divider">
-        <h2 class="admin-page__card-title admin-page__card-title--mb2">{{ t('admin.instaPost.fieldCta') }}</h2>
+        <h2 class="admin-page__card-title admin-page__card-title--mb2">
+          {{ t('admin.instaPost.fieldCta') }}
+        </h2>
         <p v-if="!isOwner" class="admin-page__warn">
           {{ t('admin.instaPost.ctaStaffHint') }}
         </p>
@@ -280,12 +288,7 @@ async function save() {
       </div>
 
       <div class="admin-page__divider admin-page__divider--actions">
-        <button
-          type="button"
-          class="admin-page__btn-brand"
-          :disabled="saving"
-          @click="save"
-        >
+        <button type="button" class="admin-page__btn-brand" :disabled="saving" @click="save">
           {{ saving ? t('admin.instaPost.saving') : t('admin.instaPost.save') }}
         </button>
         <p v-if="showSaved" class="admin-page__saved" role="status">

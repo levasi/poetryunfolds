@@ -39,11 +39,7 @@ const { t } = useI18n()
         :aria-label="copied ? t('viewer.linkCopied') : t('viewer.sharePoem')"
         @click="emit('share')"
       >
-        <Icon
-          icon="heroicons:share"
-          class="reader-mobile-actions__icon"
-          aria-hidden="true"
-        />
+        <Icon icon="heroicons:share" class="reader-mobile-actions__icon" aria-hidden="true" />
       </button>
     </div>
   </div>

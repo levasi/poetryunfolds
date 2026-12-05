@@ -4,15 +4,7 @@ import { foldDiacritics, normalizeWord, normForSearch } from './normalize'
 import { splitSyllables } from './syllableParser'
 
 export type SearchMode =
-  | 'fuzzy'
-  | 'starts'
-  | 'ends'
-  | 'contains'
-  | 'anagram'
-  | 'exact'
-  | 'synonyms'
-  | 'antonyms'
-  | 'rhyme'
+  'fuzzy' | 'starts' | 'ends' | 'contains' | 'anagram' | 'exact' | 'synonyms' | 'antonyms' | 'rhyme'
 
 export interface WordSearchOptions {
   /**
@@ -83,7 +75,7 @@ export function sortWordRecordsByLength<T extends { word: string }>(records: T[]
 function sortContainsMatches(
   rows: WordRecord[],
   matchers: string[],
-  strictDiacritics: boolean
+  strictDiacritics: boolean,
 ): WordRecord[] {
   if (rows.length <= 1) return rows
   return [...rows].sort((a, b) => {
@@ -103,7 +95,7 @@ export function queryCorpus(
   mode: SearchMode,
   q: string,
   limit: number,
-  options?: WordSearchOptions
+  options?: WordSearchOptions,
 ): WordRecord[] {
   const needle = normalizeWord(q)
   const lim = Math.min(5000, Math.max(1, limit))
@@ -184,16 +176,13 @@ export function queryCorpus(
       return sortContainsMatches(filtered, matchers, strict).slice(0, lim)
     }
     const rawOverride = options?.containsSyllablesOverride
-    const syllables =
-      rawOverride && rawOverride.length > 0 ? rawOverride : splitSyllables(needle)
+    const syllables = rawOverride && rawOverride.length > 0 ? rawOverride : splitSyllables(needle)
     if (syllables.length < 2) {
       const matchers = [needleNorm]
       const filtered = corpus.filter((w) => norm(w.word).includes(needleNorm))
       return sortContainsMatches(filtered, matchers, strict).slice(0, lim)
     }
-    const parts = syllables
-      .map((s) => norm(s))
-      .filter((s) => s.length >= 2)
+    const parts = syllables.map((s) => norm(s)).filter((s) => s.length >= 2)
 
     if (parts.length === 0) {
       const matchers = [needleNorm]

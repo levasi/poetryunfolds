@@ -34,7 +34,9 @@ describe('queryCorpus', () => {
   const getFuse = () => null
 
   it('exact mode distinguishes diacritics when strict', () => {
-    const hits = queryCorpus(fixtureLexicon, getFuse, 'exact', 'măr', 10, { strictDiacritics: true })
+    const hits = queryCorpus(fixtureLexicon, getFuse, 'exact', 'măr', 10, {
+      strictDiacritics: true,
+    })
     expect(hits.map((h) => h.word)).toEqual(['măr'])
   })
 

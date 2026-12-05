@@ -92,10 +92,7 @@ export function goldenTertiaryPxFromSecondary(secondaryPx: number): number {
 }
 
 /** Compact lifespan for cover slide (en dash between years). */
-export function formatAuthorLifespan(
-  birthYear?: number | null,
-  deathYear?: number | null,
-): string {
+export function formatAuthorLifespan(birthYear?: number | null, deathYear?: number | null): string {
   if (birthYear != null && deathYear != null) return `${birthYear}–${deathYear}`
   if (birthYear != null) return `${birthYear}–`
   if (deathYear != null) return `?–${deathYear}`
@@ -181,7 +178,10 @@ function rebalanceOrphans(slides: string[][], max: number): string[][] {
   return [...slides.slice(0, -2), newPrev, [moved, ...last]]
 }
 
-export function buildCarouselSlides(poemText: string, opts?: SplitPoemOptions): CarouselSlideModel[] {
+export function buildCarouselSlides(
+  poemText: string,
+  opts?: SplitPoemOptions,
+): CarouselSlideModel[] {
   const body = splitPoemIntoSlides(poemText, opts)
   const slides: CarouselSlideModel[] = [{ kind: 'cover' }]
   for (const lines of body) {
@@ -196,7 +196,10 @@ export interface FontScaleForBodyOptions {
 }
 
 /** Auto scale (0.65–1) from longest line so long verses still fit 1080px width; slightly tighter when a slide is full. */
-export function fontScaleForBody(lines: string[] | undefined, opts?: FontScaleForBodyOptions): number {
+export function fontScaleForBody(
+  lines: string[] | undefined,
+  opts?: FontScaleForBodyOptions,
+): number {
   if (!lines?.length) return 1
   const perSlide = opts?.linesPerSlide ?? CAROUSEL_LINES_PER_BODY_SLIDE
   const maxLen = Math.max(0, ...lines.map((l) => l.length))
@@ -223,7 +226,12 @@ export function slideFilename(poemTitle: string, slideIndex: number): string {
 }
 
 /** Instagram caption: title, author, first lines, hashtags */
-export function buildInstagramCaption(title: string, author: string, poemText: string, appHandle = '@poetryunfolds'): string {
+export function buildInstagramCaption(
+  title: string,
+  author: string,
+  poemText: string,
+  appHandle = '@poetryunfolds',
+): string {
   const excerpt = poemText
     .trim()
     .split(/\n+/)
@@ -235,7 +243,10 @@ export function buildInstagramCaption(title: string, author: string, poemText: s
 }
 
 /** Split line into segments for keyword highlighting (case-insensitive) */
-export function highlightSegments(line: string, keywords: string[]): Array<{ text: string; mark: boolean }> {
+export function highlightSegments(
+  line: string,
+  keywords: string[],
+): Array<{ text: string; mark: boolean }> {
   const cleaned = keywords.map((k) => k.trim()).filter(Boolean)
   if (!cleaned.length) return [{ text: line, mark: false }]
 

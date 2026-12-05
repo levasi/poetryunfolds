@@ -1,5 +1,9 @@
 // Admin session composable — panel access uses /api/auth/me (JWT or app session)
-interface AdminUser { id: string; email: string; role: string }
+interface AdminUser {
+  id: string
+  email: string
+  role: string
+}
 
 export function useAdmin() {
   const user = useState<AdminUser | null>('admin_user', () => null)

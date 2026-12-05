@@ -28,9 +28,9 @@ function loadRootDotenv() {
 function ensureDatabaseUrlEnv() {
   if (process.env.DATABASE_URL?.trim()) return
   const alt =
-    process.env.POSTGRES_URL?.trim()
-    || process.env.POSTGRES_PRISMA_URL?.trim()
-    || process.env.VERCEL_POSTGRES_URL?.trim()
+    process.env.POSTGRES_URL?.trim() ||
+    process.env.POSTGRES_PRISMA_URL?.trim() ||
+    process.env.VERCEL_POSTGRES_URL?.trim()
   if (alt) process.env.DATABASE_URL = alt
 }
 
@@ -71,8 +71,8 @@ function createPrismaClient() {
       : (['error'] as const)
 
   const pool =
-    globalForPrisma.__pgPool
-    ?? new Pool({
+    globalForPrisma.__pgPool ??
+    new Pool({
       connectionString: connectionStringForPg(databaseUrl),
       // Serverless: keep the pool tiny; Nitro/Vercel reuses the module across warm invokes.
       max: process.env.PRISMA_PG_POOL_MAX

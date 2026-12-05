@@ -103,7 +103,10 @@
   background-color: ph-rgb(surface-raised);
   padding: $ph-space-1-5 $p-3;
   color: ph-rgb(content-secondary);
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(edge);

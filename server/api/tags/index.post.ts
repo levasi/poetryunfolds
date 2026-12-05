@@ -6,14 +6,17 @@ import { slugify } from '~/server/utils/slug'
 import { invalidateHomeCache, invalidateTagsListCaches } from '~/server/utils/invalidatePublicCache'
 
 const schema = z.object({
-  name:     z.string().min(1).max(100),
+  name: z.string().min(1).max(100),
   category: z.enum(['mood', 'theme', 'language', 'era', 'style']).default('theme'),
-  color:    z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  color: z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}$/)
+    .optional(),
 })
 
 export default defineEventHandler(async (event) => {
   await requireAdmin(event)
-  const body   = await readBody(event)
+  const body = await readBody(event)
   const parsed = schema.safeParse(body)
   if (!parsed.success) throw createError({ statusCode: 400, statusMessage: 'Validation error' })
 

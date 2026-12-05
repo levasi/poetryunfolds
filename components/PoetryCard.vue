@@ -5,8 +5,6 @@ import { useFavorites } from '~/composables/useFavorites'
 
 const { t } = useI18n()
 
-const { labelForTag } = useTagLabel()
-
 const props = defineProps<{
   poem: Poem
   featured?: boolean
@@ -42,12 +40,6 @@ const displayTags = computed(() => {
   return tags.slice(0, 2)
 })
 
-const moodLabel = computed(() => {
-  const m = moodTag.value
-  if (!m) return ''
-  return labelForTag(m.slug, m.name)
-})
-
 // First 3 lines of poem content; trailing · · · when more remains to read
 const previewLines = computed(() => {
   const lines = props.poem.content.split('\n').filter((l) => l.trim())
@@ -58,11 +50,11 @@ const previewLines = computed(() => {
 const accentColor = computed(() => moodTag.value?.color ?? null)
 
 /** Site catalog is Romanian-only; show a flag only for unexpected non-`ro` languages. */
-const showLangFlag = computed(
-  () => props.poem.language && props.poem.language !== 'ro',
-)
+const showLangFlag = computed(() => props.poem.language && props.poem.language !== 'ro')
 const langFlags: Record<string, string> = { ro: '🇷🇴', fr: '🇫🇷', de: '🇩🇪', es: '🇪🇸' }
-const langFlag = computed(() => langFlags[props.poem.language] ?? props.poem.language?.toUpperCase())
+const langFlag = computed(
+  () => langFlags[props.poem.language] ?? props.poem.language?.toUpperCase(),
+)
 
 // ─── Quick-read modal (opened from card icon)
 const quickReadOpen = ref(false)
@@ -107,10 +99,7 @@ const hasQuickReadNext = computed(() => {
 })
 
 const showQuickReadNav = computed(
-  () =>
-    hasQuickReadPrev.value
-    || hasQuickReadNext.value
-    || quickReadNavLoading.value,
+  () => hasQuickReadPrev.value || hasQuickReadNext.value || quickReadNavLoading.value,
 )
 
 async function openQuickRead() {
@@ -192,15 +181,14 @@ watchEffect((onCleanup) => {
 <template>
   <div
     :class="[
-      layout === 'masonry' ? 'poetry-card poetry-card--masonry' : 'poetry-card poetry-card--grid-fill',
+      layout === 'masonry'
+        ? 'poetry-card poetry-card--masonry'
+        : 'poetry-card poetry-card--grid-fill',
       { 'poetry-card--featured': featured && view !== 'list' && layout !== 'masonry' },
     ]"
   >
     <!-- List view -->
-    <article
-      v-if="view === 'list'"
-      class="poetry-card__list"
-    >
+    <article v-if="view === 'list'" class="poetry-card__list">
       <div
         class="poetry-card__accent"
         :style="accentColor ? `background-color: ${accentColor}` : ''"
@@ -208,45 +196,31 @@ watchEffect((onCleanup) => {
 
       <div class="poetry-card__list-body">
         <div class="poetry-card__list-title-row">
-          <NuxtLink
-            :to="poemHref"
-            class="poetry-card__list-title-link"
-          >
+          <NuxtLink :to="poemHref" class="poetry-card__list-title-link">
             <h2 class="poetry-card__title poetry-card__title--list">
-              {{ poem.title }}<span
-                v-if="poem.writtenYear"
-                class="poetry-card__year"
-              >{{ poem.writtenYear }}</span>
+              {{ poem.title
+              }}<span v-if="poem.writtenYear" class="poetry-card__year">{{
+                poem.writtenYear
+              }}</span>
             </h2>
           </NuxtLink>
-          <span
-            v-if="showLangFlag"
-            class="poetry-card__lang"
-          >{{ langFlag }}</span>
+          <span v-if="showLangFlag" class="poetry-card__lang">{{ langFlag }}</span>
         </div>
 
-        <NuxtLink
-          v-if="author"
-          :to="`/authors/${author.slug}`"
-          class="poetry-card__author-list"
-        >
+        <NuxtLink v-if="author" :to="`/authors/${author.slug}`" class="poetry-card__author-list">
           <img
             :src="authorAvatar"
             alt=""
             loading="lazy"
             class="poetry-card__author-avatar poetry-card__author-avatar--md"
-          >
+          />
           <span>{{ author.name }}</span>
         </NuxtLink>
 
         <p class="poem-text poetry-card__preview">
           {{ previewLines }}
         </p>
-        <NuxtLink
-          :to="poemHref"
-          class="poetry-card__read-more"
-          @click.stop
-        >
+        <NuxtLink :to="poemHref" class="poetry-card__read-more" @click.stop>
           {{ t('card.readMore') }}
           <svg
             class="poetry-card__read-icon"
@@ -256,11 +230,7 @@ watchEffect((onCleanup) => {
             stroke-width="2"
             aria-hidden="true"
           >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M9 5l7 7-7 7"
-            />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </NuxtLink>
       </div>
@@ -303,10 +273,7 @@ watchEffect((onCleanup) => {
               aria-hidden="true"
             />
           </button>
-          <PoemCarouselIcon
-            :slug="poem.slug"
-            size="sm"
-          />
+          <PoemCarouselIcon :slug="poem.slug" size="sm" />
         </div>
       </div>
     </article>
@@ -318,41 +285,31 @@ watchEffect((onCleanup) => {
       :class="layout === 'masonry' ? 'poetry-card__grid--auto' : 'poetry-card__grid--fill'"
     >
       <div class="poetry-card__grid-inner">
-        <NuxtLink
-          v-if="author"
-          :to="`/authors/${author.slug}`"
-          class="poetry-card__author-grid"
-        >
+        <NuxtLink v-if="author" :to="`/authors/${author.slug}`" class="poetry-card__author-grid">
           <img
             :src="authorAvatar"
             alt=""
             loading="lazy"
             class="poetry-card__author-avatar poetry-card__author-avatar--sm"
-          >
+          />
           <span class="poetry-card__author-name">{{ author.name }}</span>
         </NuxtLink>
 
         <div class="poetry-card__grid-title">
-          <NuxtLink
-            :to="poemHref"
-            class="poetry-card__grid-title-link"
-          >
+          <NuxtLink :to="poemHref" class="poetry-card__grid-title-link">
             <h2
               class="poetry-card__title"
               :class="featured ? 'poetry-card__title--featured' : 'poetry-card__title--card'"
             >
-              {{ poem.title }}<span
-                v-if="poem.writtenYear"
-                class="poetry-card__year"
-              >{{ poem.writtenYear }}</span>
+              {{ poem.title
+              }}<span v-if="poem.writtenYear" class="poetry-card__year">{{
+                poem.writtenYear
+              }}</span>
             </h2>
           </NuxtLink>
         </div>
 
-        <div
-          v-if="displayTags.length"
-          class="poetry-card__tags"
-        >
+        <div v-if="displayTags.length" class="poetry-card__tags">
           <TagBadge
             v-for="tag in displayTags"
             :key="tag.id"
@@ -414,11 +371,7 @@ watchEffect((onCleanup) => {
                   aria-hidden="true"
                 />
               </button>
-              <PoemCarouselIcon
-                :slug="poem.slug"
-                size="sm"
-                class="poetry-card__carousel"
-              />
+              <PoemCarouselIcon :slug="poem.slug" size="sm" class="poetry-card__carousel" />
             </div>
           </div>
         </div>
@@ -428,11 +381,7 @@ watchEffect((onCleanup) => {
 
   <Teleport to="body">
     <Transition name="quick-read-fade">
-      <div
-        v-if="quickReadOpen"
-        class="quick-read"
-        @click.self="closeQuickRead"
-      >
+      <div v-if="quickReadOpen" class="quick-read" @click.self="closeQuickRead">
         <div
           role="dialog"
           aria-modal="true"
@@ -456,7 +405,7 @@ watchEffect((onCleanup) => {
                   height="40"
                   loading="lazy"
                   class="quick-read__author-avatar"
-                >
+                />
               </NuxtLink>
               <div class="quick-read__header-text">
                 <div class="quick-read__title-row">
@@ -469,10 +418,7 @@ watchEffect((onCleanup) => {
                       {{ readerPoem.title }}
                     </h3>
                   </NuxtLink>
-                  <PoemCarouselIcon
-                    :slug="readerPoem.slug"
-                    size="sm"
-                  />
+                  <PoemCarouselIcon :slug="readerPoem.slug" size="sm" />
                 </div>
                 <NuxtLink
                   v-if="readerAuthor && readerAuthorHref"
@@ -485,10 +431,7 @@ watchEffect((onCleanup) => {
               </div>
             </div>
             <div class="quick-read__close-row">
-              <CloseButton
-                :label="t('card.quickReadClose')"
-                @click="closeQuickRead"
-              />
+              <CloseButton :label="t('card.quickReadClose')" @click="closeQuickRead" />
             </div>
           </header>
 
@@ -523,11 +466,7 @@ watchEffect((onCleanup) => {
                   stroke-width="2"
                   aria-hidden="true"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M15 19l-7-7 7-7"
-                  />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
               <button
@@ -545,11 +484,7 @@ watchEffect((onCleanup) => {
                   stroke-width="2"
                   aria-hidden="true"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M9 5l7 7-7 7"
-                  />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </button>
             </div>

@@ -11,15 +11,8 @@ const activeSection = computed(() => docsTabForPath(route.path))
 </script>
 
 <template>
-  <nav
-    class="docs-sidebar-nav"
-    aria-label="Documentation"
-  >
-    <div
-      v-for="group in docsTabGroups"
-      :key="group.id"
-      class="docs-nav-section"
-    >
+  <nav class="docs-sidebar-nav" aria-label="Documentation">
+    <div v-for="group in docsTabGroups" :key="group.id" class="docs-nav-section">
       <p
         class="docs-nav-section-label"
         :class="{ 'docs-nav-section-label--active': activeSection === group.id }"
@@ -27,14 +20,8 @@ const activeSection = computed(() => docsTabForPath(route.path))
         {{ group.label }}
       </p>
 
-      <ul
-        class="docs-nav-submenu"
-        :aria-label="group.label"
-      >
-        <li
-          v-for="item in group.items"
-          :key="item.to"
-        >
+      <ul class="docs-nav-submenu" :aria-label="group.label">
+        <li v-for="item in group.items" :key="item.to">
           <NuxtLink
             :to="item.to"
             class="docs-nav-link"

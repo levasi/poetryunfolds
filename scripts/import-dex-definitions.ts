@@ -112,7 +112,11 @@ async function main() {
   const parser = new PDFParse({ verbosityLevel: 0, data: buf })
   await parser.load()
   const res = await parser.getText()
-  const text = (res && typeof res === 'object' && 'text' in res ? String((res as { text?: unknown }).text ?? '') : String(res ?? '')).trim()
+  const text = (
+    res && typeof res === 'object' && 'text' in res
+      ? String((res as { text?: unknown }).text ?? '')
+      : String(res ?? '')
+  ).trim()
   if (!text) throw new Error('Empty PDF text')
 
   const lines = text.split(/\r?\n/)
@@ -160,7 +164,11 @@ async function main() {
 
   const toUpdate: Array<{ word: string; definition: string }> = []
   const toCreate: Array<
-    ReturnType<typeof wordToLexiconFields> & { definition: string; synonymsJson: string; antonymsJson: string }
+    ReturnType<typeof wordToLexiconFields> & {
+      definition: string
+      synonymsJson: string
+      antonymsJson: string
+    }
   > = []
 
   let skippedInvalid = 0
@@ -177,7 +185,9 @@ async function main() {
     toCreate.push({ ...fields, definition: e.definition, synonymsJson: '[]', antonymsJson: '[]' })
   }
 
-  console.log(`[dex] plan: update=${toUpdate.length}, create=${toCreate.length}, skipped_invalid=${skippedInvalid}`)
+  console.log(
+    `[dex] plan: update=${toUpdate.length}, create=${toCreate.length}, skipped_invalid=${skippedInvalid}`,
+  )
 
   // Bulk UPDATE via VALUES join (fast; overwrites duplicates from PDF)
   for (const group of chunk(toUpdate, UPDATE_BATCH)) {
@@ -208,4 +218,3 @@ main()
   .finally(async () => {
     await prisma.$disconnect()
   })
-

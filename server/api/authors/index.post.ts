@@ -6,21 +6,25 @@ import { slugify, uniqueSlug } from '~/server/utils/slug'
 import { invalidateAuthorsListCaches } from '~/server/utils/invalidatePublicCache'
 
 const schema = z.object({
-  name:        z.string().min(1).max(200),
-  bio:         z.string().optional(),
-  birthYear:   z.number().int().optional(),
-  deathYear:   z.number().int().optional(),
+  name: z.string().min(1).max(200),
+  bio: z.string().optional(),
+  birthYear: z.number().int().optional(),
+  deathYear: z.number().int().optional(),
   nationality: z.string().optional(),
-  imageUrl:    z.string().url().optional().or(z.literal('')),
+  imageUrl: z.string().url().optional().or(z.literal('')),
 })
 
 export default defineEventHandler(async (event) => {
   await requireAdmin(event)
-  const body   = await readBody(event)
+  const body = await readBody(event)
   const parsed = schema.safeParse(body)
 
   if (!parsed.success) {
-    throw createError({ statusCode: 400, statusMessage: 'Validation error', data: parsed.error.flatten() })
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Validation error',
+      data: parsed.error.flatten(),
+    })
   }
 
   const data = parsed.data

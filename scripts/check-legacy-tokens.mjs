@@ -7,11 +7,7 @@ import { readdir, readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 
 const ROOT = new URL('..', import.meta.url).pathname
-const SCAN_DIRS = [
-  join(ROOT, 'components'),
-  join(ROOT, 'pages'),
-  join(ROOT, 'layouts'),
-]
+const SCAN_DIRS = [join(ROOT, 'components'), join(ROOT, 'pages'), join(ROOT, 'layouts')]
 const SCAN_FILES = [
   join(ROOT, 'app.vue'),
   join(ROOT, 'error.vue'),
@@ -29,10 +25,13 @@ async function walk(dir) {
     const path = join(dir, entry.name)
     if (entry.isDirectory()) {
       if (entry.name === 'node_modules' || entry.name === '.output') continue
-      files.push(...await walk(path))
+      files.push(...(await walk(path)))
     } else if (
-      (entry.name.endsWith('.vue') || entry.name.endsWith('.ts') || entry.name.endsWith('.css') || entry.name.endsWith('.scss'))
-      && !SKIP_SUFFIXES.some((s) => entry.name.endsWith(s))
+      (entry.name.endsWith('.vue') ||
+        entry.name.endsWith('.ts') ||
+        entry.name.endsWith('.css') ||
+        entry.name.endsWith('.scss')) &&
+      !SKIP_SUFFIXES.some((s) => entry.name.endsWith(s))
     ) {
       files.push(path)
     }
@@ -45,7 +44,7 @@ async function collectFiles() {
   for (const dir of SCAN_DIRS) {
     try {
       const st = await stat(dir)
-      if (st.isDirectory()) files.push(...await walk(dir))
+      if (st.isDirectory()) files.push(...(await walk(dir)))
     } catch {
       // skip missing dirs
     }

@@ -27,9 +27,7 @@ const poemHref = computed(() => {
   return `/poems/${props.poem.slug}`
 })
 
-const authorHref = computed(() =>
-  author.value?.slug ? `/authors/${author.value.slug}` : null,
-)
+const authorHref = computed(() => (author.value?.slug ? `/authors/${author.value.slug}` : null))
 
 const copied = ref(false)
 const bodyRef = ref<HTMLElement | null>(null)
@@ -105,15 +103,12 @@ watch(
   },
 )
 
-watch(
-  sideActionsVisible,
-  (visible) => {
-    nextTick(() => {
-      if (props.active) animateActions(visible)
-      else setActionsImmediate(visible)
-    })
-  },
-)
+watch(sideActionsVisible, (visible) => {
+  nextTick(() => {
+    if (props.active) animateActions(visible)
+    else setActionsImmediate(visible)
+  })
+})
 
 onMounted(() => {
   nextTick(() => setActionsImmediate(sideActionsVisible.value))
@@ -124,9 +119,10 @@ onBeforeUnmount(() => {
 })
 
 async function sharePoem() {
-  const path = typeof poemHref.value === 'string'
-    ? poemHref.value
-    : `${poemHref.value.path}?poem=${poemHref.value.query.poem}`
+  const path =
+    typeof poemHref.value === 'string'
+      ? poemHref.value
+      : `${poemHref.value.path}?poem=${poemHref.value.query.poem}`
   const url = `${window.location.origin}${path}`
   const result = await shareOrCopyUrl({ title: props.poem.title, url })
   if (result !== 'copied') return
@@ -138,20 +134,10 @@ async function sharePoem() {
 </script>
 
 <template>
-  <article
-    class="poem-reel-slide"
-    :aria-label="poem.title"
-  >
-    <div
-      ref="bodyRef"
-      class="poem-reel-slide__body"
-    >
+  <article class="poem-reel-slide" :aria-label="poem.title">
+    <div ref="bodyRef" class="poem-reel-slide__body">
       <header class="poem-reel-slide__header">
-        <NuxtLink
-          v-if="author"
-          :to="authorHref || undefined"
-          class="poem-reel-slide__author"
-        >
+        <NuxtLink v-if="author" :to="authorHref || undefined" class="poem-reel-slide__author">
           <img
             v-if="avatarSrc"
             :src="avatarSrc"
@@ -160,7 +146,7 @@ async function sharePoem() {
             height="40"
             class="poem-reel-slide__avatar"
             :loading="active ? 'eager' : 'lazy'"
-          >
+          />
           <div class="poem-reel-slide__author-meta">
             <p class="poem-reel-slide__author-name">
               {{ author.name }}
@@ -168,28 +154,18 @@ async function sharePoem() {
           </div>
         </NuxtLink>
         <h2 class="poem-reel-slide__title">
-          <NuxtLink
-            :to="poemHref"
-            class="poem-reel-slide__title-link"
-          >
+          <NuxtLink :to="poemHref" class="poem-reel-slide__title-link">
             {{ poem.title }}
           </NuxtLink>
         </h2>
       </header>
 
-      <div
-        class="poem-reel-slide__content"
-        :style="poemBodyStyle"
-      >
+      <div class="poem-reel-slide__content" :style="poemBodyStyle">
         {{ poem.content }}
       </div>
     </div>
 
-    <div
-      ref="actionsRef"
-      class="poem-reel-slide__actions"
-      :aria-hidden="!sideActionsVisible"
-    >
+    <div ref="actionsRef" class="poem-reel-slide__actions" :aria-hidden="!sideActionsVisible">
       <button
         type="button"
         class="poem-reel-slide__action"
@@ -217,11 +193,7 @@ async function sharePoem() {
         @click="sharePoem"
       >
         <span class="poem-reel-slide__action-btn">
-          <Icon
-            icon="heroicons:share"
-            class="poem-reel-slide__action-icon"
-            aria-hidden="true"
-          />
+          <Icon icon="heroicons:share" class="poem-reel-slide__action-icon" aria-hidden="true" />
         </span>
       </button>
 

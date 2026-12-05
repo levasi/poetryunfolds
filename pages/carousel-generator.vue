@@ -49,14 +49,7 @@ const { user, fetchMe, isLoggedIn } = useAuth()
 const skipCarouselSampleLoad = ref(false)
 
 type CarouselSettingsPanelId =
-  | 'font'
-  | 'theme'
-  | 'keywords'
-  | 'lines'
-  | 'size'
-  | 'lineHeight'
-  | 'weights'
-  | 'caption'
+  'font' | 'theme' | 'keywords' | 'lines' | 'size' | 'lineHeight' | 'weights' | 'caption'
 
 const openSettingsPanel = ref<CarouselSettingsPanelId | null>(null)
 const settingsRailRef = ref<HTMLElement | null>(null)
@@ -134,18 +127,22 @@ useSeoMeta({
 
 useHead({
   link: [{ rel: 'canonical', href: canonicalUrl }],
-  script: [{
-    type: 'application/ld+json',
-    innerHTML: computed(() => JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: t('carousel.seoTitle'),
-      description: t('carousel.seoDesc'),
-      applicationCategory: 'DesignApplication',
-      operatingSystem: 'Web',
-      url: canonicalUrl.value,
-    })),
-  }],
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: computed(() =>
+        JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: t('carousel.seoTitle'),
+          description: t('carousel.seoDesc'),
+          applicationCategory: 'DesignApplication',
+          operatingSystem: 'Web',
+          url: canonicalUrl.value,
+        }),
+      ),
+    },
+  ],
 })
 
 const title = ref('')
@@ -162,9 +159,7 @@ const aspectRatioId = ref<CarouselAspectRatioId>(DEFAULT_CAROUSEL_ASPECT_RATIO_I
 const selectedAspectRatio = computed(() => getCarouselAspectRatio(aspectRatioId.value))
 const carouselWidth = computed(() => selectedAspectRatio.value.width)
 const carouselHeight = computed(() => selectedAspectRatio.value.height)
-const carouselExportSizeLabel = computed(
-  () => `${carouselWidth.value}×${carouselHeight.value}`,
-)
+const carouselExportSizeLabel = computed(() => `${carouselWidth.value}×${carouselHeight.value}`)
 const ctaText = ref('')
 const keywordInput = ref('')
 const keywords = computed(() =>
@@ -219,9 +214,12 @@ function nextCarouselTheme() {
   cycleCarouselTheme(1)
 }
 
-const { data: siteDefaults } = await useFetch<CarouselSiteDefaultsPayload>('/api/carousel/defaults', {
-  key: 'carousel-site-defaults',
-})
+const { data: siteDefaults } = await useFetch<CarouselSiteDefaultsPayload>(
+  '/api/carousel/defaults',
+  {
+    key: 'carousel-site-defaults',
+  },
+)
 
 function applyCarouselTypographyFromSiteDefaults(d: CarouselSiteDefaultsPayload) {
   carouselFontKey.value = d.carouselFontKey
@@ -273,8 +271,7 @@ const showManualPoemFields = computed(() => !isLibraryPoemContext.value)
 /** Catalog poem: title & body editable for poem editors and the site owner. */
 const canEditCatalogTitleAndPoem = computed(
   () =>
-    isLibraryPoemContext.value &&
-    isPoemEditorRoleOrSiteOwner(user.value?.role, user.value?.email),
+    isLibraryPoemContext.value && isPoemEditorRoleOrSiteOwner(user.value?.role, user.value?.email),
 )
 
 /** Title + poem inputs (manual draft, or catalog poem with edit permission). */
@@ -409,20 +406,23 @@ function buildInstaPostSaveBody(): UserInstaPostPayload {
 async function saveStaffPoemCarouselSettings() {
   const slug = loadedPoemSlug.value
   if (!slug || !showCarouselStaffSaveCard.value) return
-  await $fetch<PoemCarouselSettingsPayload>(`/api/poems/${encodeURIComponent(slug)}/carousel-font`, {
-    method: 'PUT',
-    credentials: 'include',
-    body: {
-      theme: theme.value,
-      carouselFontKey: carouselFontKey.value as UserInstaPostPayload['carouselFontKey'],
-      linesPerSlide: linesPerSlide.value,
-      bodyFontSizeScale: bodyFontSizeScale.value,
-      bodyLineHeight: bodyLineHeight.value,
-      bodyFontWeight: bodyFontWeight.value,
-      titleFontWeight: titleFontWeight.value,
-      keywordInput: keywordInput.value,
+  await $fetch<PoemCarouselSettingsPayload>(
+    `/api/poems/${encodeURIComponent(slug)}/carousel-font`,
+    {
+      method: 'PUT',
+      credentials: 'include',
+      body: {
+        theme: theme.value,
+        carouselFontKey: carouselFontKey.value as UserInstaPostPayload['carouselFontKey'],
+        linesPerSlide: linesPerSlide.value,
+        bodyFontSizeScale: bodyFontSizeScale.value,
+        bodyLineHeight: bodyLineHeight.value,
+        bodyFontWeight: bodyFontWeight.value,
+        titleFontWeight: titleFontWeight.value,
+        keywordInput: keywordInput.value,
+      },
     },
-  })
+  )
   poemCarouselOverridesFromDb.value = true
 }
 
@@ -462,10 +462,7 @@ async function saveInstaPostToAccount() {
       e && typeof e === 'object' && 'statusCode' in e
         ? (e as { statusCode?: number }).statusCode
         : undefined
-    const msg =
-      code === 401
-        ? t('carousel.defaultsSaveError401')
-        : t('carousel.instaPostSaveError')
+    const msg = code === 401 ? t('carousel.defaultsSaveError401') : t('carousel.instaPostSaveError')
     alert(msg)
   } finally {
     savingCurrentPoemCarousel.value = false
@@ -488,7 +485,9 @@ watch(
 )
 
 /** Set when a poem is loaded from the library so we use DB author photo + slug. */
-const authorAvatarFromPoem = ref<{ slug: string; name: string; imageUrl?: string | null } | null>(null)
+const authorAvatarFromPoem = ref<{ slug: string; name: string; imageUrl?: string | null } | null>(
+  null,
+)
 
 function slugSeedFromName(name: string) {
   return (
@@ -793,7 +792,9 @@ const previewScale = computed(() =>
 const previewModalScale = computed(() =>
   scaleToFit(
     previewModalAvailWidth.value,
-    previewModalAvailHeight.value > 0 ? previewModalAvailHeight.value : previewModalAvailWidth.value,
+    previewModalAvailHeight.value > 0
+      ? previewModalAvailHeight.value
+      : previewModalAvailWidth.value,
     carouselWidth.value,
     carouselHeight.value,
   ),
@@ -855,7 +856,9 @@ async function exportZip() {
       slideCount: slideModels.value.length,
       canvasSize: exportCanvasSize.value,
       getCaptureRoot,
-      setExportIndex: (i) => { exportIndex.value = i },
+      setExportIndex: (i) => {
+        exportIndex.value = i
+      },
     })
   } catch (e) {
     console.error(e)
@@ -945,8 +948,7 @@ function applyLoadedPoem(full: Poem) {
   applyAuthorMetaFromApi(full.author)
   poemText.value = full.content
   poemWrittenYear.value =
-    full.writtenPeriod?.trim() ||
-    (full.writtenYear != null ? String(full.writtenYear) : '')
+    full.writtenPeriod?.trim() || (full.writtenYear != null ? String(full.writtenYear) : '')
   loadedPoemSubmittedByUserId.value = full.submittedByUserId ?? null
   const parsed = parsePoemCarouselSettings(full.carouselFontSettings)
   if (parsed) {
@@ -992,10 +994,9 @@ if (typeof initialSavedPost === 'string' && initialSavedPost.trim()) {
   await loadFromSavedInstaPost(initialSavedPost.trim())
 } else if (typeof initialPoemSlug === 'string' && initialPoemSlug.trim()) {
   const slug = initialPoemSlug.trim()
-  const { data: initialPoem } = await useFetch<Poem>(
-    `/api/poems/${encodeURIComponent(slug)}`,
-    { key: `carousel-generator-poem-${slug}` },
-  )
+  const { data: initialPoem } = await useFetch<Poem>(`/api/poems/${encodeURIComponent(slug)}`, {
+    key: `carousel-generator-poem-${slug}`,
+  })
   if (initialPoem.value) applyLoadedPoem(initialPoem.value)
   else await loadFromSlug(slug)
 } else {
@@ -1089,10 +1090,15 @@ function onTouchEnd(e: TouchEvent) {
     <div class="carousel-page__toolbar" aria-label="Instrumente post Instagram">
       <div class="carousel-page__toolbar-row">
         <div class="carousel-page__toolbar-left">
-          <NuxtLink v-if="loadedPoemSlug" :to="authorAvatarFromPoem
-            ? { path: `/authors/${authorAvatarFromPoem.slug}`, query: { poem: loadedPoemSlug } }
-            : `/poems/${loadedPoemSlug}`"
-            class="carousel-page__toolbar-source-group carousel-page__toolbar-poem-link">
+          <NuxtLink
+            v-if="loadedPoemSlug"
+            :to="
+              authorAvatarFromPoem
+                ? { path: `/authors/${authorAvatarFromPoem.slug}`, query: { poem: loadedPoemSlug } }
+                : `/poems/${loadedPoemSlug}`
+            "
+            class="carousel-page__toolbar-source-group carousel-page__toolbar-poem-link"
+          >
             <span class="carousel-page__toolbar-icon" aria-hidden="true">
               <Icon icon="heroicons:book-open" class="carousel-page__icon" />
             </span>
@@ -1110,21 +1116,41 @@ function onTouchEnd(e: TouchEvent) {
               <span class="carousel-page__toolbar-source">{{ t('carousel.sourceOwn') }}</span>
             </span>
           </span>
-          <button v-if="loadedPoemSlug" type="button" class="ds-btn-secondary ds-btn--xs carousel-page__toolbar-link"
-            @click="switchToOwnPoem">
+          <button
+            v-if="loadedPoemSlug"
+            type="button"
+            class="ds-btn-secondary ds-btn--xs carousel-page__toolbar-link"
+            @click="switchToOwnPoem"
+          >
             {{ t('carousel.writeOwnPoem') }}
           </button>
         </div>
 
         <div class="carousel-page__toolbar-right">
-          <button type="button" class="ds-btn-secondary" :disabled="savingCurrentPoemCarousel"
-            :title="carouselSaveFabTitle" :aria-label="carouselSaveFabTitle" @click="saveInstaPostToAccount">
+          <button
+            type="button"
+            class="ds-btn-secondary"
+            :disabled="savingCurrentPoemCarousel"
+            :title="carouselSaveFabTitle"
+            :aria-label="carouselSaveFabTitle"
+            @click="saveInstaPostToAccount"
+          >
             <span v-if="savingCurrentPoemCarousel" class="ph-spinner" aria-hidden="true" />
-            <Icon v-else icon="heroicons:bookmark-square" class="carousel-page__icon" aria-hidden="true" />
+            <Icon
+              v-else
+              icon="heroicons:bookmark-square"
+              class="carousel-page__icon"
+              aria-hidden="true"
+            />
             {{ t('carousel.toolbarSave') }}
           </button>
-          <button type="button" class="ds-btn-primary" :disabled="exporting"
-            :title="t('carousel.exportHint', { size: carouselExportSizeLabel })" @click="openExportConfirm">
+          <button
+            type="button"
+            class="ds-btn-primary"
+            :disabled="exporting"
+            :title="t('carousel.exportHint', { size: carouselExportSizeLabel })"
+            @click="openExportConfirm"
+          >
             <Icon icon="heroicons:arrow-down-tray" class="carousel-page__icon" aria-hidden="true" />
             {{ exporting ? t('carousel.exporting') : t('carousel.downloadZipShort') }}
           </button>
@@ -1140,55 +1166,124 @@ function onTouchEnd(e: TouchEvent) {
           <div class="carousel-page__stack">
             <div class="carousel-page__stack">
               <div>
-                <label class="field-label" for="carousel-manual-author">{{ t('carousel.fieldAuthor') }}</label>
-                <input id="carousel-manual-author" v-model="author" type="text" class="ds-input"
-                  :placeholder="t('carousel.phAuthor')" autocomplete="off" />
+                <label class="field-label" for="carousel-manual-author">{{
+                  t('carousel.fieldAuthor')
+                }}</label>
+                <input
+                  id="carousel-manual-author"
+                  v-model="author"
+                  type="text"
+                  class="ds-input"
+                  :placeholder="t('carousel.phAuthor')"
+                  autocomplete="off"
+                />
               </div>
               <div>
-                <label class="field-label" for="carousel-manual-nationality">{{ t('carousel.fieldNationality')
+                <label class="field-label" for="carousel-manual-nationality">{{
+                  t('carousel.fieldNationality')
                 }}</label>
-                <input id="carousel-manual-nationality" v-model="authorNationality" type="text" class="ds-input"
-                  :placeholder="t('carousel.phNationality')" autocomplete="off" />
+                <input
+                  id="carousel-manual-nationality"
+                  v-model="authorNationality"
+                  type="text"
+                  class="ds-input"
+                  :placeholder="t('carousel.phNationality')"
+                  autocomplete="off"
+                />
               </div>
               <div class="carousel-page__weight-grid">
                 <div>
-                  <label class="field-label" for="carousel-manual-birth-year">{{ t('carousel.fieldBirthYear') }}</label>
-                  <input id="carousel-manual-birth-year" v-model="authorBirthYear" type="text" inputmode="numeric"
-                    maxlength="12" class="ds-input carousel-page__year-input" :placeholder="t('carousel.phBirthYear')"
-                    autocomplete="off" />
+                  <label class="field-label" for="carousel-manual-birth-year">{{
+                    t('carousel.fieldBirthYear')
+                  }}</label>
+                  <input
+                    id="carousel-manual-birth-year"
+                    v-model="authorBirthYear"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="12"
+                    class="ds-input carousel-page__year-input"
+                    :placeholder="t('carousel.phBirthYear')"
+                    autocomplete="off"
+                  />
                 </div>
                 <div>
-                  <label class="field-label" for="carousel-manual-death-year">{{ t('carousel.fieldDeathYear') }}</label>
-                  <input id="carousel-manual-death-year" v-model="authorDeathYear" type="text" inputmode="numeric"
-                    maxlength="12" class="ds-input carousel-page__year-input" :placeholder="t('carousel.phDeathYear')"
-                    autocomplete="off" />
+                  <label class="field-label" for="carousel-manual-death-year">{{
+                    t('carousel.fieldDeathYear')
+                  }}</label>
+                  <input
+                    id="carousel-manual-death-year"
+                    v-model="authorDeathYear"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="12"
+                    class="ds-input carousel-page__year-input"
+                    :placeholder="t('carousel.phDeathYear')"
+                    autocomplete="off"
+                  />
                 </div>
               </div>
             </div>
             <div>
-              <label class="field-label" for="carousel-manual-title">{{ t('carousel.fieldTitle') }}</label>
-              <input id="carousel-manual-title" v-model="title" type="text" class="ds-input"
-                :placeholder="t('carousel.phTitle')" autocomplete="off" />
+              <label class="field-label" for="carousel-manual-title">{{
+                t('carousel.fieldTitle')
+              }}</label>
+              <input
+                id="carousel-manual-title"
+                v-model="title"
+                type="text"
+                class="ds-input"
+                :placeholder="t('carousel.phTitle')"
+                autocomplete="off"
+              />
             </div>
             <div>
-              <label class="field-label" for="carousel-manual-poem">{{ t('carousel.fieldPoem') }}</label>
-              <textarea id="carousel-manual-poem" v-model="poemText" rows="12"
-                class="ds-input carousel-page__poem-textarea" :placeholder="t('carousel.phPoem')" spellcheck="true" />
+              <label class="field-label" for="carousel-manual-poem">{{
+                t('carousel.fieldPoem')
+              }}</label>
+              <textarea
+                id="carousel-manual-poem"
+                v-model="poemText"
+                rows="12"
+                class="ds-input carousel-page__poem-textarea"
+                :placeholder="t('carousel.phPoem')"
+                spellcheck="true"
+              />
             </div>
             <div>
-              <label class="field-label" for="carousel-written-year">{{ t('carousel.fieldPoemWrittenYear') }}</label>
-              <input id="carousel-written-year" v-model="poemWrittenYear" type="text" inputmode="numeric" maxlength="12"
-                class="ds-input carousel-page__year-input" :placeholder="t('carousel.phPoemWrittenYear')"
-                autocomplete="off" />
+              <label class="field-label" for="carousel-written-year">{{
+                t('carousel.fieldPoemWrittenYear')
+              }}</label>
+              <input
+                id="carousel-written-year"
+                v-model="poemWrittenYear"
+                type="text"
+                inputmode="numeric"
+                maxlength="12"
+                class="ds-input carousel-page__year-input"
+                :placeholder="t('carousel.phPoemWrittenYear')"
+                autocomplete="off"
+              />
             </div>
-            <div v-if="canEditCatalogTitleAndPoem && loadedPoemSlug" class="carousel-page__inline-actions">
-              <button type="button" class="ds-btn-secondary" :disabled="savingCatalogPoemContent"
-                @click="saveCatalogPoemContent">
+            <div
+              v-if="canEditCatalogTitleAndPoem && loadedPoemSlug"
+              class="carousel-page__inline-actions"
+            >
+              <button
+                type="button"
+                class="ds-btn-secondary"
+                :disabled="savingCatalogPoemContent"
+                @click="saveCatalogPoemContent"
+              >
                 <span v-if="savingCatalogPoemContent" class="ph-spinner" aria-hidden="true" />
                 {{ t('carousel.saveCatalogPoemContent') }}
               </button>
-              <span v-if="catalogPoemContentJustSaved" class="carousel-page__success" role="status">{{
-                t('carousel.catalogPoemContentSaved') }}</span>
+              <span
+                v-if="catalogPoemContentJustSaved"
+                class="carousel-page__success"
+                role="status"
+                >{{ t('carousel.catalogPoemContentSaved') }}</span
+              >
             </div>
           </div>
         </section>
@@ -1198,10 +1293,16 @@ function onTouchEnd(e: TouchEvent) {
             <p v-if="author.trim()" class="carousel-page__poem-readonly-author">
               {{ author }}
             </p>
-            <p v-if="authorNationality.trim() || authorBirthYear.trim() || authorDeathYear.trim()"
-              class="carousel-page__poem-readonly-meta">
+            <p
+              v-if="authorNationality.trim() || authorBirthYear.trim() || authorDeathYear.trim()"
+              class="carousel-page__poem-readonly-meta"
+            >
               <template v-if="authorNationality.trim()">{{ authorNationality.trim() }}</template>
-              <template v-if="authorNationality.trim() && (authorBirthYear.trim() || authorDeathYear.trim())">
+              <template
+                v-if="
+                  authorNationality.trim() && (authorBirthYear.trim() || authorDeathYear.trim())
+                "
+              >
                 ·
               </template>
               <template v-if="authorBirthYear.trim() || authorDeathYear.trim()">
@@ -1231,14 +1332,34 @@ function onTouchEnd(e: TouchEvent) {
             <div>
               <label class="field-label">{{ t('carousel.fieldTheme') }}</label>
               <div class="carousel-page__font-row">
-                <button type="button" class="ds-icon-btn" :disabled="CAROUSEL_THEME_IDS.length < 2"
-                  :aria-label="t('carousel.prevTheme')" :title="t('carousel.prevTheme')" @click="prevCarouselTheme">
-                  <Icon icon="heroicons:chevron-left" class="carousel-page__icon" aria-hidden="true" />
+                <button
+                  type="button"
+                  class="ds-icon-btn"
+                  :disabled="CAROUSEL_THEME_IDS.length < 2"
+                  :aria-label="t('carousel.prevTheme')"
+                  :title="t('carousel.prevTheme')"
+                  @click="prevCarouselTheme"
+                >
+                  <Icon
+                    icon="heroicons:chevron-left"
+                    class="carousel-page__icon"
+                    aria-hidden="true"
+                  />
                 </button>
                 <CarouselThemeSelect v-model="theme" class="carousel-page__font-select" />
-                <button type="button" class="ds-icon-btn" :disabled="CAROUSEL_THEME_IDS.length < 2"
-                  :aria-label="t('carousel.nextTheme')" :title="t('carousel.nextTheme')" @click="nextCarouselTheme">
-                  <Icon icon="heroicons:chevron-right" class="carousel-page__icon" aria-hidden="true" />
+                <button
+                  type="button"
+                  class="ds-icon-btn"
+                  :disabled="CAROUSEL_THEME_IDS.length < 2"
+                  :aria-label="t('carousel.nextTheme')"
+                  :title="t('carousel.nextTheme')"
+                  @click="nextCarouselTheme"
+                >
+                  <Icon
+                    icon="heroicons:chevron-right"
+                    class="carousel-page__icon"
+                    aria-hidden="true"
+                  />
                 </button>
               </div>
             </div>
@@ -1246,14 +1367,34 @@ function onTouchEnd(e: TouchEvent) {
             <div>
               <label class="field-label">{{ t('carousel.fieldFont') }}</label>
               <div class="carousel-page__font-row">
-                <button type="button" class="ds-icon-btn" :disabled="carouselFontKeys.length < 2"
-                  aria-label="Font anterior" title="Font anterior" @click="prevCarouselFont">
-                  <Icon icon="heroicons:chevron-left" class="carousel-page__icon" aria-hidden="true" />
+                <button
+                  type="button"
+                  class="ds-icon-btn"
+                  :disabled="carouselFontKeys.length < 2"
+                  aria-label="Font anterior"
+                  title="Font anterior"
+                  @click="prevCarouselFont"
+                >
+                  <Icon
+                    icon="heroicons:chevron-left"
+                    class="carousel-page__icon"
+                    aria-hidden="true"
+                  />
                 </button>
                 <CarouselFontSelect v-model="carouselFontKey" class="carousel-page__font-select" />
-                <button type="button" class="ds-icon-btn" :disabled="carouselFontKeys.length < 2"
-                  aria-label="Font următor" title="Font următor" @click="nextCarouselFont">
-                  <Icon icon="heroicons:chevron-right" class="carousel-page__icon" aria-hidden="true" />
+                <button
+                  type="button"
+                  class="ds-icon-btn"
+                  :disabled="carouselFontKeys.length < 2"
+                  aria-label="Font următor"
+                  title="Font următor"
+                  @click="nextCarouselFont"
+                >
+                  <Icon
+                    icon="heroicons:chevron-right"
+                    class="carousel-page__icon"
+                    aria-hidden="true"
+                  />
                 </button>
               </div>
             </div>
@@ -1261,8 +1402,14 @@ function onTouchEnd(e: TouchEvent) {
             <div>
               <label class="field-label">{{ t('carousel.fieldLinesPerSlide') }}</label>
               <div class="carousel-page__range-row">
-                <input v-model.number="linesPerSlide" type="range" min="4" max="16" step="1"
-                  class="carousel-page__range" />
+                <input
+                  v-model.number="linesPerSlide"
+                  type="range"
+                  min="4"
+                  max="16"
+                  step="1"
+                  class="carousel-page__range"
+                />
                 <span class="carousel-page__range-val">{{ linesPerSlide }}</span>
               </div>
             </div>
@@ -1270,19 +1417,31 @@ function onTouchEnd(e: TouchEvent) {
             <div>
               <label class="field-label">{{ t('carousel.fieldBodyFontSize') }}</label>
               <div class="carousel-page__range-row">
-                <input v-model.number="bodyFontSizeScale" type="range" min="0.7" max="2" step="0.05"
-                  class="carousel-page__range" />
-                <span class="carousel-page__range-val carousel-page__range-val--wide">{{
-                  Math.round(bodyFontSizeScale * 100)
-                }}%</span>
+                <input
+                  v-model.number="bodyFontSizeScale"
+                  type="range"
+                  min="0.7"
+                  max="2"
+                  step="0.05"
+                  class="carousel-page__range"
+                />
+                <span class="carousel-page__range-val carousel-page__range-val--wide"
+                  >{{ Math.round(bodyFontSizeScale * 100) }}%</span
+                >
               </div>
             </div>
 
             <div>
               <label class="field-label">{{ t('carousel.fieldLineHeight') }}</label>
               <div class="carousel-page__range-row">
-                <input v-model.number="bodyLineHeight" type="range" min="1.15" max="2.25" step="0.05"
-                  class="carousel-page__range" />
+                <input
+                  v-model.number="bodyLineHeight"
+                  type="range"
+                  min="1.15"
+                  max="2.25"
+                  step="0.05"
+                  class="carousel-page__range"
+                />
                 <span class="carousel-page__range-val carousel-page__range-val--wide">{{
                   bodyLineHeight.toFixed(2)
                 }}</span>
@@ -1290,27 +1449,46 @@ function onTouchEnd(e: TouchEvent) {
             </div>
 
             <div>
-              <div class="carousel-page__font-weight-pills" role="group"
-                :aria-label="t('carousel.fieldBodyFontWeight')">
-                <button v-for="w in CAROUSEL_FONT_WEIGHT_PRESETS" :key="w" type="button"
+              <div
+                class="carousel-page__font-weight-pills"
+                role="group"
+                :aria-label="t('carousel.fieldBodyFontWeight')"
+              >
+                <button
+                  v-for="w in CAROUSEL_FONT_WEIGHT_PRESETS"
+                  :key="w"
+                  type="button"
                   class="carousel-page__font-weight-pill"
                   :class="{ 'carousel-page__font-weight-pill--active': bodyFontWeight === w }"
-                  :aria-pressed="bodyFontWeight === w" @click="bodyFontWeight = w">
+                  :aria-pressed="bodyFontWeight === w"
+                  @click="bodyFontWeight = w"
+                >
                   {{ w }}
                 </button>
               </div>
             </div>
 
             <div>
-              <label class="field-label" for="carousel-keyword-input">{{ t('carousel.fieldKeywords') }}</label>
-              <input id="carousel-keyword-input" v-model="keywordInput" type="text" class="ds-input"
-                :placeholder="t('carousel.phKeywords')" />
+              <label class="field-label" for="carousel-keyword-input">{{
+                t('carousel.fieldKeywords')
+              }}</label>
+              <input
+                id="carousel-keyword-input"
+                v-model="keywordInput"
+                type="text"
+                class="ds-input"
+                :placeholder="t('carousel.phKeywords')"
+              />
             </div>
 
             <div>
               <div class="carousel-page__caption-head">
                 <button type="button" class="carousel-page__caption-copy" @click="copyCaption">
-                  <Icon icon="heroicons:clipboard-document" class="carousel-page__icon" aria-hidden="true" />
+                  <Icon
+                    icon="heroicons:clipboard-document"
+                    class="carousel-page__icon"
+                    aria-hidden="true"
+                  />
                   {{ t('carousel.copyCaption') }}
                 </button>
               </div>
@@ -1324,104 +1502,228 @@ function onTouchEnd(e: TouchEvent) {
       <div class="carousel-page__col carousel-page__col--preview">
         <div class="carousel-page__preview-stack">
           <div v-if="compactCarouselSettings" class="carousel-page__preview-controls">
-            <div ref="settingsRailRef"
-              class="carousel-page__preview-toolbar carousel-page__preview-toolbar--settings" role="toolbar"
-              :aria-label="t('carousel.settingsRailAria')">
-              <div class="carousel-page__preview-toolbar-group" role="group"
-                :aria-label="t('carousel.settingsRailAria')">
-                <CarouselSettingPopover id="theme" icon="heroicons:swatch" :label="t('carousel.fieldTheme')"
-                  :open="openSettingsPanel === 'theme'" @toggle="toggleSettingsPanel">
+            <div
+              ref="settingsRailRef"
+              class="carousel-page__preview-toolbar carousel-page__preview-toolbar--settings"
+              role="toolbar"
+              :aria-label="t('carousel.settingsRailAria')"
+            >
+              <div
+                class="carousel-page__preview-toolbar-group"
+                role="group"
+                :aria-label="t('carousel.settingsRailAria')"
+              >
+                <CarouselSettingPopover
+                  id="theme"
+                  icon="heroicons:swatch"
+                  :label="t('carousel.fieldTheme')"
+                  :open="openSettingsPanel === 'theme'"
+                  @toggle="toggleSettingsPanel"
+                >
                   <div class="carousel-page__font-row">
-                    <button type="button" class="ds-icon-btn" :disabled="CAROUSEL_THEME_IDS.length < 2"
-                      :aria-label="t('carousel.prevTheme')" :title="t('carousel.prevTheme')" @click="prevCarouselTheme">
-                      <Icon icon="heroicons:chevron-left" class="carousel-page__icon" aria-hidden="true" />
+                    <button
+                      type="button"
+                      class="ds-icon-btn"
+                      :disabled="CAROUSEL_THEME_IDS.length < 2"
+                      :aria-label="t('carousel.prevTheme')"
+                      :title="t('carousel.prevTheme')"
+                      @click="prevCarouselTheme"
+                    >
+                      <Icon
+                        icon="heroicons:chevron-left"
+                        class="carousel-page__icon"
+                        aria-hidden="true"
+                      />
                     </button>
                     <CarouselThemeSelect v-model="theme" class="carousel-page__font-select" />
-                    <button type="button" class="ds-icon-btn" :disabled="CAROUSEL_THEME_IDS.length < 2"
-                      :aria-label="t('carousel.nextTheme')" :title="t('carousel.nextTheme')" @click="nextCarouselTheme">
-                      <Icon icon="heroicons:chevron-right" class="carousel-page__icon" aria-hidden="true" />
+                    <button
+                      type="button"
+                      class="ds-icon-btn"
+                      :disabled="CAROUSEL_THEME_IDS.length < 2"
+                      :aria-label="t('carousel.nextTheme')"
+                      :title="t('carousel.nextTheme')"
+                      @click="nextCarouselTheme"
+                    >
+                      <Icon
+                        icon="heroicons:chevron-right"
+                        class="carousel-page__icon"
+                        aria-hidden="true"
+                      />
                     </button>
                   </div>
                 </CarouselSettingPopover>
 
-                <CarouselSettingPopover id="font" icon="heroicons:language" :label="t('carousel.fieldFont')"
-                  :open="openSettingsPanel === 'font'" @toggle="toggleSettingsPanel">
+                <CarouselSettingPopover
+                  id="font"
+                  icon="heroicons:language"
+                  :label="t('carousel.fieldFont')"
+                  :open="openSettingsPanel === 'font'"
+                  @toggle="toggleSettingsPanel"
+                >
                   <div class="carousel-page__font-row">
-                    <button type="button" class="ds-icon-btn" :disabled="carouselFontKeys.length < 2"
-                      aria-label="Font anterior" title="Font anterior" @click="prevCarouselFont">
-                      <Icon icon="heroicons:chevron-left" class="carousel-page__icon" aria-hidden="true" />
+                    <button
+                      type="button"
+                      class="ds-icon-btn"
+                      :disabled="carouselFontKeys.length < 2"
+                      aria-label="Font anterior"
+                      title="Font anterior"
+                      @click="prevCarouselFont"
+                    >
+                      <Icon
+                        icon="heroicons:chevron-left"
+                        class="carousel-page__icon"
+                        aria-hidden="true"
+                      />
                     </button>
-                    <CarouselFontSelect v-model="carouselFontKey" class="carousel-page__font-select" />
-                    <button type="button" class="ds-icon-btn" :disabled="carouselFontKeys.length < 2"
-                      aria-label="Font următor" title="Font următor" @click="nextCarouselFont">
-                      <Icon icon="heroicons:chevron-right" class="carousel-page__icon" aria-hidden="true" />
+                    <CarouselFontSelect
+                      v-model="carouselFontKey"
+                      class="carousel-page__font-select"
+                    />
+                    <button
+                      type="button"
+                      class="ds-icon-btn"
+                      :disabled="carouselFontKeys.length < 2"
+                      aria-label="Font următor"
+                      title="Font următor"
+                      @click="nextCarouselFont"
+                    >
+                      <Icon
+                        icon="heroicons:chevron-right"
+                        class="carousel-page__icon"
+                        aria-hidden="true"
+                      />
                     </button>
                   </div>
                 </CarouselSettingPopover>
 
-                <CarouselSettingPopover id="lines" icon="heroicons:queue-list" :label="t('carousel.fieldLinesPerSlide')"
-                  :open="openSettingsPanel === 'lines'" @toggle="toggleSettingsPanel">
+                <CarouselSettingPopover
+                  id="lines"
+                  icon="heroicons:queue-list"
+                  :label="t('carousel.fieldLinesPerSlide')"
+                  :open="openSettingsPanel === 'lines'"
+                  @toggle="toggleSettingsPanel"
+                >
                   <div class="carousel-page__range-row">
-                    <input v-model.number="linesPerSlide" type="range" min="4" max="16" step="1"
-                      class="carousel-page__range" :aria-label="t('carousel.fieldLinesPerSlide')" />
+                    <input
+                      v-model.number="linesPerSlide"
+                      type="range"
+                      min="4"
+                      max="16"
+                      step="1"
+                      class="carousel-page__range"
+                      :aria-label="t('carousel.fieldLinesPerSlide')"
+                    />
                     <span class="carousel-page__range-val">{{ linesPerSlide }}</span>
                   </div>
                 </CarouselSettingPopover>
 
-                <CarouselSettingPopover id="size" icon="material-symbols:format-size"
-                  :label="t('carousel.fieldBodyFontSize')" :open="openSettingsPanel === 'size'"
-                  @toggle="toggleSettingsPanel">
+                <CarouselSettingPopover
+                  id="size"
+                  icon="material-symbols:format-size"
+                  :label="t('carousel.fieldBodyFontSize')"
+                  :open="openSettingsPanel === 'size'"
+                  @toggle="toggleSettingsPanel"
+                >
                   <div class="carousel-page__range-row">
-                    <input v-model.number="bodyFontSizeScale" type="range" min="0.7" max="2" step="0.05"
-                      class="carousel-page__range" :aria-label="t('carousel.fieldBodyFontSize')" />
-                    <span class="carousel-page__range-val carousel-page__range-val--wide">{{
-                      Math.round(bodyFontSizeScale * 100)
-                    }}%</span>
+                    <input
+                      v-model.number="bodyFontSizeScale"
+                      type="range"
+                      min="0.7"
+                      max="2"
+                      step="0.05"
+                      class="carousel-page__range"
+                      :aria-label="t('carousel.fieldBodyFontSize')"
+                    />
+                    <span class="carousel-page__range-val carousel-page__range-val--wide"
+                      >{{ Math.round(bodyFontSizeScale * 100) }}%</span
+                    >
                   </div>
                 </CarouselSettingPopover>
 
-                <CarouselSettingPopover id="lineHeight" icon="heroicons:bars-3" :label="t('carousel.fieldLineHeight')"
-                  :open="openSettingsPanel === 'lineHeight'" @toggle="toggleSettingsPanel">
+                <CarouselSettingPopover
+                  id="lineHeight"
+                  icon="heroicons:bars-3"
+                  :label="t('carousel.fieldLineHeight')"
+                  :open="openSettingsPanel === 'lineHeight'"
+                  @toggle="toggleSettingsPanel"
+                >
                   <div class="carousel-page__range-row">
-                    <input v-model.number="bodyLineHeight" type="range" min="1.15" max="2.25" step="0.05"
-                      class="carousel-page__range" :aria-label="t('carousel.fieldLineHeight')" />
+                    <input
+                      v-model.number="bodyLineHeight"
+                      type="range"
+                      min="1.15"
+                      max="2.25"
+                      step="0.05"
+                      class="carousel-page__range"
+                      :aria-label="t('carousel.fieldLineHeight')"
+                    />
                     <span class="carousel-page__range-val carousel-page__range-val--wide">{{
                       bodyLineHeight.toFixed(2)
                     }}</span>
                   </div>
                 </CarouselSettingPopover>
 
-                <CarouselSettingPopover id="weights" icon="heroicons:adjustments-horizontal"
-                  :label="t('carousel.settingsWeights')" :open="openSettingsPanel === 'weights'"
-                  @toggle="toggleSettingsPanel">
+                <CarouselSettingPopover
+                  id="weights"
+                  icon="heroicons:adjustments-horizontal"
+                  :label="t('carousel.settingsWeights')"
+                  :open="openSettingsPanel === 'weights'"
+                  @toggle="toggleSettingsPanel"
+                >
                   <div>
-                    <div class="carousel-page__font-weight-pills" role="group"
-                      :aria-label="t('carousel.fieldBodyFontWeight')">
-                      <button v-for="w in CAROUSEL_FONT_WEIGHT_PRESETS" :key="w" type="button"
+                    <div
+                      class="carousel-page__font-weight-pills"
+                      role="group"
+                      :aria-label="t('carousel.fieldBodyFontWeight')"
+                    >
+                      <button
+                        v-for="w in CAROUSEL_FONT_WEIGHT_PRESETS"
+                        :key="w"
+                        type="button"
                         class="carousel-page__font-weight-pill"
                         :class="{ 'carousel-page__font-weight-pill--active': bodyFontWeight === w }"
-                        :aria-pressed="bodyFontWeight === w" @click="bodyFontWeight = w">
+                        :aria-pressed="bodyFontWeight === w"
+                        @click="bodyFontWeight = w"
+                      >
                         {{ w }}
                       </button>
                     </div>
                   </div>
                 </CarouselSettingPopover>
 
-                <CarouselSettingPopover id="keywords" icon="heroicons:hashtag" :label="t('carousel.settingsKeywords')"
-                  :open="openSettingsPanel === 'keywords'" @toggle="toggleSettingsPanel">
+                <CarouselSettingPopover
+                  id="keywords"
+                  icon="heroicons:hashtag"
+                  :label="t('carousel.settingsKeywords')"
+                  :open="openSettingsPanel === 'keywords'"
+                  @toggle="toggleSettingsPanel"
+                >
                   <label class="field-label" for="carousel-keyword-input-mobile">{{
                     t('carousel.fieldKeywords')
                   }}</label>
-                  <input id="carousel-keyword-input-mobile" v-model="keywordInput" type="text" class="ds-input"
-                    :placeholder="t('carousel.phKeywords')" />
+                  <input
+                    id="carousel-keyword-input-mobile"
+                    v-model="keywordInput"
+                    type="text"
+                    class="ds-input"
+                    :placeholder="t('carousel.phKeywords')"
+                  />
                 </CarouselSettingPopover>
 
-                <CarouselSettingPopover id="caption" icon="heroicons:chat-bubble-bottom-center-text"
-                  :label="t('carousel.settingsCaption')" :open="openSettingsPanel === 'caption'"
-                  @toggle="toggleSettingsPanel">
+                <CarouselSettingPopover
+                  id="caption"
+                  icon="heroicons:chat-bubble-bottom-center-text"
+                  :label="t('carousel.settingsCaption')"
+                  :open="openSettingsPanel === 'caption'"
+                  @toggle="toggleSettingsPanel"
+                >
                   <div class="carousel-page__caption-head">
                     <button type="button" class="carousel-page__caption-copy" @click="copyCaption">
-                      <Icon icon="heroicons:clipboard-document" class="carousel-page__icon" aria-hidden="true" />
+                      <Icon
+                        icon="heroicons:clipboard-document"
+                        class="carousel-page__icon"
+                        aria-hidden="true"
+                      />
                       {{ t('carousel.copyCaption') }}
                     </button>
                   </div>
@@ -1430,22 +1732,30 @@ function onTouchEnd(e: TouchEvent) {
               </div>
             </div>
 
-            <div id="carousel-settings-disclosure"
-              class="carousel-page__settings-disclosure" />
+            <div id="carousel-settings-disclosure" class="carousel-page__settings-disclosure" />
           </div>
           <div ref="previewCenterRef" class="carousel-page__preview-center">
-            <div class="carousel-page__preview-frame" :style="previewInnerStyle" @touchstart.passive="onTouchStart"
-              @touchend.passive="onTouchEnd">
-              <div v-if="currentSlideProps" class="carousel-page__preview-slide" :style="{
-                width: `${carouselWidth}px`,
-                height: `${carouselHeight}px`,
-                transform: `scale(${previewScale})`,
-              }">
+            <div
+              class="carousel-page__preview-frame"
+              :style="previewInnerStyle"
+              @touchstart.passive="onTouchStart"
+              @touchend.passive="onTouchEnd"
+            >
+              <div
+                v-if="currentSlideProps"
+                class="carousel-page__preview-slide"
+                :style="{
+                  width: `${carouselWidth}px`,
+                  height: `${carouselHeight}px`,
+                  transform: `scale(${previewScale})`,
+                }"
+              >
                 <Transition :name="slideTransitionName">
                   <div :key="currentIndex" class="carousel-page__preview-fill">
                     <CarouselSlide
                       :key="`${aspectRatioId}-${currentIndex}-${theme}-${title}-${poemText.length}-${bodyFontWeight}-${titleFontWeight}`"
-                      v-bind="currentSlideProps" />
+                      v-bind="currentSlideProps"
+                    />
                   </div>
                 </Transition>
               </div>
@@ -1454,20 +1764,38 @@ function onTouchEnd(e: TouchEvent) {
 
           <div class="carousel-page__preview-navigation">
             <div ref="aspectRatioSelectRef" class="carousel-page__aspect-select">
-              <button ref="aspectRatioTriggerRef" type="button"
+              <button
+                ref="aspectRatioTriggerRef"
+                type="button"
                 class="carousel-page__aspect-btn carousel-page__aspect-select-trigger"
-                :aria-label="t(`carousel.aspectRatio.${selectedAspectRatio.i18nKey}.label`)" aria-haspopup="listbox"
-                :aria-expanded="isAspectRatioMenuOpen" aria-controls="carousel-aspect-ratio-options"
-                @click.stop="isAspectRatioMenuOpen = !isAspectRatioMenuOpen">
+                :aria-label="t(`carousel.aspectRatio.${selectedAspectRatio.i18nKey}.label`)"
+                aria-haspopup="listbox"
+                :aria-expanded="isAspectRatioMenuOpen"
+                aria-controls="carousel-aspect-ratio-options"
+                @click.stop="isAspectRatioMenuOpen = !isAspectRatioMenuOpen"
+              >
                 {{ aspectRatioId }}
               </button>
-              <div v-show="isAspectRatioMenuOpen" id="carousel-aspect-ratio-options"
-                class="carousel-page__aspect-select-options" role="listbox"
-                :aria-label="t('carousel.aspectRatio.selectLabel')" @click.stop>
-                <button v-for="ratio in CAROUSEL_ASPECT_RATIOS" :key="ratio.id" type="button" role="option"
+              <div
+                v-show="isAspectRatioMenuOpen"
+                id="carousel-aspect-ratio-options"
+                class="carousel-page__aspect-select-options"
+                role="listbox"
+                :aria-label="t('carousel.aspectRatio.selectLabel')"
+                @click.stop
+              >
+                <button
+                  v-for="ratio in CAROUSEL_ASPECT_RATIOS"
+                  :key="ratio.id"
+                  type="button"
+                  role="option"
                   class="carousel-page__aspect-select-option"
-                  :class="{ 'carousel-page__aspect-select-option--active': aspectRatioId === ratio.id }"
-                  :aria-selected="aspectRatioId === ratio.id" @click="selectAspectRatio(ratio.id)">
+                  :class="{
+                    'carousel-page__aspect-select-option--active': aspectRatioId === ratio.id,
+                  }"
+                  :aria-selected="aspectRatioId === ratio.id"
+                  @click="selectAspectRatio(ratio.id)"
+                >
                   {{ ratio.id }}
                 </button>
               </div>
@@ -1475,25 +1803,50 @@ function onTouchEnd(e: TouchEvent) {
 
             <div class="carousel-page__nav">
               <div class="carousel-page__nav-row">
-                <button type="button"
+                <button
+                  type="button"
                   class="ds-icon-btn carousel-page__desktop-only disabled:cursor-not-allowed disabled:opacity-40"
-                  :disabled="currentIndex <= 0" :aria-label="t('carousel.prev')" @click="goToSlide(currentIndex - 1)">
-                  <svg class="carousel-page__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                    stroke-width="2">
+                  :disabled="currentIndex <= 0"
+                  :aria-label="t('carousel.prev')"
+                  @click="goToSlide(currentIndex - 1)"
+                >
+                  <svg
+                    class="carousel-page__icon"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                   </svg>
                 </button>
                 <div class="carousel-page__dots" role="tablist" :aria-label="t('carousel.preview')">
-                  <button v-for="(_, i) in slideModels" :key="i" type="button" role="tab" class="carousel-page__dot"
-                    :class="{ 'carousel-page__dot--active': i === currentIndex }" :aria-selected="i === currentIndex"
-                    :aria-label="t('carousel.goSlide', { n: i + 1 })" @click="goToSlide(i)" />
+                  <button
+                    v-for="(_, i) in slideModels"
+                    :key="i"
+                    type="button"
+                    role="tab"
+                    class="carousel-page__dot"
+                    :class="{ 'carousel-page__dot--active': i === currentIndex }"
+                    :aria-selected="i === currentIndex"
+                    :aria-label="t('carousel.goSlide', { n: i + 1 })"
+                    @click="goToSlide(i)"
+                  />
                 </div>
-                <button type="button"
+                <button
+                  type="button"
                   class="ds-icon-btn carousel-page__desktop-only disabled:cursor-not-allowed disabled:opacity-40"
-                  :disabled="currentIndex >= maxIndex" :aria-label="t('carousel.next')"
-                  @click="goToSlide(currentIndex + 1)">
-                  <svg class="carousel-page__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                    stroke-width="2">
+                  :disabled="currentIndex >= maxIndex"
+                  :aria-label="t('carousel.next')"
+                  @click="goToSlide(currentIndex + 1)"
+                >
+                  <svg
+                    class="carousel-page__icon"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                   </svg>
                 </button>
@@ -1502,14 +1855,30 @@ function onTouchEnd(e: TouchEvent) {
                 </p>
               </div>
             </div>
-            <CarouselToolbarItem :label="t('carousel.enterFullScreen')"
-              :hint="t('carousel.toolbarFullScreenHint')" placement="left">
-              <button type="button" class="ds-icon-btn" :aria-label="t('carousel.enterFullScreen')"
-                @click="openPreviewModal">
-                <svg class="carousel-page__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                  stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M4 8V4m0 0h4M4 16v4m0 0h4m8-16h4m0 0v4m0 4v4m0 4h-4m-8 0H4" />
+            <CarouselToolbarItem
+              :label="t('carousel.enterFullScreen')"
+              :hint="t('carousel.toolbarFullScreenHint')"
+              placement="left"
+            >
+              <button
+                type="button"
+                class="ds-icon-btn"
+                :aria-label="t('carousel.enterFullScreen')"
+                @click="openPreviewModal"
+              >
+                <svg
+                  class="carousel-page__icon"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M4 8V4m0 0h4M4 16v4m0 0h4m8-16h4m0 0v4m0 4v4m0 4h-4m-8 0H4"
+                  />
                 </svg>
               </button>
             </CarouselToolbarItem>
@@ -1520,22 +1889,47 @@ function onTouchEnd(e: TouchEvent) {
 
     <Teleport to="body">
       <div v-if="isExportConfirmOpen" class="carousel-page__export-confirm">
-        <button type="button" class="carousel-page__export-confirm-backdrop"
-          :aria-label="t('carousel.exportConfirmCancel')" @click="closeExportConfirm" />
-        <div ref="exportConfirmRef" class="carousel-page__export-confirm-panel" role="dialog" aria-modal="true"
-          aria-labelledby="carousel-export-confirm-title" aria-describedby="carousel-export-confirm-description"
-          tabindex="-1" @keydown.esc.stop.prevent="closeExportConfirm" @click.stop>
+        <button
+          type="button"
+          class="carousel-page__export-confirm-backdrop"
+          :aria-label="t('carousel.exportConfirmCancel')"
+          @click="closeExportConfirm"
+        />
+        <div
+          ref="exportConfirmRef"
+          class="carousel-page__export-confirm-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="carousel-export-confirm-title"
+          aria-describedby="carousel-export-confirm-description"
+          tabindex="-1"
+          @keydown.esc.stop.prevent="closeExportConfirm"
+          @click.stop
+        >
           <h2 id="carousel-export-confirm-title" class="carousel-page__export-confirm-title">
             {{ t('carousel.exportConfirmTitle') }}
           </h2>
-          <p id="carousel-export-confirm-description" class="carousel-page__export-confirm-description">
+          <p
+            id="carousel-export-confirm-description"
+            class="carousel-page__export-confirm-description"
+          >
             {{ t('carousel.exportConfirmDescription') }}
           </p>
           <div class="carousel-page__export-confirm-actions">
-            <button ref="exportConfirmCancelRef" type="button" class="ds-btn-secondary" @click="closeExportConfirm">
+            <button
+              ref="exportConfirmCancelRef"
+              type="button"
+              class="ds-btn-secondary"
+              @click="closeExportConfirm"
+            >
               {{ t('carousel.exportConfirmCancel') }}
             </button>
-            <button type="button" class="ds-btn-primary" :disabled="exporting" @click="confirmExportZip">
+            <button
+              type="button"
+              class="ds-btn-primary"
+              :disabled="exporting"
+              @click="confirmExportZip"
+            >
               {{ t('carousel.exportConfirmDownload') }}
             </button>
           </div>
@@ -1546,29 +1940,50 @@ function onTouchEnd(e: TouchEvent) {
     <!-- Enlarged preview modal -->
     <Teleport to="body">
       <div v-if="isPreviewModalOpen" class="carousel-page__modal">
-        <button type="button" class="carousel-page__modal-backdrop" :aria-label="t('carousel.exitFullScreen')"
-          @click="closePreviewModal" />
+        <button
+          type="button"
+          class="carousel-page__modal-backdrop"
+          :aria-label="t('carousel.exitFullScreen')"
+          @click="closePreviewModal"
+        />
 
-        <div ref="previewModalRef" role="dialog" aria-modal="true" :aria-label="t('carousel.preview')" tabindex="-1"
-          class="carousel-page__modal-panel" @keydown="onPreviewModalKeydown" @click.stop>
+        <div
+          ref="previewModalRef"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="t('carousel.preview')"
+          tabindex="-1"
+          class="carousel-page__modal-panel"
+          @keydown="onPreviewModalKeydown"
+          @click.stop
+        >
           <div class="carousel-page__modal-head">
             <CloseButton :label="t('carousel.exitFullScreen')" @click="closePreviewModal" />
           </div>
 
           <div ref="previewModalCenterRef" class="carousel-page__modal-body">
             <div class="carousel-page__modal-preview">
-              <div class="carousel-page__preview-frame" :style="previewModalInnerStyle"
-                @touchstart.passive="onTouchStart" @touchend.passive="onTouchEnd">
-                <div v-if="currentSlideProps" class="carousel-page__preview-slide" :style="{
-                  width: `${carouselWidth}px`,
-                  height: `${carouselHeight}px`,
-                  transform: `scale(${previewModalScale})`,
-                }">
+              <div
+                class="carousel-page__preview-frame"
+                :style="previewModalInnerStyle"
+                @touchstart.passive="onTouchStart"
+                @touchend.passive="onTouchEnd"
+              >
+                <div
+                  v-if="currentSlideProps"
+                  class="carousel-page__preview-slide"
+                  :style="{
+                    width: `${carouselWidth}px`,
+                    height: `${carouselHeight}px`,
+                    transform: `scale(${previewModalScale})`,
+                  }"
+                >
                   <Transition :name="slideTransitionName">
                     <div :key="currentIndex" class="carousel-page__preview-fill">
                       <CarouselSlide
                         :key="`${aspectRatioId}-${currentIndex}-${theme}-${title}-${poemText.length}-${bodyFontWeight}-${titleFontWeight}`"
-                        v-bind="currentSlideProps" />
+                        v-bind="currentSlideProps"
+                      />
                     </div>
                   </Transition>
                 </div>
@@ -1578,24 +1993,50 @@ function onTouchEnd(e: TouchEvent) {
 
           <div class="carousel-page__nav">
             <div class="carousel-page__nav-row">
-              <button type="button"
+              <button
+                type="button"
                 class="ds-icon-btn carousel-page__desktop-only disabled:cursor-not-allowed disabled:opacity-40"
-                :disabled="currentIndex <= 0" :aria-label="t('carousel.prev')" @click="goToSlide(currentIndex - 1)">
-                <svg class="carousel-page__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                :disabled="currentIndex <= 0"
+                :aria-label="t('carousel.prev')"
+                @click="goToSlide(currentIndex - 1)"
+              >
+                <svg
+                  class="carousel-page__icon"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
               <div class="carousel-page__dots" role="tablist" :aria-label="t('carousel.preview')">
-                <button v-for="(_, i) in slideModels" :key="`modal-dot-${i}`" type="button" role="tab"
-                  class="carousel-page__dot" :class="{ 'carousel-page__dot--active': i === currentIndex }"
-                  :aria-selected="i === currentIndex" :aria-label="t('carousel.goSlide', { n: i + 1 })"
-                  @click="goToSlide(i)" />
+                <button
+                  v-for="(_, i) in slideModels"
+                  :key="`modal-dot-${i}`"
+                  type="button"
+                  role="tab"
+                  class="carousel-page__dot"
+                  :class="{ 'carousel-page__dot--active': i === currentIndex }"
+                  :aria-selected="i === currentIndex"
+                  :aria-label="t('carousel.goSlide', { n: i + 1 })"
+                  @click="goToSlide(i)"
+                />
               </div>
-              <button type="button"
+              <button
+                type="button"
                 class="ds-icon-btn carousel-page__desktop-only disabled:cursor-not-allowed disabled:opacity-40"
-                :disabled="currentIndex >= maxIndex" :aria-label="t('carousel.next')"
-                @click="goToSlide(currentIndex + 1)">
-                <svg class="carousel-page__icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                :disabled="currentIndex >= maxIndex"
+                :aria-label="t('carousel.next')"
+                @click="goToSlide(currentIndex + 1)"
+              >
+                <svg
+                  class="carousel-page__icon"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </button>
@@ -1610,8 +2051,12 @@ function onTouchEnd(e: TouchEvent) {
 
     <!-- Hidden export mount -->
     <Teleport to="body">
-      <div v-if="exporting && slidePropsFor(exportIndex)" class="carousel-page__export-mount"
-        :style="{ width: `${carouselWidth}px`, height: `${carouselHeight}px` }" aria-hidden="true">
+      <div
+        v-if="exporting && slidePropsFor(exportIndex)"
+        class="carousel-page__export-mount"
+        :style="{ width: `${carouselWidth}px`, height: `${carouselHeight}px` }"
+        aria-hidden="true"
+      >
         <CarouselSlide ref="captureRef" v-bind="slidePropsFor(exportIndex)!" />
       </div>
     </Teleport>

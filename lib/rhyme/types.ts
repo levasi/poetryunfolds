@@ -1,9 +1,4 @@
-export type WordType =
-  | 'noun'
-  | 'verb'
-  | 'adjective'
-  | 'adverb'
-  | 'other'
+export type WordType = 'noun' | 'verb' | 'adjective' | 'adverb' | 'other'
 
 export type RhymeKind = 'exact' | 'near' | 'loose'
 

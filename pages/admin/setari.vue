@@ -24,9 +24,9 @@ async function setLanguageSwitch(enabled: boolean) {
 </script>
 
 <template>
-<div class="admin-page admin-page--narrow">
+  <div class="admin-page admin-page--narrow">
     <p class="ds-eyebrow admin-page__eyebrow">{{ t('admin.panel') }}</p>
-    <h1 class="admin-page__title admin-page__title--lg" style="margin-bottom:0.75rem">
+    <h1 class="admin-page__title admin-page__title--lg" style="margin-bottom: 0.75rem">
       {{ t('admin.settings.title') }}
     </h1>
     <p class="admin-page__lead">
@@ -41,13 +41,25 @@ async function setLanguageSwitch(enabled: boolean) {
         {{ t('admin.settings.languageSwitchBody') }}
       </p>
       <label class="admin-page__checkbox-row">
-        <input type="checkbox" class="admin-page__checkbox"
-          :checked="siteSettings?.showLanguageSwitch === true" :disabled="savingLang"
-          @change="setLanguageSwitch(($event.target as HTMLInputElement).checked)" />
+        <input
+          type="checkbox"
+          class="admin-page__checkbox"
+          :checked="siteSettings?.showLanguageSwitch === true"
+          :disabled="savingLang"
+          @change="setLanguageSwitch(($event.target as HTMLInputElement).checked)"
+        />
         <span>{{ t('admin.settings.languageSwitchLabel') }}</span>
       </label>
-      <p v-if="saveError" class="admin-page__owner-note" style="margin-top:0.75rem;color:rgb(var(--color-danger))">{{ saveError }}</p>
-      <p v-else-if="savingLang" class="admin-page__saving">{{ t('admin.settings.languageSwitchSaving') }}</p>
+      <p
+        v-if="saveError"
+        class="admin-page__owner-note"
+        style="margin-top: 0.75rem; color: rgb(var(--color-danger))"
+      >
+        {{ saveError }}
+      </p>
+      <p v-else-if="savingLang" class="admin-page__saving">
+        {{ t('admin.settings.languageSwitchSaving') }}
+      </p>
     </section>
 
     <section class="admin-page__card-block">

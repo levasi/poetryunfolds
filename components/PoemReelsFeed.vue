@@ -40,7 +40,10 @@ const trackStyle = computed(() => {
   const y = -(activeIndex.value * viewportH.value) + dragOffset.value
   return {
     transform: `translate3d(0, ${y}px, 0)`,
-    transition: isDragging.value || !viewportH.value ? 'none' : 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1)',
+    transition:
+      isDragging.value || !viewportH.value
+        ? 'none'
+        : 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1)',
   }
 })
 
@@ -233,27 +236,13 @@ onBeforeUnmount(() => {
     @keydown.down.prevent="goNext"
     @keydown.up.prevent="goPrev"
   >
-    <div
-      v-if="pending && !poems.length"
-      class="poem-reels__pending"
-    >
-      <span
-        class="poem-reels__spinner"
-        aria-hidden="true"
-      />
+    <div v-if="pending && !poems.length" class="poem-reels__pending">
+      <span class="poem-reels__spinner" aria-hidden="true" />
     </div>
 
-    <DsEmpty
-      v-else-if="!poems.length"
-      class="poem-reels__empty"
-      :title="t('home.emptyLibrary')"
-    />
+    <DsEmpty v-else-if="!poems.length" class="poem-reels__empty" :title="t('home.emptyLibrary')" />
 
-    <div
-      v-else
-      class="poem-reels-track"
-      :style="trackStyle"
-    >
+    <div v-else class="poem-reels-track" :style="trackStyle">
       <div
         v-for="(poem, i) in poems"
         :key="poem.id"
@@ -261,18 +250,11 @@ onBeforeUnmount(() => {
         :style="viewportH ? { height: `${viewportH}px` } : { height: '100vh' }"
         :aria-hidden="i !== activeIndex"
       >
-        <PoemReelSlide
-          :ref="(el) => setSlideRef(i, el)"
-          :poem="poem"
-          :active="i === activeIndex"
-        />
+        <PoemReelSlide :ref="(el) => setSlideRef(i, el)" :poem="poem" :active="i === activeIndex" />
       </div>
     </div>
 
-    <p
-      v-if="loadingMore"
-      class="poem-reels__loading-more"
-    >
+    <p v-if="loadingMore" class="poem-reels__loading-more">
       {{ t('home.loadingMore') }}
     </p>
 
@@ -285,11 +267,7 @@ onBeforeUnmount(() => {
       :aria-label="sideActionsVisible ? t('nav.reelActionsHide') : t('nav.reelActionsShow')"
       @click.stop="toggleSideActions"
     >
-      <Icon
-        icon="heroicons:ellipsis-vertical"
-        class="poem-reels__more-icon"
-        aria-hidden="true"
-      />
+      <Icon icon="heroicons:ellipsis-vertical" class="poem-reels__more-icon" aria-hidden="true" />
     </button>
   </div>
 </template>

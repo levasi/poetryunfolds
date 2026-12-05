@@ -37,7 +37,9 @@ function fontStackForKey(key: (typeof CAROUSEL_SITE_FONT_KEYS)[number]): string 
   return READER_FONT_STACKS[key as ReaderFontKey]
 }
 
-export function ensurePoemCarouselFontFamily(p: PoemCarouselSettingsPayload): PoemCarouselSettingsPayload {
+export function ensurePoemCarouselFontFamily(
+  p: PoemCarouselSettingsPayload,
+): PoemCarouselSettingsPayload {
   return { ...p, carouselFontFamily: fontStackForKey(p.carouselFontKey) }
 }
 

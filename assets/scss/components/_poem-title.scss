@@ -63,7 +63,9 @@
   border-radius: $ph-radius-md;
   padding: $p-2;
   color: ph-rgb(content-hint);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover {
     background-color: ph-rgb(brand-tint);

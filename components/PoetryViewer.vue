@@ -3,7 +3,11 @@ import { Icon } from '@iconify/vue'
 import type { Poem } from '~/composables/usePoems'
 import { useFavorites } from '~/composables/useFavorites'
 import { parseStrictPoemWrittenYear } from '~/utils/carouselWrittenIn'
-import { getFetchErrorDataCode, getFetchErrorMessage, getFetchErrorStatus } from '~/utils/fetchApiError'
+import {
+  getFetchErrorDataCode,
+  getFetchErrorMessage,
+  getFetchErrorStatus,
+} from '~/utils/fetchApiError'
 import { READER_MOBILE_CLEARANCE } from '~/utils/pageShell'
 import { shareOrCopyUrl } from '~/utils/shareUrl'
 
@@ -105,7 +109,9 @@ function cancelPoemEdit() {
   writtenInDraft.value = writtenInFromPoem(props.poem)
 }
 
-function parseWrittenInPayload(raw: string): { writtenYear: number | null; writtenPeriod: string | null } | 'too-long' {
+function parseWrittenInPayload(
+  raw: string,
+): { writtenYear: number | null; writtenPeriod: string | null } | 'too-long' {
   const wyRaw = raw.trim()
   if (!wyRaw) return { writtenYear: null, writtenPeriod: null }
   const strictYear = parseStrictPoemWrittenYear(wyRaw)
@@ -143,10 +149,10 @@ async function savePoemEdit() {
   }
 
   if (
-    body.title === undefined
-    && body.content === undefined
-    && body.writtenYear === undefined
-    && body.writtenPeriod === undefined
+    body.title === undefined &&
+    body.content === undefined &&
+    body.writtenYear === undefined &&
+    body.writtenPeriod === undefined
   ) {
     editingPoem.value = false
     return
@@ -210,9 +216,10 @@ async function sharePoem() {
   })
   if (result !== 'copied') return
   copied.value = true
-  setTimeout(() => { copied.value = false }, 2000)
+  setTimeout(() => {
+    copied.value = false
+  }, 2000)
 }
-
 </script>
 
 <template>
@@ -230,10 +237,7 @@ async function sharePoem() {
       @share="sharePoem"
     />
 
-    <div
-      class="poetry-viewer__content"
-      :class="showMobileActions ? READER_MOBILE_CLEARANCE : ''"
-    >
+    <div class="poetry-viewer__content" :class="showMobileActions ? READER_MOBILE_CLEARANCE : ''">
       <template v-if="allowPoemEdit && editingPoem">
         <div class="poetry-viewer__edit">
           <div>
@@ -245,13 +249,10 @@ async function sharePoem() {
               type="text"
               class="poetry-viewer__input"
               autocomplete="off"
-            >
+            />
           </div>
           <div>
-            <label
-              class="poetry-viewer__field-label"
-              for="poem-edit-written-in"
-            >
+            <label class="poetry-viewer__field-label" for="poem-edit-written-in">
               {{ t('viewer.writtenInLabel') }}
             </label>
             <input
@@ -262,7 +263,7 @@ async function sharePoem() {
               class="poetry-viewer__input poetry-viewer__input--sm"
               :placeholder="t('viewer.writtenInHint')"
               autocomplete="off"
-            >
+            />
             <p class="poetry-viewer__hint">
               {{ t('viewer.writtenInHint') }}
             </p>
@@ -278,10 +279,7 @@ async function sharePoem() {
               :style="poemBodyStyle"
             />
           </div>
-          <div
-            v-if="showPoemEditToolbar"
-            class="poetry-viewer__toolbar"
-          >
+          <div v-if="showPoemEditToolbar" class="poetry-viewer__toolbar">
             <button
               type="button"
               class="poetry-viewer__btn-save"
@@ -301,21 +299,9 @@ async function sharePoem() {
           </div>
         </div>
       </template>
-      <PoemReader
-        v-else
-        :poem="poem"
-        variant="pdp"
-        :show-tags="true"
-      >
-        <template
-          v-if="allowPoemEdit && !autoPoemEdit"
-          #titleAside
-        >
-          <button
-            type="button"
-            class="poetry-viewer__edit-poem"
-            @click="startPoemEdit"
-          >
+      <PoemReader v-else :poem="poem" variant="pdp" :show-tags="true">
+        <template v-if="allowPoemEdit && !autoPoemEdit" #titleAside>
+          <button type="button" class="poetry-viewer__edit-poem" @click="startPoemEdit">
             <Icon
               icon="heroicons:pencil-square"
               class="poetry-viewer__edit-icon"

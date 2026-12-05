@@ -11,10 +11,7 @@ withDefaults(
 </script>
 
 <template>
-  <p
-    class="carousel-slide-brand"
-    :class="`carousel-slide-brand--${theme}`"
-  >
+  <p class="carousel-slide-brand" :class="`carousel-slide-brand--${theme}`">
     poetryunfolds.vercel.app
   </p>
 </template>

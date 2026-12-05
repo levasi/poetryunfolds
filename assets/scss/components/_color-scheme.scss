@@ -32,7 +32,11 @@
 }
 
 .color-scheme__btn {
-  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 
   .color-scheme--labels & {
     border-radius: $ph-radius-sm;
@@ -54,7 +58,9 @@
       background-color: ph-rgb(brand-tint);
       color: ph-rgb(content);
       box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-      box-shadow: 0 0 0 1px rgb(var(--color-brand) / 0.35), 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      box-shadow:
+        0 0 0 1px rgb(var(--color-brand) / 0.35),
+        0 1px 2px 0 rgb(0 0 0 / 0.05);
     }
   }
 

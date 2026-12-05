@@ -17,7 +17,9 @@
   padding: $p-1 $p-2;
   font-weight: 500;
   color: ph-rgb(content-muted);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover {
     color: ph-rgb(content);

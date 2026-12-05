@@ -20,16 +20,9 @@ const hasIcon = computed(() => Boolean(slots.icon))
     role="alert"
     data-slot="alert"
     class="alert"
-    :class="[
-      hasIcon ? 'alert--with-icon' : 'alert--no-icon',
-      `alert--${variant}`,
-    ]"
+    :class="[hasIcon ? 'alert--with-icon' : 'alert--no-icon', `alert--${variant}`]"
   >
-    <div
-      v-if="hasIcon"
-      data-slot="alert-icon"
-      class="alert__icon"
-    >
+    <div v-if="hasIcon" data-slot="alert-icon" class="alert__icon">
       <slot name="icon" />
     </div>
 

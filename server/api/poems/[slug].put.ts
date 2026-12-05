@@ -2,29 +2,37 @@
 import { z } from 'zod'
 import { prisma } from '~/server/utils/prisma'
 import { requireAdmin } from '~/server/utils/auth'
-import { invalidateAuthorDetailCaches, invalidateCatalogListCaches, invalidatePoemCaches } from '~/server/utils/invalidatePublicCache'
+import {
+  invalidateAuthorDetailCaches,
+  invalidateCatalogListCaches,
+  invalidatePoemCaches,
+} from '~/server/utils/invalidatePublicCache'
 import { estimateReadingTime, extractExcerpt } from '~/server/utils/slug'
 
 const schema = z.object({
-  title:     z.string().min(1).max(500).optional(),
-  content:   z.string().min(1).optional(),
-  authorId:  z.string().optional(),
-  language:  z.string().optional(),
-  source:    z.string().optional(),
+  title: z.string().min(1).max(500).optional(),
+  content: z.string().min(1).optional(),
+  authorId: z.string().optional(),
+  language: z.string().optional(),
+  source: z.string().optional(),
   sourceUrl: z.string().url().optional().or(z.literal('')),
-  featured:  z.boolean().optional(),
-  tagIds:    z.array(z.string()).optional(),
+  featured: z.boolean().optional(),
+  tagIds: z.array(z.string()).optional(),
 })
 
 export default defineEventHandler(async (event) => {
   await requireAdmin(event)
 
-  const slug   = getRouterParam(event, 'slug')!
-  const body   = await readBody(event)
+  const slug = getRouterParam(event, 'slug')!
+  const body = await readBody(event)
   const parsed = schema.safeParse(body)
 
   if (!parsed.success) {
-    throw createError({ statusCode: 400, statusMessage: 'Validation error', data: parsed.error.flatten() })
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Validation error',
+      data: parsed.error.flatten(),
+    })
   }
 
   const existing = await prisma.poem.findUnique({
@@ -54,7 +62,7 @@ export default defineEventHandler(async (event) => {
       }),
     },
     include: {
-      author:   { select: { id: true, name: true, slug: true, imageUrl: true } },
+      author: { select: { id: true, name: true, slug: true, imageUrl: true } },
       poemTags: { include: { tag: true } },
     },
   })

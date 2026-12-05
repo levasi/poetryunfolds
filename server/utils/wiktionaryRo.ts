@@ -1,7 +1,6 @@
 /** Wiktionary (Romanian): REST summary + MediaWiki extracts fallback. */
 
-const UA =
-  'RhymeScheme/1.0 (https://github.com/; Romanian dictionary; educational use)'
+const UA = 'RhymeScheme/1.0 (https://github.com/; Romanian dictionary; educational use)'
 
 function restSummaryUrl(title: string): string {
   const t = title.trim().replace(/ /g, '_')
@@ -153,10 +152,7 @@ function normalizeRelationToken(s: string): string | null {
   // Strip common register/usage markers at the start (often produced by "(înv. și pop.) X").
   // Keep the core word if present.
   for (let i = 0; i < 3; i++) {
-    const next = t.replace(
-      /^(?:(?:livr|înv|inv|pop|rar|reg|fig|fam|coloc|arg|pej|vulg)\.)\s+/i,
-      '',
-    )
+    const next = t.replace(/^(?:(?:livr|înv|inv|pop|rar|reg|fig|fam|coloc|arg|pej|vulg)\.)\s+/i, '')
     if (next === t) break
     t = next.trim()
   }
@@ -169,7 +165,10 @@ function normalizeRelationToken(s: string): string | null {
   return t
 }
 
-function collectSectionList(lines: string[], startIdx: number): { items: string[]; endIdx: number } {
+function collectSectionList(
+  lines: string[],
+  startIdx: number,
+): { items: string[]; endIdx: number } {
   const items: string[] = []
   let i = startIdx
   // Consume optional blank lines.
@@ -208,7 +207,10 @@ function collectSectionList(lines: string[], startIdx: number): { items: string[
   return { items: uniq(items).slice(0, 80), endIdx: i }
 }
 
-export function parseWiktionaryRoRelations(extractText: string): { synonyms: string[]; antonyms: string[] } {
+export function parseWiktionaryRoRelations(extractText: string): {
+  synonyms: string[]
+  antonyms: string[]
+} {
   const lines = extractText.split(/\r?\n/)
   const synonyms: string[] = []
   const antonyms: string[] = []

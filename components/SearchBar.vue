@@ -36,10 +36,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <form
-    class="search-bar"
-    @submit.prevent="onSubmit"
-  >
+  <form class="search-bar" @submit.prevent="onSubmit">
     <svg
       class="search-bar__icon"
       fill="none"
@@ -47,7 +44,11 @@ onMounted(() => {
       stroke="currentColor"
       stroke-width="2"
     >
-      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+      />
     </svg>
 
     <input
@@ -56,13 +57,8 @@ onMounted(() => {
       type="text"
       :placeholder="placeholder ?? t('search.placeholder')"
       class="search-bar__input"
-    >
-
-    <CloseButton
-      v-if="value"
-      class="search-bar__clear"
-      :label="t('search.clear')"
-      @click="clear"
     />
+
+    <CloseButton v-if="value" class="search-bar__clear" :label="t('search.clear')" @click="clear" />
   </form>
 </template>

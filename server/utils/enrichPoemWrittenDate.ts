@@ -102,7 +102,8 @@ async function fetchWikipediaExtract(
     })
     if (!exRes.ok) continue
     const ej = await exRes.json()
-    const pages = ej?.query?.pages as Record<string, { extract?: string; missing?: boolean }> | undefined
+    const pages = ej?.query?.pages as
+      Record<string, { extract?: string; missing?: boolean }> | undefined
     if (!pages) continue
     const page = Object.values(pages)[0]
     if (page?.missing || !page?.extract?.trim()) continue
@@ -119,11 +120,7 @@ async function enrichFromWikipedia(
   deathYear: number | null,
 ): Promise<{ writtenYear: number | null; writtenPeriod: string | null }> {
   const primaryHost = wikiHostForLanguage(language)
-  const queries = [
-    `${title} ${authorName}`,
-    title,
-    `${authorName} ${title}`,
-  ]
+  const queries = [`${title} ${authorName}`, title, `${authorName} ${title}`]
 
   for (const q of queries) {
     const got = await fetchWikipediaExtract(primaryHost, q)
@@ -248,9 +245,16 @@ export async function enrichPoemWrittenDateIfNeeded(
   let writtenPeriod: string | null = hasPeriod ? poem.writtenPeriod!.trim() : null
 
   try {
-    const wiki = await enrichFromWikipedia(poem.title, authorName, poem.language, birthYear, deathYear)
+    const wiki = await enrichFromWikipedia(
+      poem.title,
+      authorName,
+      poem.language,
+      birthYear,
+      deathYear,
+    )
     if (writtenYear == null && wiki.writtenYear != null) writtenYear = wiki.writtenYear
-    if (writtenPeriod == null && wiki.writtenPeriod?.trim()) writtenPeriod = wiki.writtenPeriod.trim()
+    if (writtenPeriod == null && wiki.writtenPeriod?.trim())
+      writtenPeriod = wiki.writtenPeriod.trim()
 
     const stillMissingYear = writtenYear == null
     const stillMissingPeriod = !writtenPeriod?.trim()
@@ -266,7 +270,8 @@ export async function enrichPoemWrittenDateIfNeeded(
       }
       const llm = await enrichFromAnthropic(apiKey, poem.title, authorName, poem.language, wikiHint)
       if (writtenYear == null && llm.writtenYear != null) writtenYear = llm.writtenYear
-      if (writtenPeriod == null && llm.writtenPeriod?.trim()) writtenPeriod = llm.writtenPeriod.trim()
+      if (writtenPeriod == null && llm.writtenPeriod?.trim())
+        writtenPeriod = llm.writtenPeriod.trim()
     }
   } catch {
     // Still mark attempt so we do not retry every request

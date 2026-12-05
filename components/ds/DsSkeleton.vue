@@ -9,10 +9,7 @@ withDefaults(
 </script>
 
 <template>
-  <div
-    class="ds-skeleton-stack"
-    aria-hidden="true"
-  >
+  <div class="ds-skeleton-stack" aria-hidden="true">
     <div class="ds-skeleton ds-skeleton-stack__line ds-skeleton-stack__line--eyebrow" />
     <div class="ds-skeleton ds-skeleton-stack__line ds-skeleton-stack__line--title" />
     <div

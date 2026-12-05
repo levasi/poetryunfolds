@@ -333,7 +333,9 @@
   font-size: 0.875rem;
   font-weight: 500;
   color: ph-rgb(content-secondary);
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(edge-strong);

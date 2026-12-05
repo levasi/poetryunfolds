@@ -39,18 +39,22 @@ useSeoMeta({
 
 useHead({
   link: [{ rel: 'canonical', href: canonicalUrl }],
-  script: [{
-    type: 'application/ld+json',
-    innerHTML: computed(() => JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: t('write.seoTitle'),
-      description: t('write.seoDesc'),
-      applicationCategory: 'UtilitiesApplication',
-      operatingSystem: 'Web',
-      url: canonicalUrl.value,
-    })),
-  }],
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: computed(() =>
+        JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: t('write.seoTitle'),
+          description: t('write.seoDesc'),
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'Web',
+          url: canonicalUrl.value,
+        }),
+      ),
+    },
+  ],
 })
 
 const lyrics = useWriteLyricsStore()
@@ -108,10 +112,7 @@ function persistSearchState() {
   if (!import.meta.client) return
   try {
     const texts = searchQueries.value.map((r) => r.text)
-    localStorage.setItem(
-      SEARCH_STATE_KEY,
-      JSON.stringify({ mode: mode.value, queries: texts }),
-    )
+    localStorage.setItem(SEARCH_STATE_KEY, JSON.stringify({ mode: mode.value, queries: texts }))
   } catch {
     /* ignore */
   }
@@ -127,9 +128,7 @@ function restoreSearchState(): boolean {
       mode.value = data.mode as SearchMode
     }
     if (Array.isArray(data.queries)) {
-      const texts = data.queries
-        .filter((q): q is string => typeof q === 'string')
-        .map((q) => q)
+      const texts = data.queries.filter((q): q is string => typeof q === 'string').map((q) => q)
       if (texts.length > 0) {
         searchQueries.value = texts.map((text) => ({
           id: ++nextSearchQueryId,
@@ -223,7 +222,10 @@ interface WordsSearchResponse {
   limit: number
 }
 
-function buildWordsQuery(terms: string[], offset: number): Record<string, string | number | string[]> {
+function buildWordsQuery(
+  terms: string[],
+  offset: number,
+): Record<string, string | number | string[]> {
   const queryParams: Record<string, string | number | string[]> = {
     q: terms.length === 1 ? terms[0]! : terms,
     mode: mode.value,
@@ -438,7 +440,9 @@ const publishForm = reactive({
   tagIds: [] as string[],
 })
 const publishLoading = ref(false)
-const publishMsg = ref<{ ok: boolean; text: string; slug?: string; authorSlug?: string } | null>(null)
+const publishMsg = ref<{ ok: boolean; text: string; slug?: string; authorSlug?: string } | null>(
+  null,
+)
 const saveLoading = ref(false)
 const saveMsg = ref<{ ok: boolean; text: string } | null>(null)
 const saveToastVisible = ref(false)
@@ -525,23 +529,17 @@ function editorSnapshotKey(title: string, content: string, words: readonly strin
   })
 }
 
-const lastSavedSnapshot = ref(
-  editorSnapshotKey('', '', []),
-)
+const lastSavedSnapshot = ref(editorSnapshotKey('', '', []))
 
 function captureSaveBaseline() {
-  lastSavedSnapshot.value = editorSnapshotKey(
-    lyrics.title,
-    lyrics.text,
-    projects.activeSavedWords,
-  )
+  lastSavedSnapshot.value = editorSnapshotKey(lyrics.title, lyrics.text, projects.activeSavedWords)
 }
 
 const hasUnsavedChanges = computed(() => {
   if (!workspaceReady.value) return false
   return (
-    editorSnapshotKey(lyrics.title, lyrics.text, projects.activeSavedWords)
-    !== lastSavedSnapshot.value
+    editorSnapshotKey(lyrics.title, lyrics.text, projects.activeSavedWords) !==
+    lastSavedSnapshot.value
   )
 })
 
@@ -565,7 +563,12 @@ const draftId = computed({
   },
 })
 
-interface Tag { id: string; slug: string; name: string; category: string }
+interface Tag {
+  id: string
+  slug: string
+  name: string
+  category: string
+}
 const allTags = ref<Tag[]>([])
 const tagsLoaded = ref(false)
 
@@ -698,10 +701,14 @@ async function saveDraftInternal(): Promise<void> {
 
   // Editor title is source of truth (publishForm can lag behind quiet autosave).
   const title =
-    (lyrics.title || publishForm.title || projects.currentProject?.name || '').trim()
-    || t('write.untitledDraft')
-  const authorName =
-    (publishForm.authorName || user.value?.name || user.value?.email?.split('@')[0] || '').trim()
+    (lyrics.title || publishForm.title || projects.currentProject?.name || '').trim() ||
+    t('write.untitledDraft')
+  const authorName = (
+    publishForm.authorName ||
+    user.value?.name ||
+    user.value?.email?.split('@')[0] ||
+    ''
+  ).trim()
   if (!authorName) {
     throw new Error('missing author')
   }
@@ -873,10 +880,9 @@ function applyDraftPayload(d: DraftPayload) {
 
 async function loadDraftById(id: string) {
   try {
-    const d = await $fetch<DraftPayload>(
-      `/api/user/drafts/${encodeURIComponent(id)}`,
-      { credentials: 'include' },
-    )
+    const d = await $fetch<DraftPayload>(`/api/user/drafts/${encodeURIComponent(id)}`, {
+      credentials: 'include',
+    })
     applyDraftPayload(d)
   } catch {
     /* ignore */
@@ -885,10 +891,9 @@ async function loadDraftById(id: string) {
 
 async function loadDraftBySlug(slug: string) {
   try {
-    const d = await $fetch<DraftPayload>(
-      `/api/user/drafts/by-slug/${encodeURIComponent(slug)}`,
-      { credentials: 'include' },
-    )
+    const d = await $fetch<DraftPayload>(`/api/user/drafts/by-slug/${encodeURIComponent(slug)}`, {
+      credentials: 'include',
+    })
     applyDraftPayload(d)
   } catch {
     /* ignore */
@@ -1142,417 +1147,436 @@ onUnmounted(() => {
     </div>
 
     <template v-else>
-    <WriteToolsBar
-      :save-loading="saveLoading"
-      :can-save="canSave"
-      :autosave-enabled="autosaveEnabled"
-      :flush-before-project-change="flushAutosave"
-      @save="saveNowDirect"
-      @publish="openPublish"
-      @update:autosave-enabled="setAutosaveEnabled"
-    />
+      <WriteToolsBar
+        :save-loading="saveLoading"
+        :can-save="canSave"
+        :autosave-enabled="autosaveEnabled"
+        :flush-before-project-change="flushAutosave"
+        @save="saveNowDirect"
+        @publish="openPublish"
+        @update:autosave-enabled="setAutosaveEnabled"
+      />
 
-    <Teleport to="body">
-      <Transition name="write-split-toast">
-        <div
-          v-if="saveToastVisible && saveMsg"
-          class="ds-banner write-split__toast"
-          :class="saveMsg.ok ? 'ds-banner-success' : 'ds-banner-danger'"
-          :role="saveMsg.ok ? 'status' : 'alert'"
-          aria-live="polite"
-        >
-          <Icon
-            :icon="saveMsg.ok ? 'heroicons:check-circle' : 'heroicons:exclamation-circle'"
-            class="write-split__toast-icon"
-            :class="saveMsg.ok ? 'write-split__toast-icon--ok' : 'write-split__toast-icon--err'"
-            aria-hidden="true"
-          />
-          <p class="write-split__toast-text">{{ saveMsg.text }}</p>
-        </div>
-      </Transition>
-    </Teleport>
+      <Teleport to="body">
+        <Transition name="write-split-toast">
+          <div
+            v-if="saveToastVisible && saveMsg"
+            class="ds-banner write-split__toast"
+            :class="saveMsg.ok ? 'ds-banner-success' : 'ds-banner-danger'"
+            :role="saveMsg.ok ? 'status' : 'alert'"
+            aria-live="polite"
+          >
+            <Icon
+              :icon="saveMsg.ok ? 'heroicons:check-circle' : 'heroicons:exclamation-circle'"
+              class="write-split__toast-icon"
+              :class="saveMsg.ok ? 'write-split__toast-icon--ok' : 'write-split__toast-icon--err'"
+              aria-hidden="true"
+            />
+            <p class="write-split__toast-text">{{ saveMsg.text }}</p>
+          </div>
+        </Transition>
+      </Teleport>
 
-    <div ref="splitContainerRef" class="write-split__container">
-      <!-- Stânga (desktop): căutare + rezultate; pe mobil order: versuri → căutare → rezultate (contents + order) -->
-      <div class="write-split__left">
-        <!-- Bară căutare -->
-        <div class="write-split__search-slot" aria-label="Căutare dicționar">
-          <div class="write-search">
-            <div class="write-search__modes">
-              <button
-                v-for="m in modes"
-                :key="m.id"
-                type="button"
-                :title="m.hint"
-                class="write-search__mode"
-                :class="{ 'write-search__mode--active': mode === m.id }"
-                @click="selectSearchMode(m.id)"
-              >
-                {{ m.label }}
-              </button>
-            </div>
-
-            <div class="write-search__fields">
-              <label class="sr-only">Căutare</label>
-              <div class="write-search__row">
-                <div
-                  v-for="(row, i) in searchQueries"
-                  :key="row.id"
-                  class="write-search__field"
-                >
-                  <label class="sr-only">Cuvânt căutat {{ i + 1 }}</label>
-                  <input
-                    :ref="(el) => setSearchInputRef(i, el)"
-                    v-model="row.text"
-                    type="text"
-                    inputmode="search"
-                    autocomplete="off"
-                    enterkeyhint="search"
-                    :placeholder="placeholder"
-                    class="write-search__input"
-                    :class="{ 'write-search__input--removable': searchQueries.length > 1 }"
-                    @focus="activeSearchIndex = i"
-                    @keydown.enter.prevent="runSearch"
-                  />
-                  <button
-                    v-if="searchQueries.length > 1"
-                    type="button"
-                    class="write-search__remove"
-                    :title="'Elimină câmpul ' + (i + 1)"
-                    :aria-label="'Elimină câmpul ' + (i + 1)"
-                    @click="removeSearchQuery(i)"
-                  >
-                    <Icon icon="heroicons:x-mark" class="write-search__remove-icon" aria-hidden="true" />
-                  </button>
-                </div>
+      <div ref="splitContainerRef" class="write-split__container">
+        <!-- Stânga (desktop): căutare + rezultate; pe mobil order: versuri → căutare → rezultate (contents + order) -->
+        <div class="write-split__left">
+          <!-- Bară căutare -->
+          <div class="write-split__search-slot" aria-label="Căutare dicționar">
+            <div class="write-search">
+              <div class="write-search__modes">
                 <button
+                  v-for="m in modes"
+                  :key="m.id"
                   type="button"
-                  class="write-search__add"
-                  title="Adaugă alt cuvânt de căutare"
-                  aria-label="Adaugă alt cuvânt de căutare"
-                  @click="addSearchQuery"
+                  :title="m.hint"
+                  class="write-search__mode"
+                  :class="{ 'write-search__mode--active': mode === m.id }"
+                  @click="selectSearchMode(m.id)"
                 >
-                  <Icon icon="heroicons:plus" class="write-search__add-icon" aria-hidden="true" />
+                  {{ m.label }}
                 </button>
               </div>
-              <WriteSearchActions
-                :can-search="canSearch"
-                :loading="loading"
-                @search="runSearch"
-                @insert-diacritic="insertDiacritic"
-              />
-            </div>
-          </div>
-        </div>
 
-        <!-- Rezultate dicționar -->
-        <div class="write-results" aria-label="Rezultate dicționar">
-          <div class="write-results__panel">
-            <p class="write-results__heading">
-              Rezultate
-              <span v-if="loading" class="write-results__loading">— se încarcă…</span>
-            </p>
-            <ul v-if="results.length" class="write-results__list">
-              <li v-for="r in results" :key="r.id" class="write-results__item">
-                <div class="write-results__chip">
+              <div class="write-search__fields">
+                <label class="sr-only">Căutare</label>
+                <div class="write-search__row">
+                  <div v-for="(row, i) in searchQueries" :key="row.id" class="write-search__field">
+                    <label class="sr-only">Cuvânt căutat {{ i + 1 }}</label>
+                    <input
+                      :ref="(el) => setSearchInputRef(i, el)"
+                      v-model="row.text"
+                      type="text"
+                      inputmode="search"
+                      autocomplete="off"
+                      enterkeyhint="search"
+                      :placeholder="placeholder"
+                      class="write-search__input"
+                      :class="{ 'write-search__input--removable': searchQueries.length > 1 }"
+                      @focus="activeSearchIndex = i"
+                      @keydown.enter.prevent="runSearch"
+                    />
+                    <button
+                      v-if="searchQueries.length > 1"
+                      type="button"
+                      class="write-search__remove"
+                      :title="'Elimină câmpul ' + (i + 1)"
+                      :aria-label="'Elimină câmpul ' + (i + 1)"
+                      @click="removeSearchQuery(i)"
+                    >
+                      <Icon
+                        icon="heroicons:x-mark"
+                        class="write-search__remove-icon"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
                   <button
                     type="button"
-                    class="write-results__word"
-                    :title="'Definiție: ' + r.word"
-                    @click="openWordDefinition(r, $event)"
+                    class="write-search__add"
+                    title="Adaugă alt cuvânt de căutare"
+                    aria-label="Adaugă alt cuvânt de căutare"
+                    @click="addSearchQuery"
                   >
-                    <span class="write-results__word-text">{{ r.word }}</span>
-                  </button>
-                  <button
-                    type="button"
-                    class="write-results__save"
-                    :title="projects.isWordSaved(r.word)
-                      ? 'Deja în cuvinte salvate'
-                      : 'Salvează cuvântul în proiect'"
-                    :disabled="projects.isWordSaved(r.word)"
-                    aria-label="Salvează în proiect"
-                    @click="saveWordToProject(r.word, $event)"
-                  >
-                    {{ projects.isWordSaved(r.word) ? '✓' : '+' }}
+                    <Icon icon="heroicons:plus" class="write-search__add-icon" aria-hidden="true" />
                   </button>
                 </div>
-              </li>
-            </ul>
-            <div v-if="results.length && resultsHasMore && !loading" class="write-results__more-wrap">
-              <button
-                type="button"
-                class="write-results__more"
-                :disabled="loadingMore"
-                @click="loadMoreResults"
-              >
-                {{ loadingMore ? t('write.loadingMoreResults') : t('write.loadMoreResults') }}
-              </button>
+                <WriteSearchActions
+                  :can-search="canSearch"
+                  :loading="loading"
+                  @search="runSearch"
+                  @insert-diacritic="insertDiacritic"
+                />
+              </div>
             </div>
-            <p v-else-if="!loading && !results.length" class="write-results__empty">
-              Niciun rezultat. Schimbă modul sau textul căutat.
-            </p>
+          </div>
+
+          <!-- Rezultate dicționar -->
+          <div class="write-results" aria-label="Rezultate dicționar">
+            <div class="write-results__panel">
+              <p class="write-results__heading">
+                Rezultate
+                <span v-if="loading" class="write-results__loading">— se încarcă…</span>
+              </p>
+              <ul v-if="results.length" class="write-results__list">
+                <li v-for="r in results" :key="r.id" class="write-results__item">
+                  <div class="write-results__chip">
+                    <button
+                      type="button"
+                      class="write-results__word"
+                      :title="'Definiție: ' + r.word"
+                      @click="openWordDefinition(r, $event)"
+                    >
+                      <span class="write-results__word-text">{{ r.word }}</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="write-results__save"
+                      :title="
+                        projects.isWordSaved(r.word)
+                          ? 'Deja în cuvinte salvate'
+                          : 'Salvează cuvântul în proiect'
+                      "
+                      :disabled="projects.isWordSaved(r.word)"
+                      aria-label="Salvează în proiect"
+                      @click="saveWordToProject(r.word, $event)"
+                    >
+                      {{ projects.isWordSaved(r.word) ? '✓' : '+' }}
+                    </button>
+                  </div>
+                </li>
+              </ul>
+              <div
+                v-if="results.length && resultsHasMore && !loading"
+                class="write-results__more-wrap"
+              >
+                <button
+                  type="button"
+                  class="write-results__more"
+                  :disabled="loadingMore"
+                  @click="loadMoreResults"
+                >
+                  {{ loadingMore ? t('write.loadingMoreResults') : t('write.loadMoreResults') }}
+                </button>
+              </div>
+              <p v-else-if="!loading && !results.length" class="write-results__empty">
+                Niciun rezultat. Schimbă modul sau textul căutat.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Mâner redimensionare (doar desktop) -->
-      <div
-        class="write-split__handle"
-        role="separator"
-        aria-orientation="vertical"
-        aria-label="Redimensionează coloanele (săgeți stânga/dreapta)"
-        tabindex="0"
-        @mousedown="startSplitResize"
-        @keydown="onSplitKeydown"
-      >
-        <div class="write-split__handle-hit" aria-hidden="true" />
-        <div class="write-split__handle-bar">
-          <span class="write-split__handle-icons" aria-hidden="true">
-            <Icon icon="heroicons:chevron-left" class="write-split__handle-icon" />
-            <Icon icon="heroicons:chevron-right" class="write-split__handle-icon" />
-          </span>
+        <!-- Mâner redimensionare (doar desktop) -->
+        <div
+          class="write-split__handle"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Redimensionează coloanele (săgeți stânga/dreapta)"
+          tabindex="0"
+          @mousedown="startSplitResize"
+          @keydown="onSplitKeydown"
+        >
+          <div class="write-split__handle-hit" aria-hidden="true" />
+          <div class="write-split__handle-bar">
+            <span class="write-split__handle-icons" aria-hidden="true">
+              <Icon icon="heroicons:chevron-left" class="write-split__handle-icon" />
+              <Icon icon="heroicons:chevron-right" class="write-split__handle-icon" />
+            </span>
+          </div>
         </div>
+
+        <!-- Dreapta: versuri (pe mobil deasupra căutării) -->
+        <section
+          class="write-split__right"
+          :style="{ '--write-right-w': rightWidthPx + 'px' }"
+          aria-label="Editor versuri"
+        >
+          <ClientOnly>
+            <WriteLyricsEditor />
+            <template #fallback>
+              <div class="write-split__skeleton" aria-hidden="true" />
+            </template>
+          </ClientOnly>
+        </section>
       </div>
 
-      <!-- Dreapta: versuri (pe mobil deasupra căutării) -->
-      <section
-        class="write-split__right"
-        :style="{ '--write-right-w': rightWidthPx + 'px' }"
-        aria-label="Editor versuri"
-      >
-        <ClientOnly>
-          <WriteLyricsEditor />
-          <template #fallback>
-            <div class="write-split__skeleton" aria-hidden="true" />
-          </template>
-        </ClientOnly>
-      </section>
-    </div>
-
-    <Teleport to="body">
-      <Transition name="publish-panel">
-        <div v-if="publishOpen" class="write-publish">
-          <div class="write-publish__backdrop" @click="closePublish" />
-          <div class="write-publish__panel">
-            <div class="write-publish__header">
-              <h2 class="write-publish__title">{{ t('write.publishTitle') }}</h2>
-              <CloseButton :label="t('a11y.close')" @click="closePublish" />
-            </div>
-
-            <div class="write-publish__body">
-              <div v-if="!isLoggedIn" class="write-publish__login">
-                <p class="write-publish__login-text">{{ t('write.loginRequired') }}</p>
-                <NuxtLink to="/login?redirect=/write" class="ds-btn-primary" @click="closePublish">
-                  {{ t('auth.signIn') }}
-                </NuxtLink>
+      <Teleport to="body">
+        <Transition name="publish-panel">
+          <div v-if="publishOpen" class="write-publish">
+            <div class="write-publish__backdrop" @click="closePublish" />
+            <div class="write-publish__panel">
+              <div class="write-publish__header">
+                <h2 class="write-publish__title">{{ t('write.publishTitle') }}</h2>
+                <CloseButton :label="t('a11y.close')" @click="closePublish" />
               </div>
 
-              <div v-else-if="publishMsg?.ok" class="write-publish__success">
-                <div class="write-publish__success-icon-wrap">
-                  <svg
-                    class="write-publish__success-icon"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <p class="write-publish__success-text">{{ publishMsg.text }}</p>
-                <div class="write-publish__success-actions">
+              <div class="write-publish__body">
+                <div v-if="!isLoggedIn" class="write-publish__login">
+                  <p class="write-publish__login-text">{{ t('write.loginRequired') }}</p>
                   <NuxtLink
-                    v-if="publishMsg.slug"
-                    :to="publishMsg.authorSlug
-                      ? { path: `/authors/${publishMsg.authorSlug}`, query: { poem: publishMsg.slug } }
-                      : `/poems/${publishMsg.slug}`"
+                    to="/login?redirect=/write"
                     class="ds-btn-primary"
                     @click="closePublish"
                   >
-                    {{ t('write.viewPoem') }}
+                    {{ t('auth.signIn') }}
                   </NuxtLink>
-                  <button type="button" class="ds-btn-secondary" @click="closePublish">
-                    {{ t('write.cancel') }}
-                  </button>
-                </div>
-              </div>
-
-              <form v-else class="write-publish__form" @submit.prevent="submitPublish">
-                <p class="write-publish__desc">{{ t('write.publishDesc') }}</p>
-
-                <div>
-                  <label class="write-publish__label">
-                    {{ t('write.fieldTitle') }} *
-                  </label>
-                  <input
-                    v-model="publishForm.title"
-                    type="text"
-                    :placeholder="t('write.fieldTitlePlaceholder')"
-                    required
-                    maxlength="500"
-                    class="ds-input write-publish__input"
-                  />
                 </div>
 
-                <div>
-                  <label class="write-publish__label">
-                    {{ t('write.fieldAuthorName') }} *
-                  </label>
-                  <input
-                    v-model="publishForm.authorName"
-                    type="text"
-                    required
-                    maxlength="80"
-                    class="ds-input write-publish__input"
-                  />
-                  <p class="write-publish__hint">{{ t('write.fieldAuthorNameHint') }}</p>
-                </div>
-
-                <div>
-                  <label class="write-publish__label">
-                    {{ t('write.fieldLanguage') }}
-                  </label>
-                  <select v-model="publishForm.language" class="ds-input write-publish__input">
-                    <option value="ro">Română</option>
-                    <option value="en">English</option>
-                    <option value="fr">Français</option>
-                    <option value="de">Deutsch</option>
-                    <option value="es">Español</option>
-                  </select>
-                </div>
-
-                <div v-if="allTags.length">
-                  <label class="write-publish__label write-publish__label--tags">
-                    {{ t('write.fieldTags') }}
-                  </label>
-                  <div class="write-publish__tags">
-                    <button
-                      v-for="tag in allTags"
-                      :key="tag.id"
-                      type="button"
-                      class="write-publish__tag"
-                      :class="{ 'write-publish__tag--active': publishForm.tagIds.includes(tag.id) }"
-                      @click="togglePublishTag(tag.id)"
+                <div v-else-if="publishMsg?.ok" class="write-publish__success">
+                  <div class="write-publish__success-icon-wrap">
+                    <svg
+                      class="write-publish__success-icon"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
                     >
-                      {{ tag.name }}
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <p class="write-publish__success-text">{{ publishMsg.text }}</p>
+                  <div class="write-publish__success-actions">
+                    <NuxtLink
+                      v-if="publishMsg.slug"
+                      :to="
+                        publishMsg.authorSlug
+                          ? {
+                              path: `/authors/${publishMsg.authorSlug}`,
+                              query: { poem: publishMsg.slug },
+                            }
+                          : `/poems/${publishMsg.slug}`
+                      "
+                      class="ds-btn-primary"
+                      @click="closePublish"
+                    >
+                      {{ t('write.viewPoem') }}
+                    </NuxtLink>
+                    <button type="button" class="ds-btn-secondary" @click="closePublish">
+                      {{ t('write.cancel') }}
                     </button>
                   </div>
                 </div>
 
-                <p v-if="publishMsg && !publishMsg.ok" class="write-publish__error">
-                  {{ publishMsg.text }}
+                <form v-else class="write-publish__form" @submit.prevent="submitPublish">
+                  <p class="write-publish__desc">{{ t('write.publishDesc') }}</p>
+
+                  <div>
+                    <label class="write-publish__label"> {{ t('write.fieldTitle') }} * </label>
+                    <input
+                      v-model="publishForm.title"
+                      type="text"
+                      :placeholder="t('write.fieldTitlePlaceholder')"
+                      required
+                      maxlength="500"
+                      class="ds-input write-publish__input"
+                    />
+                  </div>
+
+                  <div>
+                    <label class="write-publish__label"> {{ t('write.fieldAuthorName') }} * </label>
+                    <input
+                      v-model="publishForm.authorName"
+                      type="text"
+                      required
+                      maxlength="80"
+                      class="ds-input write-publish__input"
+                    />
+                    <p class="write-publish__hint">{{ t('write.fieldAuthorNameHint') }}</p>
+                  </div>
+
+                  <div>
+                    <label class="write-publish__label">
+                      {{ t('write.fieldLanguage') }}
+                    </label>
+                    <select v-model="publishForm.language" class="ds-input write-publish__input">
+                      <option value="ro">Română</option>
+                      <option value="en">English</option>
+                      <option value="fr">Français</option>
+                      <option value="de">Deutsch</option>
+                      <option value="es">Español</option>
+                    </select>
+                  </div>
+
+                  <div v-if="allTags.length">
+                    <label class="write-publish__label write-publish__label--tags">
+                      {{ t('write.fieldTags') }}
+                    </label>
+                    <div class="write-publish__tags">
+                      <button
+                        v-for="tag in allTags"
+                        :key="tag.id"
+                        type="button"
+                        class="write-publish__tag"
+                        :class="{
+                          'write-publish__tag--active': publishForm.tagIds.includes(tag.id),
+                        }"
+                        @click="togglePublishTag(tag.id)"
+                      >
+                        {{ tag.name }}
+                      </button>
+                    </div>
+                  </div>
+
+                  <p v-if="publishMsg && !publishMsg.ok" class="write-publish__error">
+                    {{ publishMsg.text }}
+                  </p>
+
+                  <div class="write-publish__actions">
+                    <button
+                      type="submit"
+                      :disabled="publishLoading"
+                      class="ds-btn-primary write-publish__action"
+                    >
+                      {{ publishLoading ? t('write.publishing') : t('write.publishBtn') }}
+                    </button>
+                    <button
+                      type="button"
+                      class="ds-btn-secondary write-publish__action"
+                      @click="closePublish"
+                    >
+                      {{ t('write.cancel') }}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </Transition>
+      </Teleport>
+
+      <Teleport to="body">
+        <Transition name="publish-panel">
+          <div v-if="poetSwitchOpen" class="write-publish write-publish--poet">
+            <div class="write-publish__backdrop" @click="closePoetSwitch" />
+            <div
+              class="write-publish__panel"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="poet-switch-title"
+              @click.stop
+            >
+              <div class="write-publish__header">
+                <h2 id="poet-switch-title" class="write-publish__title">
+                  {{ t('write.poetSwitchTitle') }}
+                </h2>
+                <CloseButton :label="t('a11y.close')" @click="closePoetSwitch" />
+              </div>
+
+              <div class="write-publish__body write-publish__body--compact">
+                <p class="write-publish__copy">
+                  {{ t('write.poetSwitchDesc') }}
                 </p>
 
-                <div class="write-publish__actions">
+                <div class="write-publish__poet-actions">
                   <button
-                    type="submit"
-                    :disabled="publishLoading"
+                    type="button"
                     class="ds-btn-primary write-publish__action"
+                    :disabled="poetSwitchLoading"
+                    @click="confirmPoetSwitch"
                   >
-                    {{ publishLoading ? t('write.publishing') : t('write.publishBtn') }}
+                    {{
+                      poetSwitchLoading ? t('write.poetSwitching') : t('write.poetSwitchConfirm')
+                    }}
                   </button>
                   <button
                     type="button"
                     class="ds-btn-secondary write-publish__action"
-                    @click="closePublish"
+                    :disabled="poetSwitchLoading"
+                    @click="closePoetSwitch"
                   >
-                    {{ t('write.cancel') }}
+                    {{ t('write.poetSwitchCancel') }}
                   </button>
                 </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </Transition>
-    </Teleport>
-
-    <Teleport to="body">
-      <Transition name="publish-panel">
-        <div v-if="poetSwitchOpen" class="write-publish write-publish--poet">
-          <div class="write-publish__backdrop" @click="closePoetSwitch" />
-          <div
-            class="write-publish__panel"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="poet-switch-title"
-            @click.stop
-          >
-            <div class="write-publish__header">
-              <h2 id="poet-switch-title" class="write-publish__title">
-                {{ t('write.poetSwitchTitle') }}
-              </h2>
-              <CloseButton :label="t('a11y.close')" @click="closePoetSwitch" />
-            </div>
-
-            <div class="write-publish__body write-publish__body--compact">
-              <p class="write-publish__copy">
-                {{ t('write.poetSwitchDesc') }}
-              </p>
-
-              <div class="write-publish__poet-actions">
-                <button
-                  type="button"
-                  class="ds-btn-primary write-publish__action"
-                  :disabled="poetSwitchLoading"
-                  @click="confirmPoetSwitch"
-                >
-                  {{ poetSwitchLoading ? t('write.poetSwitching') : t('write.poetSwitchConfirm') }}
-                </button>
-                <button
-                  type="button"
-                  class="ds-btn-secondary write-publish__action"
-                  :disabled="poetSwitchLoading"
-                  @click="closePoetSwitch"
-                >
-                  {{ t('write.poetSwitchCancel') }}
-                </button>
               </div>
             </div>
           </div>
+        </Transition>
+      </Teleport>
+
+      <!-- Tooltip: definition next to clicked word (no backdrop) -->
+      <div
+        v-if="defPop"
+        id="word-def-tooltip"
+        class="write-results__def"
+        :style="{
+          top: defPop.top + 'px',
+          left: defPop.left + 'px',
+          width: defPop.maxW + 'px',
+        }"
+        role="tooltip"
+        aria-labelledby="word-def-tooltip-title"
+      >
+        <div class="write-results__def-header">
+          <h2 id="word-def-tooltip-title" class="write-results__def-title">
+            {{ defPop.hit.word }}
+          </h2>
+          <CloseButton
+            class="write-results__def-close"
+            :label="t('a11y.close')"
+            @click="closeWordDefinition"
+          />
         </div>
-      </Transition>
-    </Teleport>
 
-    <!-- Tooltip: definition next to clicked word (no backdrop) -->
-    <div
-      v-if="defPop"
-      id="word-def-tooltip"
-      class="write-results__def"
-      :style="{
-        top: defPop.top + 'px',
-        left: defPop.left + 'px',
-        width: defPop.maxW + 'px',
-      }"
-      role="tooltip"
-      aria-labelledby="word-def-tooltip-title"
-    >
-      <div class="write-results__def-header">
-        <h2 id="word-def-tooltip-title" class="write-results__def-title">
-          {{ defPop.hit.word }}
-        </h2>
-        <CloseButton
-          class="write-results__def-close"
-          :label="t('a11y.close')"
-          @click="closeWordDefinition"
-        />
-      </div>
+        <div class="write-results__def-body">
+          <p v-if="defLoading" class="write-results__def-muted">Se încarcă definiția…</p>
+          <template v-else>
+            <p v-if="defText" class="write-results__def-text">{{ defText }}</p>
+            <p v-else class="write-results__def-muted">
+              Nu există definiție în dicționar și nu s-a găsit nici pe Wikipedia (RO), nici pe
+              Wiktionary (RO).
+            </p>
+          </template>
+        </div>
 
-      <div class="write-results__def-body">
-        <p v-if="defLoading" class="write-results__def-muted">Se încarcă definiția…</p>
-        <template v-else>
-          <p v-if="defText" class="write-results__def-text">{{ defText }}</p>
-          <p v-else class="write-results__def-muted">
-            Nu există definiție în dicționar și nu s-a găsit nici pe Wikipedia (RO), nici pe Wiktionary (RO).
-          </p>
-        </template>
+        <div class="write-results__def-actions">
+          <button
+            type="button"
+            class="write-results__def-add"
+            @click="addWordFromDefinitionPopover"
+          >
+            Adaugă la versuri
+          </button>
+        </div>
       </div>
-
-      <div class="write-results__def-actions">
-        <button type="button" class="write-results__def-add" @click="addWordFromDefinitionPopover">
-          Adaugă la versuri
-        </button>
-      </div>
-    </div>
     </template>
   </div>
 </template>

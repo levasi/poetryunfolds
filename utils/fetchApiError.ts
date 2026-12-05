@@ -6,7 +6,11 @@ export function getFetchErrorStatus(err: unknown): number | undefined {
   const e = err as Record<string, unknown>
   if (typeof e.statusCode === 'number') return e.statusCode
   const data = e.data
-  if (data && typeof data === 'object' && typeof (data as Record<string, unknown>).statusCode === 'number') {
+  if (
+    data &&
+    typeof data === 'object' &&
+    typeof (data as Record<string, unknown>).statusCode === 'number'
+  ) {
     return (data as Record<string, unknown>).statusCode as number
   }
   return undefined
@@ -21,7 +25,11 @@ export function getFetchErrorDataCode(err: unknown): string | undefined {
     const r = o as Record<string, unknown>
     if (typeof r.code === 'string') return r.code
     const inner = r.data
-    if (inner && typeof inner === 'object' && typeof (inner as Record<string, unknown>).code === 'string') {
+    if (
+      inner &&
+      typeof inner === 'object' &&
+      typeof (inner as Record<string, unknown>).code === 'string'
+    ) {
       return (inner as Record<string, unknown>).code as string
     }
     return undefined

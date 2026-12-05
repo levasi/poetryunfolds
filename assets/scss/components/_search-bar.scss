@@ -25,7 +25,9 @@
   color: ph-rgb(content);
   box-shadow: var(--shadow-ds-card);
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 
   &::placeholder {
     color: ph-rgb(content-soft);
@@ -33,7 +35,9 @@
 
   &:focus {
     border-color: ph-rgb(brand);
-    box-shadow: 0 0 0 2px rgb(var(--color-brand) / 0.25), var(--shadow-ds-card);
+    box-shadow:
+      0 0 0 2px rgb(var(--color-brand) / 0.25),
+      var(--shadow-ds-card);
   }
 }
 

@@ -14,7 +14,11 @@ export default defineEventHandler(async (event) => {
   const raw = await readBody(event)
   const parsed = bodySchema.safeParse(raw)
   if (!parsed.success) {
-    throw createError({ statusCode: 400, statusMessage: 'Invalid body', data: parsed.error.flatten() })
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Invalid body',
+      data: parsed.error.flatten(),
+    })
   }
   const { showLanguageSwitch } = parsed.data
 

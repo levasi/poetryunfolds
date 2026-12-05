@@ -52,7 +52,12 @@ export function useAuth() {
       user.value = res.user
       return { ok: true }
     } catch (err: unknown) {
-      return { ok: false, message: (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? 'Registration failed' }
+      return {
+        ok: false,
+        message:
+          (err as { data?: { statusMessage?: string } })?.data?.statusMessage ??
+          'Registration failed',
+      }
     } finally {
       loading.value = false
     }
@@ -68,7 +73,11 @@ export function useAuth() {
       user.value = res.user
       return { ok: true }
     } catch (err: unknown) {
-      return { ok: false, message: (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? 'Login failed' }
+      return {
+        ok: false,
+        message:
+          (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? 'Login failed',
+      }
     } finally {
       loading.value = false
     }

@@ -258,15 +258,12 @@ function commitBlocks() {
   })
 }
 
-watch(
-  lyricsText,
-  (v) => {
-    if (syncingFromBlocks) return
-    if (joinBlocks(blocks.value) === v) return
-    blocks.value = splitLyrics(v)
-    activeBlockId.value = blocks.value[0]?.id ?? ''
-  },
-)
+watch(lyricsText, (v) => {
+  if (syncingFromBlocks) return
+  if (joinBlocks(blocks.value) === v) return
+  blocks.value = splitLyrics(v)
+  activeBlockId.value = blocks.value[0]?.id ?? ''
+})
 
 function onBlockInput(id: string, value: string) {
   const b = blocks.value.find((x) => x.id === id)
@@ -302,10 +299,7 @@ function addBlock(afterId?: string) {
   const col = afterId
     ? (blocks.value.find((b) => b.id === afterId)?.column ?? 0)
     : (blocks.value.find((b) => b.id === activeBlockId.value)?.column ?? 0)
-  insertBlock(
-    { id: newBlockId(), text: '', column: clampCol(col, columns.value) },
-    afterId,
-  )
+  insertBlock({ id: newBlockId(), text: '', column: clampCol(col, columns.value) }, afterId)
 }
 
 /** Insert a blank stanza at the top of a column (before the first quatrain). */
@@ -373,8 +367,7 @@ function removeBlock(id: string) {
     return
   }
 
-  const focusId =
-    blocks.value[idx + 1]?.id ?? blocks.value[idx - 1]?.id ?? null
+  const focusId = blocks.value[idx + 1]?.id ?? blocks.value[idx - 1]?.id ?? null
   blocks.value.splice(idx, 1)
   delete taRefs.value[id]
   delete cardEls.value[id]
@@ -431,7 +424,6 @@ function moveBlock(id: string, dir: -1 | 1) {
 
 function computeDropHit(clientX: number, clientY: number): DropHit {
   const nCols = layoutColumns.value
-  const list = listRef.value?.getBoundingClientRect()
 
   // Which column is under the pointer?
   let bestCol = 0
@@ -619,21 +611,29 @@ onBeforeUnmount(() => {
 <template>
   <div class="write-editor" :style="cardStyle">
     <div class="write-editor__panel">
-      <label for="lyrics-title" class="write-editor__label">
-        Titlu
-      </label>
-      <input id="lyrics-title" v-model="title" type="text" autocomplete="off" class="write-editor__title-input"
-        placeholder="Titlul poeziei…">
+      <label for="lyrics-title" class="write-editor__label"> Titlu </label>
+      <input
+        id="lyrics-title"
+        v-model="title"
+        type="text"
+        autocomplete="off"
+        class="write-editor__title-input"
+        placeholder="Titlul poeziei…"
+      />
 
       <div class="write-editor__toolbar">
-        <label class="write-editor__label">
-          Versuri
-        </label>
+        <label class="write-editor__label"> Versuri </label>
         <div class="write-editor__toolbar-actions">
           <div class="write-editor__columns" role="group" :aria-label="t('write.verseColumnsAria')">
-            <button v-for="n in COLUMN_OPTIONS" :key="n" type="button" class="write-editor__column-btn"
-              :class="{ 'write-editor__column-btn--active': columns === n }" :aria-pressed="columns === n"
-              @click="columns = n">
+            <button
+              v-for="n in COLUMN_OPTIONS"
+              :key="n"
+              type="button"
+              class="write-editor__column-btn"
+              :class="{ 'write-editor__column-btn--active': columns === n }"
+              :aria-pressed="columns === n"
+              @click="columns = n"
+            >
               {{ n }}
             </button>
           </div>
@@ -641,30 +641,67 @@ onBeforeUnmount(() => {
       </div>
 
       <ClientOnly>
-        <div ref="listRef" class="write-editor__list" :class="{ 'write-editor__list--dragging': !!draggingId }">
-          <div v-for="(stack, colIndex) in columnStacks" :key="colIndex" :ref="(el) => setColRef(colIndex, el)"
-            class="write-editor__column" :class="{ 'write-editor__column--drop-target': !!draggingId }">
-            <div class="write-editor__insert-bar" :class="{ 'write-editor__insert-bar--idle': !!draggingId }">
-              <button type="button" class="write-editor__insert-bar-btn" :disabled="!!draggingId"
-                :title="t('write.insertVerseBlock')" :aria-label="t('write.insertVerseBlock')"
-                @click="addBlockAtColumnStart(colIndex)">
+        <div
+          ref="listRef"
+          class="write-editor__list"
+          :class="{ 'write-editor__list--dragging': !!draggingId }"
+        >
+          <div
+            v-for="(stack, colIndex) in columnStacks"
+            :key="colIndex"
+            :ref="(el) => setColRef(colIndex, el)"
+            class="write-editor__column"
+            :class="{ 'write-editor__column--drop-target': !!draggingId }"
+          >
+            <div
+              class="write-editor__insert-bar"
+              :class="{ 'write-editor__insert-bar--idle': !!draggingId }"
+            >
+              <button
+                type="button"
+                class="write-editor__insert-bar-btn"
+                :disabled="!!draggingId"
+                :title="t('write.insertVerseBlock')"
+                :aria-label="t('write.insertVerseBlock')"
+                @click="addBlockAtColumnStart(colIndex)"
+              >
                 <Icon icon="heroicons:plus" class="write-editor__insert-icon" aria-hidden="true" />
               </button>
             </div>
             <template v-for="block in stack" :key="block.id">
               <div class="write-editor__card-wrap">
-                <div :ref="(el) => setCardRef(block.id, el)" class="write-editor__card" :class="{
-                  'write-editor__card--active': activeBlockId === block.id,
-                  'write-editor__card--dragging': draggingId === block.id,
-                }">
-                  <textarea :id="`lyrics-block-${block.id}`" :ref="(el) => setTaRef(block.id, el)" :value="block.text"
-                    rows="2" class="write-editor__textarea" placeholder="Scrie versuri aici…" spellcheck="true"
+                <div
+                  :ref="(el) => setCardRef(block.id, el)"
+                  class="write-editor__card"
+                  :class="{
+                    'write-editor__card--active': activeBlockId === block.id,
+                    'write-editor__card--dragging': draggingId === block.id,
+                  }"
+                >
+                  <textarea
+                    :id="`lyrics-block-${block.id}`"
+                    :ref="(el) => setTaRef(block.id, el)"
+                    :value="block.text"
+                    rows="2"
+                    class="write-editor__textarea"
+                    placeholder="Scrie versuri aici…"
+                    spellcheck="true"
                     @focus="activeBlockId = block.id"
-                    @input="onBlockInput(block.id, ($event.target as HTMLTextAreaElement).value)" />
+                    @input="onBlockInput(block.id, ($event.target as HTMLTextAreaElement).value)"
+                  />
                   <div class="write-editor__card-aside">
-                    <button type="button" class="write-editor__remove-block" :title="t('write.removeVerseBlock')"
-                      :aria-label="t('write.removeVerseBlock')" @click="requestRemoveBlock(block.id)">
-                      <Icon icon="heroicons:trash" class="write-editor__remove-icon" aria-hidden="true" />
+                    <button
+                      type="button"
+                      class="write-editor__remove-block"
+                      :title="t('write.removeVerseBlock')"
+                      :aria-label="t('write.removeVerseBlock')"
+                      @click="requestRemoveBlock(block.id)"
+                    >
+                      <Icon
+                        icon="heroicons:trash"
+                        class="write-editor__remove-icon"
+                        aria-hidden="true"
+                      />
                     </button>
                     <div class="write-editor__reorder">
                       <button
@@ -675,7 +712,11 @@ onBeforeUnmount(() => {
                         :aria-label="t('write.moveVerseUp')"
                         @click="moveBlock(block.id, -1)"
                       >
-                        <Icon icon="heroicons:chevron-up" class="write-editor__reorder-icon" aria-hidden="true" />
+                        <Icon
+                          icon="heroicons:chevron-up"
+                          class="write-editor__reorder-icon"
+                          aria-hidden="true"
+                        />
                       </button>
                       <button
                         type="button"
@@ -685,38 +726,72 @@ onBeforeUnmount(() => {
                         :aria-label="t('write.moveVerseDown')"
                         @click="moveBlock(block.id, 1)"
                       >
-                        <Icon icon="heroicons:chevron-down" class="write-editor__reorder-icon" aria-hidden="true" />
+                        <Icon
+                          icon="heroicons:chevron-down"
+                          class="write-editor__reorder-icon"
+                          aria-hidden="true"
+                        />
                       </button>
                     </div>
-                    <div class="write-editor__drag-handle" role="button" tabindex="0"
-                      :aria-label="t('write.dragVerseBlock')" :title="t('write.dragVerseBlock')"
-                      @pointerdown="onDragHandlePointerDown(block.id, $event)">
-                      <Icon icon="heroicons:arrows-pointing-out" class="write-editor__drag-icon" aria-hidden="true" />
+                    <div
+                      class="write-editor__drag-handle"
+                      role="button"
+                      tabindex="0"
+                      :aria-label="t('write.dragVerseBlock')"
+                      :title="t('write.dragVerseBlock')"
+                      @pointerdown="onDragHandlePointerDown(block.id, $event)"
+                    >
+                      <Icon
+                        icon="heroicons:arrows-pointing-out"
+                        class="write-editor__drag-icon"
+                        aria-hidden="true"
+                      />
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="write-editor__insert-bar" :class="{ 'write-editor__insert-bar--idle': !!draggingId }">
-                <button type="button" class="write-editor__insert-bar-btn" :disabled="!!draggingId"
-                  :title="t('write.insertVerseBlock')" :aria-label="t('write.insertVerseBlock')"
-                  @click="addBlock(block.id)">
-                  <Icon icon="heroicons:plus" class="write-editor__insert-icon" aria-hidden="true" />
+              <div
+                class="write-editor__insert-bar"
+                :class="{ 'write-editor__insert-bar--idle': !!draggingId }"
+              >
+                <button
+                  type="button"
+                  class="write-editor__insert-bar-btn"
+                  :disabled="!!draggingId"
+                  :title="t('write.insertVerseBlock')"
+                  :aria-label="t('write.insertVerseBlock')"
+                  @click="addBlock(block.id)"
+                >
+                  <Icon
+                    icon="heroicons:plus"
+                    class="write-editor__insert-icon"
+                    aria-hidden="true"
+                  />
                 </button>
               </div>
             </template>
           </div>
 
-          <div v-show="draggingId && dropHit" class="write-editor__drop-line" :style="dropLineStyle" aria-hidden="true">
+          <div
+            v-show="draggingId && dropHit"
+            class="write-editor__drop-line"
+            :style="dropLineStyle"
+            aria-hidden="true"
+          >
             <span class="write-editor__drop-dot write-editor__drop-dot--start" />
             <span class="write-editor__drop-dot write-editor__drop-dot--end" />
           </div>
         </div>
 
         <Teleport to="body">
-          <div v-if="draggingId && dragPreview" class="write-editor__drag-preview" :style="{
-            left: `${pointer.x + 12}px`,
-            top: `${pointer.y + 12}px`,
-          }">
+          <div
+            v-if="draggingId && dragPreview"
+            class="write-editor__drag-preview"
+            :style="{
+              left: `${pointer.x + 12}px`,
+              top: `${pointer.y + 12}px`,
+            }"
+          >
             <p class="write-editor__drag-preview-label">
               {{ dragPreview.label }}
             </p>
@@ -733,38 +808,62 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="write-editor__panel">
-      <h3 class="write-editor__label">
-        Cuvinte salvate
-      </h3>
-      <p class="write-editor__saved-hint">
-        Adaugă cuvinte cu + sau din rezultatele căutării.
-      </p>
+      <h3 class="write-editor__label">Cuvinte salvate</h3>
+      <p class="write-editor__saved-hint">Adaugă cuvinte cu + sau din rezultatele căutării.</p>
       <ul class="write-editor__saved-list" aria-label="Cuvinte salvate">
         <li v-for="w in projects.activeSavedWords" :key="w" class="write-editor__saved-chip">
           <span>{{ w }}</span>
-          <button type="button" class="write-editor__saved-remove" title="Elimină" @click="projects.removeSavedWord(w)">
+          <button
+            type="button"
+            class="write-editor__saved-remove"
+            title="Elimină"
+            @click="projects.removeSavedWord(w)"
+          >
             ×
           </button>
         </li>
         <li class="write-editor__saved-add">
-          <button ref="savedWordAddBtnRef" type="button" class="write-editor__saved-add-btn" title="Adaugă cuvânt"
-            aria-label="Adaugă cuvânt" :aria-expanded="savedWordInputOpen" aria-haspopup="dialog"
-            aria-controls="write-saved-word-tooltip" @click="toggleSavedWordInput">
+          <button
+            ref="savedWordAddBtnRef"
+            type="button"
+            class="write-editor__saved-add-btn"
+            title="Adaugă cuvânt"
+            aria-label="Adaugă cuvânt"
+            :aria-expanded="savedWordInputOpen"
+            aria-haspopup="dialog"
+            aria-controls="write-saved-word-tooltip"
+            @click="toggleSavedWordInput"
+          >
             <Icon icon="heroicons:plus" class="write-editor__saved-add-icon" aria-hidden="true" />
           </button>
         </li>
       </ul>
 
       <Teleport to="body">
-        <form v-if="savedWordInputOpen && savedWordTooltipPos" id="write-saved-word-tooltip" ref="savedWordTooltipRef"
-          class="write-editor__saved-form" role="dialog" aria-label="Adaugă cuvânt salvat" :style="{
+        <form
+          v-if="savedWordInputOpen && savedWordTooltipPos"
+          id="write-saved-word-tooltip"
+          ref="savedWordTooltipRef"
+          class="write-editor__saved-form"
+          role="dialog"
+          aria-label="Adaugă cuvânt salvat"
+          :style="{
             top: `${savedWordTooltipPos.top}px`,
             left: `${savedWordTooltipPos.left}px`,
             width: `${savedWordTooltipPos.width}px`,
-          }" @submit.prevent="confirmSavedWord">
+          }"
+          @submit.prevent="confirmSavedWord"
+        >
           <label class="sr-only" for="write-saved-word-input">Cuvânt de salvat</label>
-          <input id="write-saved-word-input" ref="savedWordInputRef" v-model="savedWordDraft" type="text"
-            class="write-editor__saved-input" placeholder="ex. lumină" autocomplete="off" />
+          <input
+            id="write-saved-word-input"
+            ref="savedWordInputRef"
+            v-model="savedWordDraft"
+            type="text"
+            class="write-editor__saved-input"
+            placeholder="ex. lumină"
+            autocomplete="off"
+          />
           <button type="submit" class="write-editor__saved-submit" :disabled="!canAddSavedWord">
             Adaugă
           </button>

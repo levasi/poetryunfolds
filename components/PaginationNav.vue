@@ -2,9 +2,9 @@
 const { t } = useI18n()
 
 const props = defineProps<{
-  page:       number
+  page: number
   totalPages: number
-  loading?:   boolean
+  loading?: boolean
 }>()
 
 const emit = defineEmits<{ 'update:page': [page: number] }>()
@@ -27,10 +27,7 @@ const visiblePages = computed(() => {
 </script>
 
 <template>
-  <nav
-    v-if="totalPages > 1"
-    class="pagination"
-  >
+  <nav v-if="totalPages > 1" class="pagination">
     <button
       type="button"
       class="pagination__btn"
@@ -41,14 +38,8 @@ const visiblePages = computed(() => {
       ←
     </button>
 
-    <template
-      v-for="p in visiblePages"
-      :key="String(p)"
-    >
-      <span
-        v-if="p === '...'"
-        class="pagination__ellipsis"
-      >…</span>
+    <template v-for="p in visiblePages" :key="String(p)">
+      <span v-if="p === '...'" class="pagination__ellipsis">…</span>
       <button
         v-else
         class="pagination__btn"

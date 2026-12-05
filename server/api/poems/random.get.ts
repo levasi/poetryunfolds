@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
     skip,
     orderBy: { id: 'asc' },
     include: {
-      author:   { select: { id: true, name: true, slug: true, imageUrl: true } },
+      author: { select: { id: true, name: true, slug: true, imageUrl: true } },
       poemTags: { include: { tag: true } },
     },
   })

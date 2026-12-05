@@ -38,7 +38,11 @@ const { t } = useI18n()
     :disabled="loading || !canSearch"
     @click="emit('search')"
   >
-    <Icon icon="heroicons:magnifying-glass" class="write-search-actions__submit-icon" aria-hidden="true" />
+    <Icon
+      icon="heroicons:magnifying-glass"
+      class="write-search-actions__submit-icon"
+      aria-hidden="true"
+    />
     {{ t('write.searchBtn') }}
   </button>
 </template>

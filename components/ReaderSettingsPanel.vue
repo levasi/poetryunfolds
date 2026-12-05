@@ -152,11 +152,7 @@ watchEffect((onCleanup) => {
               <p class="reader-settings__label">
                 {{ t('viewer.font') }}
               </p>
-              <div
-                class="reader-settings__font-group"
-                role="group"
-                :aria-label="t('viewer.font')"
-              >
+              <div class="reader-settings__font-group" role="group" :aria-label="t('viewer.font')">
                 <button
                   type="button"
                   class="reader-settings__font-nav"
@@ -179,7 +175,9 @@ watchEffect((onCleanup) => {
                     v-for="f in fontOptions"
                     :key="f"
                     :value="f"
-                    :title="READER_FONT_DESC_I18N_KEYS[f] ? t(READER_FONT_DESC_I18N_KEYS[f]) : undefined"
+                    :title="
+                      READER_FONT_DESC_I18N_KEYS[f] ? t(READER_FONT_DESC_I18N_KEYS[f]) : undefined
+                    "
                   >
                     {{ t(READER_FONT_I18N_KEYS[f]) }}
                   </option>
@@ -201,7 +199,9 @@ watchEffect((onCleanup) => {
 
             <div class="reader-settings__controls">
               <section class="reader-settings__setting">
-                <p class="reader-settings__label reader-settings__label--tight">{{ t('viewer.fontSize') }}</p>
+                <p class="reader-settings__label reader-settings__label--tight">
+                  {{ t('viewer.fontSize') }}
+                </p>
                 <div class="reader-settings__stepper">
                   <button
                     type="button"
@@ -215,10 +215,9 @@ watchEffect((onCleanup) => {
                       aria-hidden="true"
                     />
                   </button>
-                  <span
-                    class="reader-settings__step-value"
-                    aria-live="polite"
-                  >{{ fontSizePx }}px</span>
+                  <span class="reader-settings__step-value" aria-live="polite"
+                    >{{ fontSizePx }}px</span
+                  >
                   <button
                     type="button"
                     class="reader-settings__step"
@@ -235,7 +234,9 @@ watchEffect((onCleanup) => {
               </section>
 
               <section class="reader-settings__setting">
-                <p class="reader-settings__label reader-settings__label--tight">{{ t('viewer.lineHeight') }}</p>
+                <p class="reader-settings__label reader-settings__label--tight">
+                  {{ t('viewer.lineHeight') }}
+                </p>
                 <div class="reader-settings__stepper">
                   <button
                     type="button"
@@ -249,10 +250,9 @@ watchEffect((onCleanup) => {
                       aria-hidden="true"
                     />
                   </button>
-                  <span
-                    class="reader-settings__step-value"
-                    aria-live="polite"
-                  >{{ lineHeight.toFixed(2) }}</span>
+                  <span class="reader-settings__step-value" aria-live="polite">{{
+                    lineHeight.toFixed(2)
+                  }}</span>
                   <button
                     type="button"
                     class="reader-settings__step"
@@ -269,7 +269,9 @@ watchEffect((onCleanup) => {
               </section>
 
               <section class="reader-settings__setting">
-                <p class="reader-settings__label reader-settings__label--tight">{{ t('viewer.letterSpacing') }}</p>
+                <p class="reader-settings__label reader-settings__label--tight">
+                  {{ t('viewer.letterSpacing') }}
+                </p>
                 <div class="reader-settings__stepper">
                   <button
                     type="button"
@@ -283,10 +285,9 @@ watchEffect((onCleanup) => {
                       aria-hidden="true"
                     />
                   </button>
-                  <span
-                    class="reader-settings__step-value"
-                    aria-live="polite"
-                  >{{ letterSpacingEm.toFixed(3) }}</span>
+                  <span class="reader-settings__step-value" aria-live="polite">{{
+                    letterSpacingEm.toFixed(3)
+                  }}</span>
                   <button
                     type="button"
                     class="reader-settings__step"

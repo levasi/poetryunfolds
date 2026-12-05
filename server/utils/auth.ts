@@ -1,6 +1,7 @@
 // JWT auth utilities for admin panel and user accounts
 import { SignJWT, jwtVerify } from 'jose'
-import { H3Event, getCookie } from 'h3'
+import type { H3Event } from 'h3'
+import { getCookie } from 'h3'
 import type { Role } from '~/utils/roles'
 import {
   isPoemEditorRole,
@@ -8,7 +9,6 @@ import {
   isStaffRole,
   normalizeRole,
   SITE_OWNER_EMAIL,
-  type Role,
 } from '~/utils/roles'
 
 const TOKEN_COOKIE = 'ph_admin_token'
@@ -43,8 +43,7 @@ export async function verifyAdminToken(
 
 export async function requireAdmin(event: H3Event) {
   const adminToken =
-    getCookie(event, TOKEN_COOKIE) ??
-    event.node.req.headers.authorization?.replace('Bearer ', '')
+    getCookie(event, TOKEN_COOKIE) ?? event.node.req.headers.authorization?.replace('Bearer ', '')
   if (adminToken) {
     const payload = await verifyAdminToken(adminToken)
     if (payload?.role === 'admin') return payload
@@ -69,8 +68,7 @@ export async function requireAdmin(event: H3Event) {
  */
 export async function requireAuthorCatalogEditor(event: H3Event) {
   const adminToken =
-    getCookie(event, TOKEN_COOKIE) ??
-    event.node.req.headers.authorization?.replace('Bearer ', '')
+    getCookie(event, TOKEN_COOKIE) ?? event.node.req.headers.authorization?.replace('Bearer ', '')
   if (adminToken) {
     const payload = await verifyAdminToken(adminToken)
     if (payload?.role === 'admin') return payload
@@ -90,10 +88,11 @@ export async function requireAuthorCatalogEditor(event: H3Event) {
  * Author portrait file upload (`POST …/portrait`): admin panel JWT **or** app user with role `admin` only.
  * Editors and moderators cannot upload; they may still set an `https://` portrait URL via `PUT`.
  */
-export async function requireAuthorPortraitAdmin(event: H3Event): Promise<{ id: string; email: string; role: string }> {
+export async function requireAuthorPortraitAdmin(
+  event: H3Event,
+): Promise<{ id: string; email: string; role: string }> {
   const adminToken =
-    getCookie(event, TOKEN_COOKIE) ??
-    event.node.req.headers.authorization?.replace('Bearer ', '')
+    getCookie(event, TOKEN_COOKIE) ?? event.node.req.headers.authorization?.replace('Bearer ', '')
   if (adminToken) {
     const payload = await verifyAdminToken(adminToken)
     if (payload?.role === 'admin') return payload
@@ -113,8 +112,7 @@ export async function requireAuthorPortraitAdmin(event: H3Event): Promise<{ id: 
 /** Admin cookie session, or logged-in app user with the site owner email (e.g. Google login). */
 export async function requireAdminOrSiteOwnerUser(event: H3Event) {
   const adminToken =
-    getCookie(event, TOKEN_COOKIE) ??
-    event.node.req.headers.authorization?.replace('Bearer ', '')
+    getCookie(event, TOKEN_COOKIE) ?? event.node.req.headers.authorization?.replace('Bearer ', '')
   if (adminToken) {
     const payload = await verifyAdminToken(adminToken)
     if (payload?.role === 'admin') return
@@ -173,8 +171,7 @@ export async function getUserOrAdminFromEvent(
   const u = await getUserFromEvent(event)
   if (u) return u
   const token =
-    getCookie(event, TOKEN_COOKIE) ??
-    event.node.req.headers.authorization?.replace('Bearer ', '')
+    getCookie(event, TOKEN_COOKIE) ?? event.node.req.headers.authorization?.replace('Bearer ', '')
   if (!token) return null
   const p = await verifyAdminToken(token)
   if (!p) return null

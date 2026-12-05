@@ -1,9 +1,6 @@
 /** Lowercase Romanian text; keep diacritics (rhyme quality depends on them). */
 export function normalizeWord(input: string): string {
-  return input
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
+  return input.trim().toLowerCase().replace(/\s+/g, ' ')
 }
 
 const DIACRITIC_MAP: Record<string, string> = {

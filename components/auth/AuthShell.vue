@@ -27,10 +27,7 @@ const { showLanguageSwitch } = useSiteSettings()
 
       <div class="auth-shell__form-inner">
         <div class="auth-shell__brand">
-          <NuxtLink
-            to="/"
-            class="auth-shell__logo-link"
-          >
+          <NuxtLink to="/" class="auth-shell__logo-link">
             <AppLogo />
           </NuxtLink>
           <h1 class="auth-shell__title">
@@ -46,10 +43,7 @@ const { showLanguageSwitch } = useSiteSettings()
         </div>
 
         <div class="auth-shell__back-wrap">
-          <NuxtLink
-            to="/"
-            class="auth-shell__back"
-          >
+          <NuxtLink to="/" class="auth-shell__back">
             <svg
               class="auth-shell__back-icon"
               fill="none"
@@ -58,11 +52,7 @@ const { showLanguageSwitch } = useSiteSettings()
               stroke-width="2"
               aria-hidden="true"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M15 19l-7-7 7-7"
-              />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
             {{ $t('auth.backToSite') }}
           </NuxtLink>
@@ -72,10 +62,7 @@ const { showLanguageSwitch } = useSiteSettings()
 
     <div class="auth-shell__desktop-verse">
       <div class="auth-shell__desktop-inner">
-        <DsFleuron
-          width="6rem"
-          class="auth-shell__desktop-fleuron"
-        />
+        <DsFleuron width="6rem" class="auth-shell__desktop-fleuron" />
         <p class="auth-shell__desktop-quote">
           {{ verse }}
         </p>

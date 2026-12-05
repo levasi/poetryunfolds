@@ -1,5 +1,5 @@
 // POST /api/user/insta-posts — save Instagram post to account
-import { Prisma } from '@prisma/client'
+import type { Prisma } from '@prisma/client'
 import { prisma } from '~/server/utils/prisma'
 import { requireUser } from '~/server/utils/auth'
 import { normalizeUserInstaPostPayload, userInstaPostBodySchema } from '~/utils/userInstaPost'

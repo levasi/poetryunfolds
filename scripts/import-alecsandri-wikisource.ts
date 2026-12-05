@@ -138,7 +138,12 @@ async function fetchWikitext(pageTitle: string): Promise<string> {
   const res = await fetch(url.toString(), { headers: FETCH_HEADERS })
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`)
   const data = (await res.json()) as {
-    query?: { pages?: Array<{ missing?: boolean; revisions?: Array<{ slots?: { main?: { content?: string } } }> }> }
+    query?: {
+      pages?: Array<{
+        missing?: boolean
+        revisions?: Array<{ slots?: { main?: { content?: string } } }>
+      }>
+    }
   }
   const page = data.query?.pages?.[0]
   if (!page || page.missing) throw new Error(`Missing page: ${pageTitle}`)

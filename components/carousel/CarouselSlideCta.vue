@@ -134,10 +134,7 @@ const blockClass = computed(() => {
 </script>
 
 <template>
-  <div
-    class="carousel-slide-cta"
-    :class="blockClass"
-  >
+  <div class="carousel-slide-cta" :class="blockClass">
     <template v-for="(row, idx) in rows" :key="idx">
       <p v-if="row.kind === 'plain'" class="carousel-slide-cta__row" :class="plainClass">
         {{ row.text }}

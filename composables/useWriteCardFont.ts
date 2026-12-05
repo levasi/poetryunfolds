@@ -1,8 +1,5 @@
 import type { AuthUser } from '~/composables/useAuth'
-import {
-  READER_FONT_STACKS,
-  type ReaderFontKey,
-} from '~/composables/useReaderPreferences'
+import { READER_FONT_STACKS, type ReaderFontKey } from '~/composables/useReaderPreferences'
 
 const LS_FONT = 'ph_write_card_font'
 const LS_SIZE = 'ph_write_card_size'
@@ -40,8 +37,10 @@ function clampLine(n: number) {
 
 function prefsFromUser(u: AuthUser | null): CardFontPrefs | null {
   if (!u?.writeCardFontFamily || !isFontKey(u.writeCardFontFamily)) return null
-  const size = typeof u.writeCardFontSize === 'number' ? u.writeCardFontSize : WRITE_CARD_SIZE_DEFAULT
-  const line = typeof u.writeCardLineHeight === 'number' ? u.writeCardLineHeight : WRITE_CARD_LINE_DEFAULT
+  const size =
+    typeof u.writeCardFontSize === 'number' ? u.writeCardFontSize : WRITE_CARD_SIZE_DEFAULT
+  const line =
+    typeof u.writeCardLineHeight === 'number' ? u.writeCardLineHeight : WRITE_CARD_LINE_DEFAULT
   return {
     font: u.writeCardFontFamily,
     size: clampSize(size),
@@ -111,11 +110,13 @@ export function useWriteCardFont() {
       return
     }
     const loc = readLocal() ?? (user.value?.id ? readLocal('') : null)
-    assign(loc ?? {
-      font: WRITE_CARD_FONT_DEFAULT,
-      size: WRITE_CARD_SIZE_DEFAULT,
-      line: WRITE_CARD_LINE_DEFAULT,
-    })
+    assign(
+      loc ?? {
+        font: WRITE_CARD_FONT_DEFAULT,
+        size: WRITE_CARD_SIZE_DEFAULT,
+        line: WRITE_CARD_LINE_DEFAULT,
+      },
+    )
     if (import.meta.client && hydrated.value) writeLocal()
   }
 

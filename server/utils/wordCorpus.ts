@@ -3,7 +3,12 @@ import { getRhymes } from '../../lib/rhyme/rhymeEngine'
 import type { WordRecord } from '../../lib/rhyme/types'
 import { RHYME_RESULT_LIMIT } from '../../lib/rhyme/types'
 import { normForSearch } from '../../lib/rhyme/normalize'
-import { queryCorpus, sortWordRecordsByLength, type SearchMode, type WordSearchOptions } from '../../lib/rhyme/wordQueries'
+import {
+  queryCorpus,
+  sortWordRecordsByLength,
+  type SearchMode,
+  type WordSearchOptions,
+} from '../../lib/rhyme/wordQueries'
 import { prisma } from './prisma'
 
 let corpus: WordRecord[] | null = null
@@ -127,7 +132,11 @@ const MERGED_SEARCH_CACHE_TTL_MS = 60_000
 
 let mergedSearchCache: { key: string; at: number; results: WordRecord[] } | null = null
 
-function mergedSearchCacheKey(mode: SearchMode, terms: string[], options?: WordSearchOptions): string {
+function mergedSearchCacheKey(
+  mode: SearchMode,
+  terms: string[],
+  options?: WordSearchOptions,
+): string {
   return JSON.stringify({ mode, terms, options })
 }
 
@@ -212,9 +221,9 @@ export function searchLexiconPaged(
   const key = mergedSearchCacheKey(mode, terms, options)
   const now = Date.now()
   if (
-    !mergedSearchCache
-    || mergedSearchCache.key !== key
-    || now - mergedSearchCache.at > MERGED_SEARCH_CACHE_TTL_MS
+    !mergedSearchCache ||
+    mergedSearchCache.key !== key ||
+    now - mergedSearchCache.at > MERGED_SEARCH_CACHE_TTL_MS
   ) {
     mergedSearchCache = { key, at: now, results: searchLexiconMerged(mode, terms, options) }
   }

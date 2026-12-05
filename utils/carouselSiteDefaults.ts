@@ -117,7 +117,9 @@ export function parseCarouselSiteDefaults(raw: unknown): CarouselSiteDefaultsPay
 }
 
 /** Ensures `carouselFontFamily` CSS stack matches `carouselFontKey` (single source of truth for DB JSON). */
-export function ensureCarouselFontFamily(p: CarouselSiteDefaultsPayload): CarouselSiteDefaultsPayload {
+export function ensureCarouselFontFamily(
+  p: CarouselSiteDefaultsPayload,
+): CarouselSiteDefaultsPayload {
   const stack = fontStackForCarouselKey(p.carouselFontKey)
   return { ...p, carouselFontFamily: stack }
 }

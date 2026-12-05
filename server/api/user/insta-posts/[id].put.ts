@@ -1,5 +1,5 @@
 // PUT /api/user/insta-posts/:id — update saved Instagram post
-import { Prisma } from '@prisma/client'
+import type { Prisma } from '@prisma/client'
 import { prisma } from '~/server/utils/prisma'
 import { requireUser } from '~/server/utils/auth'
 import { normalizeUserInstaPostPayload, userInstaPostBodySchema } from '~/utils/userInstaPost'

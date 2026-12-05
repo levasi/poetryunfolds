@@ -37,12 +37,7 @@ const favorites = computed(() => {
           </NuxtLink>
         </p>
       </div>
-      <button
-        v-if="count > 0"
-        type="button"
-        class="favorites-page__clear"
-        @click="clearAll"
-      >
+      <button v-if="count > 0" type="button" class="favorites-page__clear" @click="clearAll">
         {{ t('favorites.clearAll') }}
       </button>
     </div>
@@ -56,12 +51,7 @@ const favorites = computed(() => {
       class="home-poem-masonry home-poem-masonry--cols-3"
       role="list"
     >
-      <div
-        v-for="poem in favorites"
-        :key="poem.id"
-        class="home-poem-masonry-wrap"
-        role="listitem"
-      >
+      <div v-for="poem in favorites" :key="poem.id" class="home-poem-masonry-wrap" role="listitem">
         <PoetryCard :poem="poem" layout="masonry" :quick-read-list="favorites" />
       </div>
     </div>

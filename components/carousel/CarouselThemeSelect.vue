@@ -21,16 +21,8 @@ function onChange(e: Event) {
 </script>
 
 <template>
-  <select
-    class="ds-input carousel-font-select"
-    :value="props.modelValue"
-    @change="onChange"
-  >
-    <option
-      v-for="id in CAROUSEL_THEME_IDS"
-      :key="id"
-      :value="id"
-    >
+  <select class="ds-input carousel-font-select" :value="props.modelValue" @change="onChange">
+    <option v-for="id in CAROUSEL_THEME_IDS" :key="id" :value="id">
       {{ t(`carousel.theme.${id}`) }}
     </option>
   </select>

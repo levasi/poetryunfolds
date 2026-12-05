@@ -187,7 +187,9 @@
   font-size: 0.875rem;
   color: ph-rgb(content-muted);
   text-align: left;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     background-color: ph-rgb(surface-subtle);
@@ -233,7 +235,9 @@
   font-size: 0.9375rem;
   font-weight: 500;
   color: ph-rgb(content-secondary);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     background-color: ph-rgb(surface-subtle);
@@ -259,7 +263,9 @@
   justify-content: center;
   border-radius: $ph-radius-md;
   color: ph-rgb(content-muted);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .app-nav__mobile-link-icon {

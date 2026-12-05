@@ -79,7 +79,9 @@
   padding: $p-2 $p-3;
   font-size: 0.875rem;
   color: ph-rgb(content-muted);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 
   & + & {
     margin-top: $m-1;
@@ -127,7 +129,9 @@
   line-height: 1.25rem;
   letter-spacing: 0.01em;
   color: ph-rgb(content-muted);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(danger-soft);
@@ -159,7 +163,9 @@
   padding: $p-3;
   font-size: 0.875rem;
   color: ph-rgb(content-secondary);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 
   & + & {
     margin-top: $m-1;

@@ -42,11 +42,7 @@ function toggleSettings() {
 </script>
 
 <template>
-  <nav
-    v-show="!keyboardOpen"
-    class="mobile-tab-bar"
-    :aria-label="t('nav.mobileTabBarAria')"
-  >
+  <nav v-show="!keyboardOpen" class="mobile-tab-bar" :aria-label="t('nav.mobileTabBarAria')">
     <div class="mobile-tab-bar__inner">
       <NuxtLink
         v-for="item in items"

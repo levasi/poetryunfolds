@@ -10,11 +10,11 @@ defineEmits<{ click: [] }>()
 
 <template>
   <button
+    :id="tabId"
     type="button"
     role="tab"
     class="ds-tab"
     :class="{ 'ds-tab-active': active }"
-    :id="tabId"
     :aria-selected="active ? 'true' : 'false'"
     @click="$emit('click')"
   >

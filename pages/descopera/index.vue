@@ -23,15 +23,6 @@ onMounted(() => {
   }
 })
 
-function dismissDbNotice() {
-  dbNoticeDismissed.value = true
-  try {
-    localStorage.setItem(DB_NOTICE_DISMISSED_KEY, '1')
-  } catch {
-    // ignore
-  }
-}
-
 /** Home center column: show this author's poems when set (?author=slug). */
 const authorSlug = computed(() => {
   const a = route.query.author
@@ -68,7 +59,11 @@ interface AuthorPagePayload {
 
 type AuthorPageData = AuthorPagePayload | { readonly idle: true }
 
-const { data: authorPage, pending: authorPending, error: authorError } = await useAsyncData(
+const {
+  data: authorPage,
+  pending: authorPending,
+  error: authorError,
+} = await useAsyncData(
   'home-author-feed',
   async (): Promise<AuthorPageData> => {
     const slug = authorSlug.value
@@ -102,7 +97,8 @@ function clearHomeAuthor() {
 
 function authorYearsLabel(a: AuthorPagePayload['author'] | null | undefined) {
   if (!a) return ''
-  if (a.birthYear && a.deathYear) return t('authors.lifeSpan', { birth: a.birthYear, death: a.deathYear })
+  if (a.birthYear && a.deathYear)
+    return t('authors.lifeSpan', { birth: a.birthYear, death: a.deathYear })
   if (a.birthYear) return t('authors.born', { year: a.birthYear })
   return ''
 }
@@ -184,10 +180,10 @@ async function loadMoreForYou() {
   forYouLoadingMore.value = true
   try {
     const exclude = forYouPoems.value.map((p) => p.id).join(',')
-    const res = await $fetch<{ data: Poem[]; meta: { limit: number; total: number; exclude: number; hasMore: boolean } }>(
-      '/api/home/for-you',
-      { query: { limit: FOR_YOU_PAGE_SIZE, seed: Date.now(), exclude } },
-    )
+    const res = await $fetch<{
+      data: Poem[]
+      meta: { limit: number; total: number; exclude: number; hasMore: boolean }
+    }>('/api/home/for-you', { query: { limit: FOR_YOU_PAGE_SIZE, seed: Date.now(), exclude } })
     const seen = new Set(forYouPoems.value.map((p) => p.id))
     for (const p of res.data) {
       if (!seen.has(p.id)) {
@@ -301,7 +297,9 @@ function clearTagFilter() {
   router.push({ path: '/descopera', query: q })
 }
 
-const canLoadMoreForYou = computed(() => forYouMeta.value.hasMore && !authorSlug.value && !tagSlug.value)
+const canLoadMoreForYou = computed(
+  () => forYouMeta.value.hasMore && !authorSlug.value && !tagSlug.value,
+)
 
 const featured = computed(() => home.value?.featured ?? [])
 const recent = computed(() => home.value?.recent ?? [])
@@ -347,12 +345,9 @@ const isDefaultFeed = computed(() => !authorSlug.value && !tagSlug.value)
             <!-- Tag filter active -->
             <template v-if="tagSlug && !authorSlug">
               <div class="ds-banner ds-banner-info discover-page__tag-banner">
-                <span class="discover-page__tag-label">
-                  {{ t('home.filterByTag') }}:
-                </span>
+                <span class="discover-page__tag-label"> {{ t('home.filterByTag') }}: </span>
                 <TagBadge :name="activeTagLabel" :slug="tagSlug" :active="true" :link="false" />
-                <button type="button" class="discover-page__tag-clear"
-                  @click="clearTagFilter">
+                <button type="button" class="discover-page__tag-clear" @click="clearTagFilter">
                   {{ t('home.clearTagFilter') }}
                 </button>
               </div>
@@ -363,7 +358,12 @@ const isDefaultFeed = computed(() => !authorSlug.value && !tagSlug.value)
 
               <template v-else-if="tagPoems.length">
                 <div class="home-poem-masonry" role="list">
-                  <div v-for="poem in tagPoems" :key="poem.id" class="home-poem-masonry-wrap" role="listitem">
+                  <div
+                    v-for="poem in tagPoems"
+                    :key="poem.id"
+                    class="home-poem-masonry-wrap"
+                    role="listitem"
+                  >
                     <PoetryCard :poem="poem" layout="masonry" :quick-read-list="tagPoems" />
                   </div>
                 </div>
@@ -384,24 +384,35 @@ const isDefaultFeed = computed(() => !authorSlug.value && !tagSlug.value)
 
               <div v-else-if="authorError" class="discover-page__error">
                 <p>{{ t('authors.notFound') }}</p>
-                <button type="button" class="discover-page__back-link"
-                  @click="clearHomeAuthor">
+                <button type="button" class="discover-page__back-link" @click="clearHomeAuthor">
                   {{ t('home.backToFeed') }}
                 </button>
               </div>
 
               <template v-else-if="authorPage && !('idle' in authorPage)">
                 <button type="button" class="discover-page__back-btn" @click="clearHomeAuthor">
-                  <svg class="discover-page__back-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                    aria-hidden="true">
+                  <svg
+                    class="discover-page__back-icon"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                   </svg>
                   {{ t('home.backToFeed') }}
                 </button>
 
                 <div class="discover-page__author-head">
-                  <img :src="authorAvatarUrl(authorPage.author)" :alt="authorPage.author.name" width="80" height="80"
-                    loading="lazy" class="discover-page__author-avatar">
+                  <img
+                    :src="authorAvatarUrl(authorPage.author)"
+                    :alt="authorPage.author.name"
+                    width="80"
+                    height="80"
+                    loading="lazy"
+                    class="discover-page__author-avatar"
+                  />
                   <div class="discover-page__author-meta">
                     <h2 class="discover-page__author-name">
                       {{ authorPage.author.name }}
@@ -411,32 +422,51 @@ const isDefaultFeed = computed(() => !authorSlug.value && !tagSlug.value)
                         displayNationality(authorPage.author.nationality)
                       }}</span>
                       <span
-                        v-if="displayNationality(authorPage.author.nationality) && authorYearsLabel(authorPage.author)">
-                        · </span>
+                        v-if="
+                          displayNationality(authorPage.author.nationality) &&
+                          authorYearsLabel(authorPage.author)
+                        "
+                      >
+                        ·
+                      </span>
                       <span>{{ authorYearsLabel(authorPage.author) }}</span>
                     </p>
                     <p class="discover-page__author-count">
                       {{ t('authors.poemCount', authorPage.poems.meta.total) }}
                     </p>
-                    <NuxtLink :to="`/authors/${authorPage.author.slug}`"
-                      class="discover-page__author-profile">
+                    <NuxtLink
+                      :to="`/authors/${authorPage.author.slug}`"
+                      class="discover-page__author-profile"
+                    >
                       {{ t('home.viewFullProfile') }}
                     </NuxtLink>
                   </div>
                 </div>
 
                 <div class="discover-page__sticky-tabs">
-                  <div class="discover-page__tablist" role="tablist" :aria-label="t('home.authorTabsAria')">
-                    <button type="button" role="tab" :aria-selected="authorTab === 'works'"
+                  <div
+                    class="discover-page__tablist"
+                    role="tablist"
+                    :aria-label="t('home.authorTabsAria')"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      :aria-selected="authorTab === 'works'"
                       class="discover-page__tab"
                       :class="authorTab === 'works' ? 'discover-page__tab--active' : ''"
-                      @click="authorTab = 'works'">
+                      @click="authorTab = 'works'"
+                    >
                       {{ t('home.authorTabWorks') }}
                     </button>
-                    <button type="button" role="tab" :aria-selected="authorTab === 'bio'"
+                    <button
+                      type="button"
+                      role="tab"
+                      :aria-selected="authorTab === 'bio'"
                       class="discover-page__tab"
                       :class="authorTab === 'bio' ? 'discover-page__tab--active' : ''"
-                      @click="authorTab = 'bio'">
+                      @click="authorTab = 'bio'"
+                    >
                       {{ t('authors.biography') }}
                     </button>
                   </div>
@@ -444,19 +474,41 @@ const isDefaultFeed = computed(() => !authorSlug.value && !tagSlug.value)
 
                 <!-- Lucrări / Works: poem grid -->
                 <div v-show="authorTab === 'works'" role="tabpanel">
-                  <div v-if="authorPoemsForCards.length" class="home-poem-masonry home-poem-masonry--cols-3" role="list">
-                    <div v-for="poem in authorPoemsForCards" :key="poem.id" class="home-poem-masonry-wrap"
-                      role="listitem">
-                      <PoetryCard :poem="poem" layout="masonry" :quick-read-list="authorPoemsForCards" />
+                  <div
+                    v-if="authorPoemsForCards.length"
+                    class="home-poem-masonry home-poem-masonry--cols-3"
+                    role="list"
+                  >
+                    <div
+                      v-for="poem in authorPoemsForCards"
+                      :key="poem.id"
+                      class="home-poem-masonry-wrap"
+                      role="listitem"
+                    >
+                      <PoetryCard
+                        :poem="poem"
+                        layout="masonry"
+                        :quick-read-list="authorPoemsForCards"
+                      />
                     </div>
                   </div>
                   <p v-else class="discover-page__empty-poems">
                     {{ t('authors.noPoemsYet') }}
                   </p>
 
-                  <div v-if="(authorPage.poems.meta.totalPages ?? 1) > 1" class="discover-page__pagination">
-                    <PaginationNav :page="authorFeedPage" :total-pages="authorPage.poems.meta.totalPages"
-                      @update:page="(p) => { authorFeedPage = p }" />
+                  <div
+                    v-if="(authorPage.poems.meta.totalPages ?? 1) > 1"
+                    class="discover-page__pagination"
+                  >
+                    <PaginationNav
+                      :page="authorFeedPage"
+                      :total-pages="authorPage.poems.meta.totalPages"
+                      @update:page="
+                        (p) => {
+                          authorFeedPage = p
+                        }
+                      "
+                    />
                   </div>
                 </div>
 
@@ -466,7 +518,9 @@ const isDefaultFeed = computed(() => !authorSlug.value && !tagSlug.value)
                     <p v-if="authorPage.author.bio" class="discover-page__bio-text">
                       {{ authorPage.author.bio }}
                     </p>
-                    <p v-else class="discover-page__bio-text discover-page__bio-text--empty">{{ t('authors.bioUnavailable') }}</p>
+                    <p v-else class="discover-page__bio-text discover-page__bio-text--empty">
+                      {{ t('authors.bioUnavailable') }}
+                    </p>
                   </section>
                 </div>
               </template>
@@ -476,10 +530,19 @@ const isDefaultFeed = computed(() => !authorSlug.value && !tagSlug.value)
             <template v-else>
               <Alert v-if="!dbNoticeDismissed" variant="info" class="discover-page__notice">
                 <template #icon>
-                  <svg class="discover-page__notice-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                    aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <svg
+                    class="discover-page__notice-icon"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
                   </svg>
                 </template>
                 <AlertDescription>
@@ -516,13 +579,23 @@ const isDefaultFeed = computed(() => !authorSlug.value && !tagSlug.value)
 
                   <template v-else>
                     <div class="home-poem-masonry home-poem-masonry--cols-3" role="list">
-                      <div v-for="poem in forYouPoems" :key="poem.id" class="home-poem-masonry-wrap" role="listitem">
+                      <div
+                        v-for="poem in forYouPoems"
+                        :key="poem.id"
+                        class="home-poem-masonry-wrap"
+                        role="listitem"
+                      >
                         <PoetryCard :poem="poem" layout="masonry" :quick-read-list="forYouPoems" />
                       </div>
                     </div>
                     <div v-if="canLoadMoreForYou" class="discover-page__load-more">
-                      <button type="button" class="discover-page__load-btn"
-                        :disabled="forYouLoadingMore" :aria-busy="forYouLoadingMore" @click="loadMoreForYou">
+                      <button
+                        type="button"
+                        class="discover-page__load-btn"
+                        :disabled="forYouLoadingMore"
+                        :aria-busy="forYouLoadingMore"
+                        @click="loadMoreForYou"
+                      >
                         <span v-if="forYouLoadingMore" class="ph-spinner" aria-hidden="true" />
                         {{ forYouLoadingMore ? t('home.loadingMore') : t('home.loadMoreForYou') }}
                       </button>
@@ -540,7 +613,12 @@ const isDefaultFeed = computed(() => !authorSlug.value && !tagSlug.value)
 
                   <template v-else>
                     <div class="home-poem-masonry home-poem-masonry--cols-3" role="list">
-                      <div v-for="poem in newestPoems" :key="poem.id" class="home-poem-masonry-wrap" role="listitem">
+                      <div
+                        v-for="poem in newestPoems"
+                        :key="poem.id"
+                        class="home-poem-masonry-wrap"
+                        role="listitem"
+                      >
                         <PoetryCard :poem="poem" layout="masonry" :quick-read-list="newestPoems" />
                       </div>
                     </div>
@@ -563,7 +641,12 @@ const isDefaultFeed = computed(() => !authorSlug.value && !tagSlug.value)
                 <div v-show="feedTab === 'staff'" role="tabpanel">
                   <DsEmpty v-if="!staffPickPoems.length" :title="t('home.emptyLibrary')" />
                   <div v-else class="home-poem-masonry home-poem-masonry--cols-3" role="list">
-                    <div v-for="poem in staffPickPoems" :key="poem.id" class="home-poem-masonry-wrap" role="listitem">
+                    <div
+                      v-for="poem in staffPickPoems"
+                      :key="poem.id"
+                      class="home-poem-masonry-wrap"
+                      role="listitem"
+                    >
                       <PoetryCard :poem="poem" layout="masonry" :quick-read-list="staffPickPoems" />
                     </div>
                   </div>
@@ -575,8 +658,16 @@ const isDefaultFeed = computed(() => !authorSlug.value && !tagSlug.value)
       </div>
 
       <section
-        v-if="!authorSlug && !tagSlug && !featured.length && !recent.length && !homePending && !forYouPoems.length"
-        class="discover-page__empty-hint">
+        v-if="
+          !authorSlug &&
+          !tagSlug &&
+          !featured.length &&
+          !recent.length &&
+          !homePending &&
+          !forYouPoems.length
+        "
+        class="discover-page__empty-hint"
+      >
         <p>
           {{ t('home.emptyHintBefore') }}
           <NuxtLink to="/admin" class="discover-page__empty-link">

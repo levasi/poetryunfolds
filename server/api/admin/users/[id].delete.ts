@@ -15,7 +15,10 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Cannot delete your own account' })
   }
 
-  const target = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, email: true } })
+  const target = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { id: true, email: true },
+  })
   if (!target) {
     throw createError({ statusCode: 404, statusMessage: 'User not found' })
   }

@@ -31,7 +31,10 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: 'User not found' })
   }
 
-  if (target.email.toLowerCase() === SITE_OWNER_EMAIL.toLowerCase() && parsed.data.role !== 'admin') {
+  if (
+    target.email.toLowerCase() === SITE_OWNER_EMAIL.toLowerCase() &&
+    parsed.data.role !== 'admin'
+  ) {
     throw createError({ statusCode: 400, statusMessage: 'Cannot change site owner role' })
   }
 

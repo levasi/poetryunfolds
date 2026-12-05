@@ -1,5 +1,5 @@
 export interface PoemNavigationNeighbor {
-  slug:  string
+  slug: string
   title: string
 }
 
@@ -15,26 +15,26 @@ export interface PoemCarouselFontSettings {
 }
 
 export interface Poem {
-  id:          string
-  title:       string
-  slug:        string
-  content:     string
+  id: string
+  title: string
+  slug: string
+  content: string
   /** Instagram carousel generator typography; null/absent means use site defaults. */
   carouselFontSettings?: PoemCarouselFontSettings | null
-  excerpt:     string | null
-  authorId:    string
-  language:    string
-  source:      string
-  sourceUrl:   string | null
+  excerpt: string | null
+  authorId: string
+  language: string
+  source: string
+  sourceUrl: string | null
   readingTime: number | null
   writtenYear: number | null
   writtenPeriod: string | null
-  featured:    boolean
+  featured: boolean
   publishedAt: string
-  createdAt:   string
+  createdAt: string
   /** Set when a registered user submitted the poem; used for edit permissions. */
   submittedByUserId?: string | null
-  author:      {
+  author: {
     id: string
     name: string
     slug: string
@@ -43,7 +43,9 @@ export interface Poem {
     birthYear?: number | null
     deathYear?: number | null
   }
-  poemTags:    Array<{ tag: { id: string; name: string; slug: string; category: string; color: string | null } }>
+  poemTags: Array<{
+    tag: { id: string; name: string; slug: string; category: string; color: string | null }
+  }>
   navigation?: {
     newer: PoemNavigationNeighbor | null
     older: PoemNavigationNeighbor | null

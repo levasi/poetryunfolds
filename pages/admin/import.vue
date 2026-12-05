@@ -20,7 +20,8 @@ async function importPoetryDB() {
       body: { count: pdbCount.value },
     })
   } catch (err: unknown) {
-    pdbError.value = (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? String(err)
+    pdbError.value =
+      (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? String(err)
   } finally {
     pdbLoading.value = false
   }
@@ -38,7 +39,8 @@ async function importRomanian() {
   try {
     roResult.value = await $fetch('/api/import/romanian', { method: 'POST' })
   } catch (err: unknown) {
-    roError.value = (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? String(err)
+    roError.value =
+      (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? String(err)
   } finally {
     roLoading.value = false
   }
@@ -52,7 +54,15 @@ const jsonError = ref('')
 
 // Paste example (format illustration)
 const jsonExample = JSON.stringify(
-  [{ title: 'Ozymandias', content: 'I met a traveller from an antique land…', author: 'Percy Shelley', language: 'en', tags: ['classic', 'ruins'] }],
+  [
+    {
+      title: 'Ozymandias',
+      content: 'I met a traveller from an antique land…',
+      author: 'Percy Shelley',
+      language: 'en',
+      tags: ['classic', 'ruins'],
+    },
+  ],
   null,
   2,
 )
@@ -72,7 +82,8 @@ async function importJSON() {
   try {
     jsonResult.value = await $fetch('/api/import/bulk', { method: 'POST', body: parsed })
   } catch (err: unknown) {
-    jsonError.value = (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? String(err)
+    jsonError.value =
+      (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? String(err)
   } finally {
     jsonLoading.value = false
   }
@@ -88,8 +99,8 @@ function formatResult(r: { imported: number; skipped: number; errors: number }) 
 </script>
 
 <template>
-<div class="admin-page">
-    <h1 class="admin-page__title" style="margin-bottom:2rem">{{ t('admin.import.title') }}</h1>
+  <div class="admin-page">
+    <h1 class="admin-page__title" style="margin-bottom: 2rem">{{ t('admin.import.title') }}</h1>
 
     <!-- ── PoetryDB ────────────────────────────────────────────────────────── -->
     <section class="admin-page__section">
@@ -98,18 +109,25 @@ function formatResult(r: { imported: number; skipped: number; errors: number }) 
 
       <div class="admin-page__inline-field">
         <label class="admin-page__inline-label">{{ t('admin.import.poemsToImport') }}</label>
-        <input v-model.number="pdbCount" type="number" min="1" max="100"
-          class="admin-page__num-input" />
+        <input
+          v-model.number="pdbCount"
+          type="number"
+          min="1"
+          max="100"
+          class="admin-page__num-input"
+        />
       </div>
 
-      <button type="button" :disabled="pdbLoading"
+      <button
+        type="button"
+        :disabled="pdbLoading"
         class="admin-page__btn-emerald"
-        @click="importPoetryDB">
+        @click="importPoetryDB"
+      >
         {{ pdbLoading ? t('admin.import.importing') : t('admin.import.importFromPdb') }}
       </button>
 
-      <div v-if="pdbResult"
-        class="admin-page__result-box admin-page__result-box--ok">
+      <div v-if="pdbResult" class="admin-page__result-box admin-page__result-box--ok">
         {{ formatResult(pdbResult) }}
       </div>
       <div v-if="pdbError" class="admin-page__result-box admin-page__result-box--err">
@@ -124,9 +142,12 @@ function formatResult(r: { imported: number; skipped: number; errors: number }) 
         {{ t('admin.import.roDesc') }}
       </p>
 
-      <button type="button" :disabled="roLoading"
+      <button
+        type="button"
+        :disabled="roLoading"
         class="admin-page__btn-blue"
-        @click="importRomanian">
+        @click="importRomanian"
+      >
         {{ roLoading ? t('admin.import.importing') : t('admin.import.roButton') }}
       </button>
 
@@ -145,18 +166,18 @@ function formatResult(r: { imported: number; skipped: number; errors: number }) 
         {{ t('admin.import.jsonDesc') }}
       </p>
 
-      <textarea v-model="jsonText" rows="12"
-        class="admin-page__json"
-        :placeholder="jsonExample" />
+      <textarea v-model="jsonText" rows="12" class="admin-page__json" :placeholder="jsonExample" />
 
-      <button type="button" :disabled="jsonLoading || !jsonText.trim()"
+      <button
+        type="button"
+        :disabled="jsonLoading || !jsonText.trim()"
         class="admin-page__btn-violet"
-        @click="importJSON">
+        @click="importJSON"
+      >
         {{ jsonLoading ? t('admin.import.importing') : t('admin.import.importJson') }}
       </button>
 
-      <div v-if="jsonResult"
-        class="admin-page__result-box admin-page__result-box--ok">
+      <div v-if="jsonResult" class="admin-page__result-box admin-page__result-box--ok">
         {{ formatResult(jsonResult) }}
       </div>
       <div v-if="jsonError" class="admin-page__result-box admin-page__result-box--err">

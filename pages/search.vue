@@ -48,10 +48,19 @@ watch(query, (q) => {
       </p>
 
       <div v-if="results.length" class="search-page__grid">
-        <PoetryCard v-for="poem in results" :key="poem.id" :poem="poem" :quick-read-list="results" />
+        <PoetryCard
+          v-for="poem in results"
+          :key="poem.id"
+          :poem="poem"
+          :quick-read-list="results"
+        />
       </div>
 
-      <DsEmpty v-else :title="t('search.noResults', { q: query.trim() })" :description="t('search.tryBrowse')">
+      <DsEmpty
+        v-else
+        :title="t('search.noResults', { q: query.trim() })"
+        :description="t('search.tryBrowse')"
+      >
         <NuxtLink to="/descopera" class="ds-btn-primary">
           {{ t('nav.discover') }}
         </NuxtLink>

@@ -12,7 +12,9 @@
   border-top: 1px solid ph-rgb(edge-subtle);
   background-color: ph-rgb(surface-overlay);
   box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-  box-shadow: var(--shadow-ds-popover), 0 0 0 1px rgb(var(--color-edge-subtle) / 0.6);
+  box-shadow:
+    var(--shadow-ds-popover),
+    0 0 0 1px rgb(var(--color-edge-subtle) / 0.6);
   bottom: calc(3.25rem + env(safe-area-inset-bottom, 0px));
 
   @media (min-width: $bp-md) {
@@ -75,7 +77,9 @@
   box-shadow: var(--shadow-ds-card);
 
   &:focus-within {
-    box-shadow: 0 0 0 1px rgb(var(--color-brand) / 0.3), var(--shadow-ds-card);
+    box-shadow:
+      0 0 0 1px rgb(var(--color-brand) / 0.3),
+      var(--shadow-ds-card);
   }
 }
 
@@ -86,7 +90,9 @@
   justify-content: center;
   padding: $ph-space-2-5 $p-3;
   color: ph-rgb(content-secondary);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   @media (min-width: $bp-md) {
     padding: $p-2 $ph-space-2-5;

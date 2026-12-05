@@ -10,10 +10,7 @@ withDefaults(
 </script>
 
 <template>
-  <span
-    class="app-logo"
-    :class="{ 'app-logo--sm': size === 'sm' }"
-  >
+  <span class="app-logo" :class="{ 'app-logo--sm': size === 'sm' }">
     <img
       v-if="showMark"
       src="/mark-luceafar.svg"
@@ -21,9 +18,7 @@ withDefaults(
       class="app-logo__mark"
       width="24"
       height="24"
-    >
-    <span class="app-logo__wordmark">
-      Poetry <span class="app-logo__hub">Unfolds</span>
-    </span>
+    />
+    <span class="app-logo__wordmark"> Poetry <span class="app-logo__hub">Unfolds</span> </span>
   </span>
 </template>

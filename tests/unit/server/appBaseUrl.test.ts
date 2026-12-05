@@ -3,10 +3,7 @@ import { createEvent } from 'h3'
 import { useRuntimeConfig } from '#app'
 import { getAppBaseUrl } from '~/server/utils/appBaseUrl'
 
-function eventWithHeaders(
-  url: string,
-  headers: Record<string, string> = {},
-) {
+function eventWithHeaders(url: string, headers: Record<string, string> = {}) {
   const event = createEvent({ method: 'GET', url })
   event.node.req.headers = { ...headers }
   return event

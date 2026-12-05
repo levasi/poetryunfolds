@@ -23,15 +23,16 @@ export default defineEventHandler(async (event) => {
   if (!row) throw createError({ statusCode: 404, statusMessage: 'Instagram post not found' })
 
   const payload = parseUserInstaPostPayload(row.payload)
-  if (!payload) throw createError({ statusCode: 500, statusMessage: 'Invalid saved Instagram post data' })
+  if (!payload)
+    throw createError({ statusCode: 500, statusMessage: 'Invalid saved Instagram post data' })
 
   return {
+    ...payload,
     id: row.id,
     title: row.title,
     authorName: row.authorName,
     poemSlug: row.poemSlug,
     updatedAt: row.updatedAt,
     createdAt: row.createdAt,
-    ...payload,
   }
 })

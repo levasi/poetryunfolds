@@ -80,7 +80,9 @@
   font-size: 0.75rem;
   font-weight: 600;
   color: ph-rgb(content-secondary);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     background-color: ph-rgb(surface-raised);
@@ -121,7 +123,9 @@
   border-radius: $ph-radius-xl;
   border: 1px dashed transparent;
   padding: $ph-space-0-5;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 
   &--drop-target {
     border-color: rgb(var(--color-edge-subtle) / 0.6);
@@ -135,7 +139,9 @@
   border-radius: $ph-radius-sm;
   border: 1px solid rgb(var(--color-edge-subtle) / 0.8);
   background-color: rgb(var(--color-surface-subtle) / 0.4);
-  transition: opacity 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    box-shadow 0.15s ease;
 
   &--active {
     box-shadow: 0 0 0 1px rgb(var(--color-brand) / 0.2);
@@ -229,7 +235,9 @@
   justify-content: center;
   border-radius: $ph-radius-sm;
   color: ph-rgb(content-muted);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover:not(:disabled) {
     color: ph-rgb(content);
@@ -301,7 +309,9 @@
     background-color: ph-rgb(brand, 0.55);
     opacity: 0;
     transform: scaleX(0.92);
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
   }
 
   &:hover,
@@ -429,7 +439,9 @@
   border: 1px solid rgb(var(--color-brand) / 0.4);
   background-color: ph-rgb(surface-raised);
   padding: $ph-space-1-5 $ph-space-2-5;
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
 .write-editor__drag-preview-label {
@@ -458,7 +470,6 @@
 }
 
 @keyframes write-editor-pulse {
-
   0%,
   100% {
     opacity: 1;
@@ -518,7 +529,9 @@
   height: 1.5rem;
   line-height: 1;
   color: ph-rgb(content-secondary);
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover,
   &[aria-expanded='true'] {

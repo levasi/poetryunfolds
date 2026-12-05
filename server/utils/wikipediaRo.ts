@@ -1,7 +1,6 @@
 /** Wikipedia (Romanian): REST summary + MediaWiki extracts fallback. */
 
-const UA =
-  'RhymeScheme/1.0 (https://github.com/; Romanian dictionary; educational use)'
+const UA = 'RhymeScheme/1.0 (https://github.com/; Romanian dictionary; educational use)'
 
 function restSummaryUrl(title: string): string {
   const t = title.trim().replace(/ /g, '_')

@@ -115,9 +115,7 @@ async function main() {
   await flush()
   console.log(`Hunspell: ${hun} new unique lemmas processed.\n`)
 
-  console.log(
-    `Finished. Inserted ${totalInserted} new rows. Unique lemmas in index: ${seen.size}.`,
-  )
+  console.log(`Finished. Inserted ${totalInserted} new rows. Unique lemmas in index: ${seen.size}.`)
   await prisma.$disconnect()
 }
 

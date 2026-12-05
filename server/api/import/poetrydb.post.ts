@@ -7,16 +7,16 @@ import { slugify, uniqueSlug, estimateReadingTime, extractExcerpt } from '~/serv
 import { invalidateCatalogListCaches } from '~/server/utils/invalidatePublicCache'
 
 interface PoetryDBPoem {
-  title:   string
-  author:  string
-  lines:   string[]
+  title: string
+  author: string
+  lines: string[]
   linecount: string
 }
 
 export default defineEventHandler(async (event) => {
   await requireAdmin(event)
   const config = useRuntimeConfig()
-  const body   = await readBody(event)
+  const body = await readBody(event)
 
   const targetAuthors: string[] = body?.authors ?? []
   const count = Math.min(body?.count ?? 20, 100)
@@ -42,13 +42,16 @@ export default defineEventHandler(async (event) => {
   }
 
   let imported = 0
-  let skipped  = 0
+  let skipped = 0
   const errors: string[] = []
 
   for (const raw of poems.slice(0, count)) {
     try {
       const content = raw.lines.join('\n').trim()
-      if (!content) { skipped++; continue }
+      if (!content) {
+        skipped++
+        continue
+      }
 
       // Upsert author
       const authorSlug = slugify(raw.author)
@@ -63,7 +66,10 @@ export default defineEventHandler(async (event) => {
       const existing = await prisma.poem.findFirst({
         where: { title: raw.title, authorId: author.id },
       })
-      if (existing) { skipped++; continue }
+      if (existing) {
+        skipped++
+        continue
+      }
 
       // Build slug
       let poemSlug = slugify(raw.title)
@@ -72,15 +78,15 @@ export default defineEventHandler(async (event) => {
 
       await prisma.poem.create({
         data: {
-          title:       raw.title,
-          slug:        poemSlug,
+          title: raw.title,
+          slug: poemSlug,
           content,
-          excerpt:     extractExcerpt(content),
+          excerpt: extractExcerpt(content),
           readingTime: estimateReadingTime(content),
-          authorId:    author.id,
-          language:    'en',
-          source:      'imported',
-          sourceUrl:   `https://poetrydb.org/title/${encodeURIComponent(raw.title)}`,
+          authorId: author.id,
+          language: 'en',
+          source: 'imported',
+          sourceUrl: `https://poetrydb.org/title/${encodeURIComponent(raw.title)}`,
         },
       })
 
@@ -93,12 +99,12 @@ export default defineEventHandler(async (event) => {
   // Log the import run
   await prisma.importLog.create({
     data: {
-      source:   'poetrydb',
-      status:   errors.length === 0 ? 'success' : 'partial',
+      source: 'poetrydb',
+      status: errors.length === 0 ? 'success' : 'partial',
       imported,
       skipped,
-      errors:   errors.length,
-      details:  errors.length > 0 ? errors.join('\n') : null,
+      errors: errors.length,
+      details: errors.length > 0 ? errors.join('\n') : null,
     },
   })
 

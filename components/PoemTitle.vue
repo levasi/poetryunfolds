@@ -24,16 +24,8 @@ const heading = computed(() => (props.variant === 'pdp' ? 'h1' : 'h3'))
 </script>
 
 <template>
-  <div
-    class="poem-title"
-    :class="[
-      variant === 'pdp' ? 'poem-title--pdp' : 'poem-title--banner',
-    ]"
-  >
-    <component
-      :is="heading"
-      class="poem-title__heading"
-    >
+  <div class="poem-title" :class="[variant === 'pdp' ? 'poem-title--pdp' : 'poem-title--banner']">
+    <component :is="heading" class="poem-title__heading">
       {{ title }}
     </component>
     <PoemTitleActions

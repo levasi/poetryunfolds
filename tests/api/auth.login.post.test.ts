@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createEvent } from 'h3'
 import { callHandler, stubNitroGlobals } from '../helpers/nitro'
 
+import bcrypt from 'bcryptjs'
+
 const db = vi.hoisted(() => ({
   user: { findUnique: vi.fn() },
   adminUser: { findUnique: vi.fn() },
@@ -22,8 +24,6 @@ vi.mock('h3', async (importOriginal) => {
   const mod = await importOriginal<typeof import('h3')>()
   return { ...mod, setCookie: vi.fn() }
 })
-
-import bcrypt from 'bcryptjs'
 
 describe('POST /api/auth/login', () => {
   beforeEach(() => {

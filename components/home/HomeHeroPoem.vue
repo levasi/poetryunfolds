@@ -26,9 +26,7 @@ const authorHref = computed(() =>
   props.poem.author?.slug ? `/authors/${props.poem.author.slug}` : null,
 )
 
-const authorAvatar = computed(() =>
-  props.poem.author ? authorAvatarUrl(props.poem.author) : '',
-)
+const authorAvatar = computed(() => (props.poem.author ? authorAvatarUrl(props.poem.author) : ''))
 
 const shareOpen = ref(false)
 const copied = ref(false)
@@ -37,11 +35,12 @@ const requestUrl = useRequestURL()
 
 const shareUrl = computed(() => {
   const href = poemHref.value
-  const path = typeof href === 'string'
-    ? href
-    : `${href.path}?${new URLSearchParams(
-        Object.entries(href.query ?? {}).map(([k, v]) => [k, String(v)]),
-      ).toString()}`
+  const path =
+    typeof href === 'string'
+      ? href
+      : `${href.path}?${new URLSearchParams(
+          Object.entries(href.query ?? {}).map(([k, v]) => [k, String(v)]),
+        ).toString()}`
   const origin = import.meta.client ? window.location.origin : requestUrl.origin
   return `${origin}${path}`
 })
@@ -95,11 +94,7 @@ onUnmounted(() => {
         {{ poem.title }}
       </NuxtLink>
     </h2>
-    <NuxtLink
-      v-if="poem.author && authorHref"
-      :to="authorHref"
-      class="home-page__hero-poem-poet"
-    >
+    <NuxtLink v-if="poem.author && authorHref" :to="authorHref" class="home-page__hero-poem-poet">
       <img
         :src="authorAvatar"
         :alt="poem.author.name"
@@ -107,7 +102,7 @@ onUnmounted(() => {
         height="56"
         loading="lazy"
         class="home-page__hero-poem-avatar"
-      >
+      />
       <span class="home-page__hero-poem-author">
         {{ poem.author.name }}
       </span>
@@ -117,10 +112,7 @@ onUnmounted(() => {
     </div>
 
     <div class="home-page__hero-poem-actions">
-      <PoemCarouselIcon
-        :slug="poem.slug"
-        size="sm"
-      />
+      <PoemCarouselIcon :slug="poem.slug" size="sm" />
       <button
         type="button"
         class="home-page__hero-poem-action"
@@ -140,20 +132,12 @@ onUnmounted(() => {
         :aria-label="t('viewer.sharePoem')"
         @click="openShare"
       >
-        <Icon
-          icon="heroicons:share"
-          class="home-page__hero-poem-action-icon"
-          aria-hidden="true"
-        />
+        <Icon icon="heroicons:share" class="home-page__hero-poem-action-icon" aria-hidden="true" />
       </button>
     </div>
 
     <Teleport to="body">
-      <div
-        v-if="shareOpen"
-        class="home-page__hero-share-modal"
-        @keydown="onShareKeydown"
-      >
+      <div v-if="shareOpen" class="home-page__hero-share-modal" @keydown="onShareKeydown">
         <button
           type="button"
           class="home-page__hero-share-backdrop"
@@ -170,10 +154,7 @@ onUnmounted(() => {
             <h2 id="home-hero-share-title" class="home-page__hero-share-title">
               {{ t('viewer.sharePoem') }}
             </h2>
-            <CloseButton
-              :label="t('a11y.close')"
-              @click="closeShare"
-            />
+            <CloseButton :label="t('a11y.close')" @click="closeShare" />
           </div>
           <div class="home-page__hero-share-row">
             <input
@@ -184,7 +165,7 @@ onUnmounted(() => {
               :value="shareUrl"
               :aria-label="t('viewer.copyLink')"
               @focus="($event.target as HTMLInputElement).select()"
-            >
+            />
             <button
               type="button"
               class="home-page__hero-share-copy"

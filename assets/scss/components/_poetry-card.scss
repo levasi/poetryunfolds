@@ -242,7 +242,10 @@
   border-radius: $ph-radius-md;
   border: 1px solid ph-rgb(edge-subtle);
   background-color: ph-rgb(surface-raised);
-  transition: transform 0.3s ease-out, border-color 0.3s ease-out, box-shadow 0.3s ease-out;
+  transition:
+    transform 0.3s ease-out,
+    border-color 0.3s ease-out,
+    box-shadow 0.3s ease-out;
 
   &:hover {
     transform: translateY(-0.125rem);
@@ -519,7 +522,9 @@
   font-size: 0.875rem;
   font-weight: 500;
   color: ph-rgb(content);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover:not(:disabled) {
     border-color: ph-rgb(edge);

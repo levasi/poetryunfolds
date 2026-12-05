@@ -23,10 +23,6 @@ const { t } = useI18n()
     :title="t('carousel.openGenerator')"
     @click.stop
   >
-    <Icon
-      :icon="simpleIconsInstagram"
-      class="poem-carousel-icon__glyph"
-      aria-hidden="true"
-    />
+    <Icon :icon="simpleIconsInstagram" class="poem-carousel-icon__glyph" aria-hidden="true" />
   </NuxtLink>
 </template>

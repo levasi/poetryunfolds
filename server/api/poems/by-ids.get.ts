@@ -10,7 +10,14 @@ export default defineEventHandler(async (event) => {
     return { data: [] }
   }
 
-  const ids = [...new Set(raw.split(',').map((s) => s.trim()).filter(Boolean))].slice(0, MAX_IDS)
+  const ids = [
+    ...new Set(
+      raw
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+    ),
+  ].slice(0, MAX_IDS)
   if (!ids.length) {
     return { data: [] }
   }
@@ -23,7 +30,9 @@ export default defineEventHandler(async (event) => {
     include: {
       author: { select: { id: true, name: true, slug: true, imageUrl: true } },
       poemTags: {
-        include: { tag: { select: { id: true, name: true, slug: true, category: true, color: true } } },
+        include: {
+          tag: { select: { id: true, name: true, slug: true, category: true, color: true } },
+        },
       },
     },
   })

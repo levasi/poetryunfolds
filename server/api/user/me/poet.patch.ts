@@ -12,7 +12,11 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event)
   const parsed = schema.safeParse(body)
   if (!parsed.success) {
-    throw createError({ statusCode: 400, statusMessage: 'Invalid body', data: parsed.error.flatten() })
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Invalid body',
+      data: parsed.error.flatten(),
+    })
   }
 
   const updated = await prisma.user.update({
@@ -23,4 +27,3 @@ export default defineEventHandler(async (event) => {
 
   return updated
 })
-

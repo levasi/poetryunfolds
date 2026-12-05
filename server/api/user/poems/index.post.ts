@@ -5,20 +5,24 @@ import { requireUser } from '~/server/utils/auth'
 import { slugify, uniqueSlug, estimateReadingTime, extractExcerpt } from '~/server/utils/slug'
 
 const schema = z.object({
-  title:      z.string().min(1).max(500).trim(),
-  content:    z.string().min(1).trim(),
+  title: z.string().min(1).max(500).trim(),
+  content: z.string().min(1).trim(),
   authorName: z.string().min(1).max(80).trim(),
-  language:   z.string().default('en'),
-  tagIds:     z.array(z.string()).default([]),
+  language: z.string().default('en'),
+  tagIds: z.array(z.string()).default([]),
 })
 
 export default defineEventHandler(async (event) => {
   const tokenUser = await requireUser(event)
-  const body   = await readBody(event)
+  const body = await readBody(event)
   const parsed = schema.safeParse(body)
 
   if (!parsed.success) {
-    throw createError({ statusCode: 400, statusMessage: 'Validation error', data: parsed.error.flatten() })
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Validation error',
+      data: parsed.error.flatten(),
+    })
   }
 
   const { title, content, authorName, language, tagIds } = parsed.data
@@ -51,7 +55,7 @@ export default defineEventHandler(async (event) => {
       poemTags: { create: tagIds.map((tagId) => ({ tagId })) },
     },
     include: {
-      author:   { select: { id: true, name: true, slug: true } },
+      author: { select: { id: true, name: true, slug: true } },
       poemTags: { include: { tag: true } },
     },
   })

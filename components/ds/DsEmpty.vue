@@ -11,16 +11,10 @@ defineProps<{
     <p class="ds-empty__title">
       {{ title }}
     </p>
-    <p
-      v-if="description"
-      class="ds-empty__description"
-    >
+    <p v-if="description" class="ds-empty__description">
       {{ description }}
     </p>
-    <div
-      v-if="$slots.default"
-      class="ds-empty__actions"
-    >
+    <div v-if="$slots.default" class="ds-empty__actions">
       <slot />
     </div>
   </div>

@@ -10,13 +10,9 @@ import {
   invalidatePoemCaches,
 } from '~/server/utils/invalidatePublicCache'
 
-async function authorizeDeletePoem(
-  event: H3Event,
-  poem: { submittedByUserId: string | null },
-) {
+async function authorizeDeletePoem(event: H3Event, poem: { submittedByUserId: string | null }) {
   const adminToken =
-    getCookie(event, TOKEN_COOKIE) ??
-    event.node.req.headers.authorization?.replace('Bearer ', '')
+    getCookie(event, TOKEN_COOKIE) ?? event.node.req.headers.authorization?.replace('Bearer ', '')
   if (adminToken) {
     const payload = await verifyAdminToken(adminToken)
     if (payload?.role === 'admin') return

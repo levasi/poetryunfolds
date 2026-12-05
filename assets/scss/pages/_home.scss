@@ -51,10 +51,12 @@
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom,
-      ph-rgb(surface-page, 0.35),
-      ph-rgb(surface-page, 0.2),
-      ph-rgb(surface-page, 0.82));
+  background: linear-gradient(
+    to bottom,
+    ph-rgb(surface-page, 0.35),
+    ph-rgb(surface-page, 0.2),
+    ph-rgb(surface-page, 0.82)
+  );
 
   @media (min-width: $bp-lg) {
     display: none;
@@ -305,7 +307,9 @@
   border-radius: $ph-radius-md;
   padding: $p-2;
   color: ph-rgb(content-hint);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover {
     background-color: ph-rgb(brand-tint);
@@ -391,7 +395,10 @@
   border: 1px solid ph-rgb(edge-subtle);
   background-color: ph-rgb(surface-subtle);
   color: ph-rgb(content-secondary);
-  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(edge);
@@ -608,7 +615,9 @@
   background-color: ph-rgb(surface-raised);
   padding: $p-3;
   text-align: center;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(edge);

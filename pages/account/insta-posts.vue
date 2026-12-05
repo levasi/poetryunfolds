@@ -18,10 +18,13 @@ const page = ref(1)
 const deleting = ref<string | null>(null)
 const deleteError = ref('')
 
-const { data, refresh } = await useFetch<{ data: SavedInstaPost[]; meta: { total: number; totalPages: number } }>(
-  '/api/user/insta-posts',
-  { credentials: 'include', params: computed(() => ({ page: page.value, limit: 20 })) },
-)
+const { data, refresh } = await useFetch<{
+  data: SavedInstaPost[]
+  meta: { total: number; totalPages: number }
+}>('/api/user/insta-posts', {
+  credentials: 'include',
+  params: computed(() => ({ page: page.value, limit: 20 })),
+})
 
 watch(page, () => refresh())
 
@@ -97,17 +100,29 @@ async function deletePost(id: string) {
             :disabled="deleting === post.id"
             @click="deletePost(post.id)"
           >
-            {{ deleting === post.id ? t('account.instaPostsDeleting') : t('account.instaPostsDelete') }}
+            {{
+              deleting === post.id ? t('account.instaPostsDeleting') : t('account.instaPostsDelete')
+            }}
           </button>
         </div>
       </article>
 
       <div v-if="totalPages > 1" class="account-page__pagination account-page__pagination--center">
-        <button type="button" class="ds-btn-secondary ds-btn--xs" :disabled="page <= 1" @click="page--">
+        <button
+          type="button"
+          class="ds-btn-secondary ds-btn--xs"
+          :disabled="page <= 1"
+          @click="page--"
+        >
           ‹
         </button>
         <span class="account-page__page-num">{{ page }} / {{ totalPages }}</span>
-        <button type="button" class="ds-btn-secondary ds-btn--xs" :disabled="page >= totalPages" @click="page++">
+        <button
+          type="button"
+          class="ds-btn-secondary ds-btn--xs"
+          :disabled="page >= totalPages"
+          @click="page++"
+        >
           ›
         </button>
       </div>

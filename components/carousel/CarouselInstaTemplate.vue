@@ -102,7 +102,8 @@ function themeTokens(t: CarouselTheme): Tok {
       }
     case 'dark':
       return {
-        rootClass: 'carousel-canvas template-dark relative flex flex-col overflow-hidden antialiased',
+        rootClass:
+          'carousel-canvas template-dark relative flex flex-col overflow-hidden antialiased',
         rootStyle: {
           background: 'linear-gradient(165deg, #0a0a0c 0%, #14141a 45%, #0c0c0e 100%)',
         },
@@ -169,7 +170,8 @@ function themeTokens(t: CarouselTheme): Tok {
       }
     case 'neon':
       return {
-        rootClass: 'carousel-canvas template-neon relative flex flex-col overflow-hidden antialiased',
+        rootClass:
+          'carousel-canvas template-neon relative flex flex-col overflow-hidden antialiased',
         rootStyle: { background: '#030712' },
         overlays: [
           {
@@ -185,7 +187,8 @@ function themeTokens(t: CarouselTheme): Tok {
           'rounded-full ring-4 ring-emerald-400/50 shadow-[0_0_40px_rgba(52,211,153,0.35)]',
         coverTitleClass: 'font-black uppercase tracking-tight text-emerald-300',
         coverWrittenClass: 'tabular-nums text-emerald-200/75',
-        coverDividerClass: 'h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent',
+        coverDividerClass:
+          'h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent',
         coverAuthorClass: 'font-semibold tracking-[0.2em] text-cyan-200/90',
         coverMetaNatClass: 'tracking-wide text-emerald-200/75',
         coverMetaLifeClass: 'tabular-nums text-emerald-200/75',
@@ -232,7 +235,8 @@ function themeTokens(t: CarouselTheme): Tok {
       }
     case 'ocean':
       return {
-        rootClass: 'carousel-canvas template-ocean relative flex flex-col overflow-hidden antialiased',
+        rootClass:
+          'carousel-canvas template-ocean relative flex flex-col overflow-hidden antialiased',
         rootStyle: {
           background: 'linear-gradient(165deg, #0c4a6e 0%, #0e7490 42%, #155e75 100%)',
         },
@@ -305,7 +309,8 @@ function themeTokens(t: CarouselTheme): Tok {
         overlays: [
           {
             key: 'editorial-rule',
-            class: 'pointer-events-none absolute left-1/2 top-[5.5rem] z-[1] h-[3px] w-44 -translate-x-1/2 bg-red-600 sm:top-[6rem]',
+            class:
+              'pointer-events-none absolute left-1/2 top-[5.5rem] z-[1] h-[3px] w-44 -translate-x-1/2 bg-red-600 sm:top-[6rem]',
           },
           {
             key: 'editorial-grid',
@@ -333,7 +338,8 @@ function themeTokens(t: CarouselTheme): Tok {
       }
     case 'forest':
       return {
-        rootClass: 'carousel-canvas template-forest relative flex flex-col overflow-hidden antialiased',
+        rootClass:
+          'carousel-canvas template-forest relative flex flex-col overflow-hidden antialiased',
         rootStyle: {
           background: 'linear-gradient(168deg, #022c22 0%, #14532d 45%, #166534 100%)',
         },
@@ -355,7 +361,8 @@ function themeTokens(t: CarouselTheme): Tok {
         coverMetaNatClass: 'text-emerald-300/90',
         coverMetaLifeClass: 'tabular-nums text-emerald-300/90',
         bodyPad: 'px-4',
-        bodyOuterClass: 'relative flex h-full flex-col justify-center text-center text-emerald-50/95',
+        bodyOuterClass:
+          'relative flex h-full flex-col justify-center text-center text-emerald-50/95',
         bodyInnerClass: '',
         bodyBaseMult: 38,
         verseMarkClass: 'rounded bg-amber-400/35 px-1 text-amber-50',
@@ -364,7 +371,8 @@ function themeTokens(t: CarouselTheme): Tok {
       }
     case 'cosmos':
       return {
-        rootClass: 'carousel-canvas template-cosmos relative flex flex-col overflow-hidden antialiased',
+        rootClass:
+          'carousel-canvas template-cosmos relative flex flex-col overflow-hidden antialiased',
         rootStyle: {
           background: 'linear-gradient(165deg, #0f0c29 0%, #302b63 40%, #24243e 100%)',
         },
@@ -387,7 +395,8 @@ function themeTokens(t: CarouselTheme): Tok {
           'rounded-full ring-4 ring-violet-400/45 shadow-[0_0_48px_rgba(139,92,246,0.35)]',
         coverTitleClass: 'font-bold leading-[1.1] tracking-tight text-violet-100',
         coverWrittenClass: 'tabular-nums text-violet-300/80',
-        coverDividerClass: 'h-px bg-gradient-to-r from-transparent via-fuchsia-400/60 to-transparent',
+        coverDividerClass:
+          'h-px bg-gradient-to-r from-transparent via-fuchsia-400/60 to-transparent',
         coverAuthorClass: 'font-medium tracking-[0.12em] text-indigo-200/95',
         coverMetaNatClass: 'text-violet-300/85',
         coverMetaLifeClass: 'tabular-nums text-violet-300/85',
@@ -517,33 +526,56 @@ const canvasStyle = computed(() => ({
         class="carousel-insta__cover"
         :class="{ 'carousel-insta__cover--relative': coverShellRelative }"
       >
-        <div v-if="avatarUrl" aria-hidden="true" :class="tok.avatarClass" :style="coverAvatarStyle" />
+        <div
+          v-if="avatarUrl"
+          aria-hidden="true"
+          :class="tok.avatarClass"
+          :style="coverAvatarStyle"
+        />
         <p :class="tok.coverTitleClass" :style="coverTitleStyle">
           {{ title }}
         </p>
-        <p v-if="writtenYearLine?.trim()" :class="tok.coverWrittenClass" :style="{
-          fontSize: `${coverMetaPx}px`,
-          marginTop: `${coverMetaGap}px`,
-          letterSpacing: '0.02em',
-        }">
+        <p
+          v-if="writtenYearLine?.trim()"
+          :class="tok.coverWrittenClass"
+          :style="{
+            fontSize: `${coverMetaPx}px`,
+            marginTop: `${coverMetaGap}px`,
+            letterSpacing: '0.02em',
+          }"
+        >
           {{ writtenYearLine.trim() }}
         </p>
-        <div :class="tok.coverDividerClass" :style="{ marginTop: `${coverGap1}px`, width: `${coverDividerW}px` }" />
-        <p :class="tok.coverAuthorClass" :style="{ fontSize: `${coverAuthorPx}px`, marginTop: `${coverGap1}px` }">
+        <div
+          :class="tok.coverDividerClass"
+          :style="{ marginTop: `${coverGap1}px`, width: `${coverDividerW}px` }"
+        />
+        <p
+          :class="tok.coverAuthorClass"
+          :style="{ fontSize: `${coverAuthorPx}px`, marginTop: `${coverGap1}px` }"
+        >
           {{ author }}
         </p>
         <template v-if="hasAuthorMeta">
-          <p v-if="authorNationality?.trim()" :class="tok.coverMetaNatClass" :style="{
-            fontSize: `${coverMetaPx}px`,
-            marginTop: `${coverMetaGap}px`,
-            letterSpacing: theme === 'neon' ? undefined : '0.02em',
-          }">
+          <p
+            v-if="authorNationality?.trim()"
+            :class="tok.coverMetaNatClass"
+            :style="{
+              fontSize: `${coverMetaPx}px`,
+              marginTop: `${coverMetaGap}px`,
+              letterSpacing: theme === 'neon' ? undefined : '0.02em',
+            }"
+          >
             {{ authorNationality.trim() }}
           </p>
-          <p v-if="authorLifespan?.trim()" :class="tok.coverMetaLifeClass" :style="{
-            fontSize: `${coverMetaPx}px`,
-            marginTop: authorNationality?.trim() ? `${coverMetaBetween}px` : `${coverMetaGap}px`,
-          }">
+          <p
+            v-if="authorLifespan?.trim()"
+            :class="tok.coverMetaLifeClass"
+            :style="{
+              fontSize: `${coverMetaPx}px`,
+              marginTop: authorNationality?.trim() ? `${coverMetaBetween}px` : `${coverMetaGap}px`,
+            }"
+          >
             {{ authorLifespan.trim() }}
           </p>
         </template>
@@ -552,7 +584,12 @@ const canvasStyle = computed(() => ({
 
     <template v-else-if="variant === 'body'">
       <div :class="[tok.bodyOuterClass, tok.bodyPad]" :style="bodySlideTypographyStyle">
-        <p v-for="(line, i) in lines" :key="i" class="carousel-insta__verse" :class="tok.bodyInnerClass">
+        <p
+          v-for="(line, i) in lines"
+          :key="i"
+          class="carousel-insta__verse"
+          :class="tok.bodyInnerClass"
+        >
           <CarouselVerseLine :line="line" :keywords="keywords" :mark-class="tok.verseMarkClass" />
         </p>
       </div>
@@ -561,10 +598,7 @@ const canvasStyle = computed(() => ({
     <template v-else>
       <div
         class="carousel-insta__cta"
-        :class="[
-          { 'carousel-insta__cta--relative': ctaShellRelative },
-          tok.ctaPadClass,
-        ]"
+        :class="[{ 'carousel-insta__cta--relative': ctaShellRelative }, tok.ctaPadClass]"
       >
         <CarouselSlideCta :cta-text="ctaText" :theme="tok.ctaTheme" />
       </div>

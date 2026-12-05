@@ -24,11 +24,11 @@ When this skill is loaded:
 
 ## Quick reference
 
-| Command | Use |
-|---------|-----|
-| `npm test` | All Vitest (unit + api + components) |
-| `npm run test:watch` | Iterative Vitest |
-| `npm run test:e2e` | Playwright (production build) |
-| `npx vitest run tests/path/to/file.test.ts` | Single Vitest file |
+| Command                                     | Use                                  |
+| ------------------------------------------- | ------------------------------------ |
+| `npm test`                                  | All Vitest (unit + api + components) |
+| `npm run test:watch`                        | Iterative Vitest                     |
+| `npm run test:e2e`                          | Playwright (production build)        |
+| `npx vitest run tests/path/to/file.test.ts` | Single Vitest file                   |
 
 Do not refactor production code beyond minimal testability hooks (`data-testid`) unless the user approves.

@@ -10,7 +10,10 @@ export default defineCachedEventHandler(
     const apiKey = config.anthropicApiKey as string
 
     if (!apiKey) {
-      throw createError({ statusCode: 503, statusMessage: 'AI insight is not configured on this server.' })
+      throw createError({
+        statusCode: 503,
+        statusMessage: 'AI insight is not configured on this server.',
+      })
     }
 
     const slug = getRouterParam(event, 'slug')!

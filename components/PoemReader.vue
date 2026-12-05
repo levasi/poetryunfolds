@@ -80,7 +80,8 @@ const bodyModeResolved = computed(() => {
 })
 
 const plainBody = computed(() => {
-  if (props.bodyPlainOverride != null && props.bodyPlainOverride !== '') return props.bodyPlainOverride
+  if (props.bodyPlainOverride != null && props.bodyPlainOverride !== '')
+    return props.bodyPlainOverride
   return props.poem.content ?? ''
 })
 
@@ -96,14 +97,8 @@ const hasTitleAside = computed(() => !!slots.titleAside)
 </script>
 
 <template>
-  <div
-    class="poem-reader"
-    :class="wrapperClass"
-  >
-    <div
-      v-if="showTagsResolved && tags.length"
-      class="poem-reader__tags"
-    >
+  <div class="poem-reader" :class="wrapperClass">
+    <div v-if="showTagsResolved && tags.length" class="poem-reader__tags">
       <NuxtLink
         v-for="tag in tags"
         :key="tag.id"
@@ -112,10 +107,7 @@ const hasTitleAside = computed(() => !!slots.titleAside)
       >
         {{ labelForTag(tag.slug, tag.name) }}
       </NuxtLink>
-      <span
-        v-if="langLabel"
-        class="poem-reader__tag poem-reader__tag--static"
-      >
+      <span v-if="langLabel" class="poem-reader__tag poem-reader__tag--static">
         {{ langLabel }}
       </span>
     </div>
@@ -154,22 +146,10 @@ const hasTitleAside = computed(() => !!slots.titleAside)
       {{ writtenContextLine }}
     </p>
 
-    <div
-      v-if="showAuthor && author && variant === 'pdp'"
-      class="poem-reader__author-actions"
-    >
-      <NuxtLink
-        :to="`/authors/${author.slug}`"
-        class="poem-reader__author"
-      >
-        <img
-          :src="authorAvatar"
-          alt=""
-          loading="lazy"
-          class="poem-reader__author-avatar"
-        >
-        <span class="poem-reader__author-name">&mdash;
-          {{ author.name }}</span>
+    <div v-if="showAuthor && author && variant === 'pdp'" class="poem-reader__author-actions">
+      <NuxtLink :to="`/authors/${author.slug}`" class="poem-reader__author">
+        <img :src="authorAvatar" alt="" loading="lazy" class="poem-reader__author-avatar" />
+        <span class="poem-reader__author-name">&mdash; {{ author.name }}</span>
       </NuxtLink>
       <PoemTitleActions
         :title="poem.title"
@@ -187,35 +167,24 @@ const hasTitleAside = computed(() => !!slots.titleAside)
       — {{ author.name }}
     </NuxtLink>
 
-    <div
-      v-if="showOrnamentResolved"
-      class="poem-reader__ornament"
-    >
+    <div v-if="showOrnamentResolved" class="poem-reader__ornament">
       <div class="poem-reader__ornament-line" />
-      <span
-        class="poem-reader__ornament-mark"
-        aria-hidden="true"
-      >✦</span>
+      <span class="poem-reader__ornament-mark" aria-hidden="true">✦</span>
       <div class="poem-reader__ornament-line poem-reader__ornament-line--flip" />
     </div>
 
-    <div
-      class="poem-body poem-reader__body"
-      :class="bodyClass"
-    >
+    <div class="poem-body poem-reader__body" :class="bodyClass">
       <template v-if="bodyModeResolved === 'stanzas'">
         <p
           v-for="(stanza, i) in stanzas"
           :key="i"
           class="poem-reader__stanza"
           :style="poemBodyStyle"
-        >{{ stanza }}</p>
+        >
+          {{ stanza }}
+        </p>
       </template>
-      <p
-        v-else
-        :style="poemBodyStyle"
-        class="poem-reader__stanza"
-      >{{ plainBody }}</p>
+      <p v-else :style="poemBodyStyle" class="poem-reader__stanza">{{ plainBody }}</p>
     </div>
   </div>
 </template>

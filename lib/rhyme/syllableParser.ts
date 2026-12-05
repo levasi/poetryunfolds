@@ -62,8 +62,7 @@ export function computeEndingKeys(word: string): { endingKey: string; endingLast
     return { endingKey: w.slice(-4), endingLast: w.slice(-1) }
   }
   const last = parts[parts.length - 1]!
-  const last2 =
-    parts.length >= 2 ? parts[parts.length - 2]! + last : last
+  const last2 = parts.length >= 2 ? parts[parts.length - 2]! + last : last
   return {
     endingKey: foldDiacritics(last2),
     endingLast: foldDiacritics(last),

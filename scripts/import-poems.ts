@@ -14,7 +14,9 @@ import { PrismaClient } from '@prisma/client'
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
 function slugify(text: string): string {
-  return text.toLowerCase().trim()
+  return text
+    .toLowerCase()
+    .trim()
     .replace(/[^\w\s-]/g, '')
     .replace(/[\s_-]+/g, '-')
     .replace(/^-+|-+$/g, '')
@@ -29,14 +31,19 @@ function estimateReadingTime(content: string): number {
 }
 
 function extractExcerpt(content: string, lines = 2): string {
-  return content.split('\n').map(l => l.trim()).filter(Boolean).slice(0, lines).join('\n')
+  return content
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .slice(0, lines)
+    .join('\n')
 }
 
 // ── CLI argument parsing ──────────────────────────────────────────────────────
 
 function parseArgs() {
   const args: Record<string, string> = {}
-  process.argv.slice(2).forEach(arg => {
+  process.argv.slice(2).forEach((arg) => {
     const [key, val] = arg.replace(/^--/, '').split('=')
     if (key) args[key] = val ?? 'true'
   })
@@ -46,9 +53,9 @@ function parseArgs() {
 // ── PoetryDB types ────────────────────────────────────────────────────────────
 
 interface PoetryDBPoem {
-  title:     string
-  author:    string
-  lines:     string[]
+  title: string
+  author: string
+  lines: string[]
   linecount: string
 }
 
@@ -59,8 +66,8 @@ async function main() {
     log: ['error'],
   })
 
-  const args   = parseArgs()
-  const count  = parseInt(args.count ?? '30')
+  const args = parseArgs()
+  const count = parseInt(args.count ?? '30')
   const author = args.author
 
   console.log('🔗 Connecting to database…')
@@ -97,13 +104,16 @@ async function main() {
   console.log(`\n✅ Fetched ${poems.length} poems. Importing…\n`)
 
   let imported = 0
-  let skipped  = 0
-  let errors   = 0
+  let skipped = 0
+  let errors = 0
 
   for (const raw of poems.slice(0, count)) {
     try {
       const content = raw.lines.join('\n').trim()
-      if (!content) { skipped++; continue }
+      if (!content) {
+        skipped++
+        continue
+      }
 
       // Upsert author
       const authorSlug = slugify(raw.author)
@@ -116,8 +126,13 @@ async function main() {
       }
 
       // Skip duplicate
-      const dup = await prisma.poem.findFirst({ where: { title: raw.title, authorId: dbAuthor.id } })
-      if (dup) { skipped++; continue }
+      const dup = await prisma.poem.findFirst({
+        where: { title: raw.title, authorId: dbAuthor.id },
+      })
+      if (dup) {
+        skipped++
+        continue
+      }
 
       // Unique slug
       let poemSlug = slugify(raw.title)
@@ -126,15 +141,15 @@ async function main() {
 
       await prisma.poem.create({
         data: {
-          title:       raw.title,
-          slug:        poemSlug,
+          title: raw.title,
+          slug: poemSlug,
           content,
-          excerpt:     extractExcerpt(content),
+          excerpt: extractExcerpt(content),
           readingTime: estimateReadingTime(content),
-          authorId:    dbAuthor.id,
-          language:    'en',
-          source:      'imported',
-          sourceUrl:   `https://poetrydb.org/title/${encodeURIComponent(raw.title)}`,
+          authorId: dbAuthor.id,
+          language: 'en',
+          source: 'imported',
+          sourceUrl: `https://poetrydb.org/title/${encodeURIComponent(raw.title)}`,
         },
       })
 
@@ -149,8 +164,8 @@ async function main() {
   // Log run
   await prisma.importLog.create({
     data: {
-      source:   'poetrydb-cli',
-      status:   errors === 0 ? 'success' : 'partial',
+      source: 'poetrydb-cli',
+      status: errors === 0 ? 'success' : 'partial',
       imported,
       skipped,
       errors,
@@ -166,7 +181,7 @@ async function main() {
   console.log(`${'─'.repeat(40)}\n`)
 }
 
-main().catch(err => {
+main().catch((err) => {
   console.error(err)
   process.exit(1)
 })

@@ -21,10 +21,7 @@ withDefaults(
       <p class="carousel-toolbar-item__label">
         {{ label }}
       </p>
-      <p
-        v-if="hint"
-        class="carousel-toolbar-item__hint"
-      >
+      <p v-if="hint" class="carousel-toolbar-item__hint">
         {{ hint }}
       </p>
     </div>

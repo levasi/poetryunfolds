@@ -51,9 +51,7 @@ export function splitWriteVerseBlocks(raw: string): WriteVerseBlockData[] {
   const { body } = parseWriteLayout(raw)
   if (!body) return [{ text: '', column: 0 }]
   if (body.includes('⟦ph-block⟧')) {
-    return body
-      .split(/\n*⟦ph-block⟧\n*/)
-      .map((part) => parseWriteVerseBlockText(part))
+    return body.split(/\n*⟦ph-block⟧\n*/).map((part) => parseWriteVerseBlockText(part))
   }
   // Legacy / single-card content: keep blank lines inside one textarea.
   return [parseWriteVerseBlockText(body)]

@@ -23,7 +23,7 @@ const labels: Record<ColorSchemeId, string> = {
 }
 
 /** Mini preview colors for swatch buttons (not theme-dependent). */
-const previews: Record<ColorSchemeId, { bg: string, text: string }> = {
+const previews: Record<ColorSchemeId, { bg: string; text: string }> = {
   paper: { bg: '#fafaf8', text: '#0f0f0a' },
   ink: { bg: '#0e0e0c', text: '#f8f6f0' },
   sepia: { bg: '#f4ecda', text: '#30281e' },
@@ -49,11 +49,7 @@ const rootClass = computed(() => {
 </script>
 
 <template>
-  <div
-    role="group"
-    :aria-label="t('colorScheme.aria')"
-    :class="rootClass"
-  >
+  <div role="group" :aria-label="t('colorScheme.aria')" :class="rootClass">
     <button
       v-for="id in COLOR_SCHEMES"
       :key="id"
@@ -73,16 +69,15 @@ const rootClass = computed(() => {
           Aa
         </span>
         <span class="color-scheme__label">{{ swatchLabel(id) }}</span>
-        <span
-          v-if="scheme === id"
-          class="color-scheme__check"
-          aria-hidden="true"
-        >✦</span>
+        <span v-if="scheme === id" class="color-scheme__check" aria-hidden="true">✦</span>
       </template>
       <span
         v-else-if="variant === 'compact'"
         class="color-scheme__dot"
-        :style="{ backgroundColor: previews[id].bg, boxShadow: `inset 0 0 0 1px ${previews[id].text}22` }"
+        :style="{
+          backgroundColor: previews[id].bg,
+          boxShadow: `inset 0 0 0 1px ${previews[id].text}22`,
+        }"
       />
       <template v-else>
         {{ swatchLabel(id) }}

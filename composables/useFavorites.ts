@@ -23,15 +23,17 @@ export function useFavorites() {
   // ── localStorage helpers ────────────────────────────────────────────────
 
   function loadLocal() {
-    if (!process.client) return
+    if (!import.meta.client) return
     try {
       const stored = localStorage.getItem(STORAGE_KEY)
       if (stored) favoriteIdsState.value = [...new Set(JSON.parse(stored) as string[])]
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
   }
 
   function persistLocal() {
-    if (!process.client) return
+    if (!import.meta.client) return
     localStorage.setItem(STORAGE_KEY, JSON.stringify(favoriteIdsState.value))
   }
 
@@ -43,7 +45,9 @@ export function useFavorites() {
         try {
           const res = await $fetch<{ ids: string[] }>('/api/user/favorites')
           favoriteIdsState.value = [...new Set(res.ids)]
-        } catch { /* ignore */ }
+        } catch {
+          /* ignore */
+        }
       })().finally(() => {
         serverLoadInFlight = null
       })
@@ -53,7 +57,7 @@ export function useFavorites() {
 
   // ── Init ────────────────────────────────────────────────────────────────
 
-  if (process.client) {
+  if (import.meta.client) {
     if (isLoggedIn.value) {
       void loadFromServer()
     } else {
@@ -61,7 +65,7 @@ export function useFavorites() {
     }
 
     watch(isLoggedIn, async (loggedIn, wasLoggedIn) => {
-      if (!process.client) return
+      if (!import.meta.client) return
       if (loggedIn && wasLoggedIn === false) {
         const localIds = [...favoriteIdsState.value]
         await loadFromServer()
@@ -69,9 +73,13 @@ export function useFavorites() {
         for (const id of localIds) {
           if (!serverSet.has(id)) {
             try {
-              const res = await $fetch<{ favorited: boolean }>(`/api/user/favorites/${id}`, { method: 'POST' })
+              const res = await $fetch<{ favorited: boolean }>(`/api/user/favorites/${id}`, {
+                method: 'POST',
+              })
               if (res.favorited) serverSet.add(id)
-            } catch { /* poem missing or network */ }
+            } catch {
+              /* poem missing or network */
+            }
           }
         }
         await loadFromServer()
@@ -89,10 +97,12 @@ export function useFavorites() {
   function resetAfterAccountDeletion() {
     favoriteOpError.value = null
     favoriteIdsState.value = []
-    if (process.client) {
+    if (import.meta.client) {
       try {
         localStorage.removeItem(STORAGE_KEY)
-      } catch { /* ignore */ }
+      } catch {
+        /* ignore */
+      }
     }
   }
 
@@ -102,7 +112,9 @@ export function useFavorites() {
     favoriteOpError.value = null
     if (isLoggedIn.value) {
       try {
-        const res = await $fetch<{ favorited: boolean }>(`/api/user/favorites/${id}`, { method: 'POST' })
+        const res = await $fetch<{ favorited: boolean }>(`/api/user/favorites/${id}`, {
+          method: 'POST',
+        })
         if (res.favorited) {
           if (!favoriteIdsState.value.includes(id)) {
             favoriteIdsState.value = [...favoriteIdsState.value, id]
@@ -115,7 +127,11 @@ export function useFavorites() {
       }
     } else {
       const next = new Set(favoriteIdsState.value)
-      if (next.has(id)) { next.delete(id) } else { next.add(id) }
+      if (next.has(id)) {
+        next.delete(id)
+      } else {
+        next.add(id)
+      }
       favoriteIdsState.value = [...next]
       persistLocal()
     }
@@ -138,7 +154,7 @@ export function useFavorites() {
           return
         }
       }
-    } else if (process.client) {
+    } else if (import.meta.client) {
       localStorage.removeItem(STORAGE_KEY)
     }
     favoriteIdsState.value = []

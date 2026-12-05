@@ -30,10 +30,7 @@ function onTriggerClick() {
 </script>
 
 <template>
-  <div
-    class="carousel-setting"
-    :data-setting-id="id"
-  >
+  <div class="carousel-setting" :data-setting-id="id">
     <button
       type="button"
       class="ds-icon-btn carousel-setting__trigger"

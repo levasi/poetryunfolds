@@ -108,7 +108,9 @@
   font-size: 0.875rem;
   color: ph-rgb(content);
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 
   &::placeholder {
     color: ph-rgb(content-soft);
@@ -569,7 +571,9 @@
   background-color: ph-rgb(surface-raised);
   padding: $p-5;
   box-shadow: var(--shadow-ds-card);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(edge);
@@ -684,7 +688,9 @@
   font-size: 0.75rem;
   font-weight: 500;
   color: ph-rgb(content-secondary);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     background-color: ph-rgb(surface-subtle);
@@ -778,8 +784,12 @@
   margin-top: $m-2;
   font-size: 0.875rem;
 
-  &--err { color: ph-rgb(danger); }
-  &--ok { color: rgb(5 150 105); }
+  &--err {
+    color: ph-rgb(danger);
+  }
+  &--ok {
+    color: rgb(5 150 105);
+  }
 }
 
 .account-page__soft {

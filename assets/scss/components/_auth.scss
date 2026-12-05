@@ -43,7 +43,8 @@
   flex: 1 1 0%;
   align-items: center;
   justify-content: center;
-  padding: max($p-10, env(safe-area-inset-top, 0px)) $p-4 max($p-10, env(safe-area-inset-bottom, 0px));
+  padding: max($p-10, env(safe-area-inset-top, 0px)) $p-4
+    max($p-10, env(safe-area-inset-bottom, 0px));
 
   @media (min-width: $bp-lg) {
     max-width: 32rem;
@@ -188,7 +189,9 @@
   font-weight: 500;
   color: ph-rgb(content);
   box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(edge);

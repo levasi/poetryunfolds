@@ -17,4 +17,3 @@ export function displayNationality(nationality?: string | null): string | null {
 
   return raw
 }
-

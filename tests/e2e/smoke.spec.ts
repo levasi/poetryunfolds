@@ -10,7 +10,9 @@ test.describe('smoke', () => {
   test('write page loads dictionary search UI', async ({ page }) => {
     await page.goto('/write')
     await expect(page.getByTestId('write-search-btn')).toBeVisible()
-    await expect(page.getByRole('button', { name: /Potrivire|Începe cu|Conține/i }).first()).toBeVisible()
+    await expect(
+      page.getByRole('button', { name: /Potrivire|Începe cu|Conține/i }).first(),
+    ).toBeVisible()
   })
 
   test('write page shows workspace toolbar actions', async ({ page }) => {
@@ -51,7 +53,9 @@ test.describe('smoke', () => {
 
   test('main nav shows insta post link', async ({ page }) => {
     await page.goto('/')
-    await expect(page.getByRole('link', { name: /Post Instagram|Instagram post/i }).first()).toBeVisible()
+    await expect(
+      page.getByRole('link', { name: /Post Instagram|Instagram post/i }).first(),
+    ).toBeVisible()
   })
 
   test('discover page loads with feed tabs', async ({ page }) => {

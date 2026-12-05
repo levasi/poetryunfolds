@@ -6,11 +6,11 @@ definePageMeta({ layout: 'admin', middleware: ['admin'] })
 const { t } = useI18n()
 const { labelForTag } = useTagLabel()
 
-const route   = useRoute()
-const router  = useRouter()
-const slug    = route.params.slug as string
+const route = useRoute()
+const router = useRouter()
+const slug = route.params.slug as string
 const loading = ref(false)
-const error   = ref('')
+const error = ref('')
 
 const { data: poem } = await useFetch<Poem>(`/api/poems/${slug}`)
 if (!poem.value) throw createError({ statusCode: 404 })
@@ -18,33 +18,35 @@ if (!poem.value) throw createError({ statusCode: 404 })
 useSeoMeta({ title: computed(() => t('seo.adminEditPoem', { title: poem.value?.title ?? '' })) })
 
 const { data: authors } = await useFetch('/api/authors', { params: { limit: 200 } })
-const { data: tags }    = await useFetch('/api/tags')
+const { data: tags } = await useFetch('/api/tags')
 
 const form = reactive({
-  title:     poem.value?.title     ?? '',
-  content:   poem.value?.content   ?? '',
-  authorId:  poem.value?.authorId  ?? '',
-  language:  poem.value?.language  ?? 'en',
-  source:    poem.value?.source    ?? 'classic',
+  title: poem.value?.title ?? '',
+  content: poem.value?.content ?? '',
+  authorId: poem.value?.authorId ?? '',
+  language: poem.value?.language ?? 'en',
+  source: poem.value?.source ?? 'classic',
   sourceUrl: poem.value?.sourceUrl ?? '',
-  featured:  poem.value?.featured  ?? false,
-  tagIds:    poem.value?.poemTags?.map((pt) => pt.tag.id) ?? [],
+  featured: poem.value?.featured ?? false,
+  tagIds: poem.value?.poemTags?.map((pt) => pt.tag.id) ?? [],
 })
 
 function toggleTag(id: string) {
   const i = form.tagIds.indexOf(id)
   if (i === -1) form.tagIds.push(id)
-  else           form.tagIds.splice(i, 1)
+  else form.tagIds.splice(i, 1)
 }
 
 async function submit() {
   loading.value = true
-  error.value   = ''
+  error.value = ''
   try {
-    await $fetch(`/api/poems/${slug}`, { method: 'PUT', body: form })
+    await $fetch(`/api/poems/${slug}`, { method: 'PUT', body: form } as never)
     router.push('/admin/poems')
   } catch (err: unknown) {
-    error.value = (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? t('admin.poemForm.updateFailed')
+    error.value =
+      (err as { data?: { statusMessage?: string } })?.data?.statusMessage ??
+      t('admin.poemForm.updateFailed')
   } finally {
     loading.value = false
   }
@@ -52,7 +54,7 @@ async function submit() {
 
 async function deletePoem() {
   if (!confirm(t('admin.poemForm.deleteConfirm'))) return
-  await $fetch(`/api/poems/${slug}`, { method: 'DELETE' })
+  await $fetch(`/api/poems/${slug}`, { method: 'DELETE' } as never)
   router.push('/admin/poems')
 }
 </script>
@@ -60,11 +62,21 @@ async function deletePoem() {
 <template>
   <div class="admin-page">
     <div class="admin-page__header">
-      <div class="admin-page__cell-row" style="flex:1;min-width:0">
-        <NuxtLink to="/admin/poems" class="admin-page__back">{{ t('admin.poemForm.backPoems') }}</NuxtLink>
-        <h1 class="admin-page__title admin-page__title--truncate">{{ t('admin.poemForm.editTitle', { title: form.title }) }}</h1>
+      <div class="admin-page__cell-row" style="flex: 1; min-width: 0">
+        <NuxtLink to="/admin/poems" class="admin-page__back">{{
+          t('admin.poemForm.backPoems')
+        }}</NuxtLink>
+        <h1 class="admin-page__title admin-page__title--truncate">
+          {{ t('admin.poemForm.editTitle', { title: form.title }) }}
+        </h1>
       </div>
-      <button type="button" class="admin-page__action admin-page__action--danger" @click="deletePoem">{{ t('admin.poemForm.delete') }}</button>
+      <button
+        type="button"
+        class="admin-page__action admin-page__action--danger"
+        @click="deletePoem"
+      >
+        {{ t('admin.poemForm.delete') }}
+      </button>
     </div>
 
     <form class="admin-page__form" @submit.prevent="submit">
@@ -78,7 +90,11 @@ async function deletePoem() {
       <div>
         <label class="admin-page__field-label">{{ t('admin.poemForm.author') }}</label>
         <select v-model="form.authorId" required class="admin-input">
-          <option v-for="a in (authors as { data: { id: string; name: string }[] })?.data" :key="a.id" :value="a.id">
+          <option
+            v-for="a in (authors as { data: { id: string; name: string }[] })?.data"
+            :key="a.id"
+            :value="a.id"
+          >
             {{ a.name }}
           </option>
         </select>
@@ -120,7 +136,7 @@ async function deletePoem() {
         <label class="admin-page__field-label">{{ t('admin.poemForm.tags') }}</label>
         <div class="admin-page__tag-row">
           <button
-            v-for="tag in (tags as { id: string; name: string }[])"
+            v-for="tag in tags as { id: string; name: string; slug: string }[]"
             :key="tag.id"
             type="button"
             class="admin-page__tag-chip"
@@ -141,10 +157,10 @@ async function deletePoem() {
         <button type="submit" :disabled="loading" class="admin-page__btn-brand">
           {{ loading ? t('admin.poemForm.saving') : t('admin.poemForm.save') }}
         </button>
-        <NuxtLink to="/admin/poems" class="admin-page__btn-ghost">{{ t('admin.poemForm.cancel') }}</NuxtLink>
+        <NuxtLink to="/admin/poems" class="admin-page__btn-ghost">{{
+          t('admin.poemForm.cancel')
+        }}</NuxtLink>
       </div>
     </form>
   </div>
 </template>
-
-

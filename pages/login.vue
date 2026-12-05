@@ -45,26 +45,15 @@ function startGoogle() {
     verse="Nu credeam să-nvăț a muri vrodată"
     attribution="MIHAI EMINESCU — ODĂ (ÎN METRU ANTIC)"
   >
-    <DsBanner
-      v-if="googleError"
-      variant="danger"
-      class="auth-page__banner"
-    >
+    <DsBanner v-if="googleError" variant="danger" class="auth-page__banner">
       {{ googleError }}
     </DsBanner>
 
-    <AuthGoogleButton
-      v-if="googleEnabled"
-      class="auth-page__google"
-      @click="startGoogle"
-    />
+    <AuthGoogleButton v-if="googleEnabled" class="auth-page__google" @click="startGoogle" />
 
     <p class="auth-page__footer">
       {{ t('auth.noAccount') }}
-      <NuxtLink
-        to="/signup"
-        class="auth-page__link"
-      >
+      <NuxtLink to="/signup" class="auth-page__link">
         {{ t('auth.signUpLink') }}
       </NuxtLink>
     </p>

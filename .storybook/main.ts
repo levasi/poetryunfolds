@@ -1,5 +1,3 @@
-import { dirname, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import type { StorybookConfig } from '@nuxtjs/storybook'
 import { mergeConfig } from 'vite'
 
@@ -8,13 +6,8 @@ const nuxtDevPort = Number(process.env.NUXT_PORT || process.env.PORT || 3000)
 const nuxtProxyRoute = '^/(_nuxt|_ipx|api/_nuxt_icon|__nuxt_devtools__|__nuxt_island)'
 
 const config: StorybookConfig = {
-  stories: [
-    '../components/**/*.stories.@(js|jsx|mjs|ts|tsx)',
-  ],
-  addons: [
-    '@storybook/addon-links',
-    '@storybook/addon-docs',
-  ],
+  stories: ['../components/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+  addons: ['@storybook/addon-links', '@storybook/addon-docs'],
   framework: {
     name: '@storybook-vue/nuxt',
     options: {},

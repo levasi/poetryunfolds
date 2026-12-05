@@ -21,10 +21,7 @@ const overlayLabel = computed(() =>
       >
         <div class="page-loading__inner">
           <DsFleuron width="5rem" />
-          <span
-            class="page-loading__spinner"
-            aria-hidden="true"
-          />
+          <span class="page-loading__spinner" aria-hidden="true" />
           <p class="page-loading__label">
             {{ overlayLabel }}
           </p>

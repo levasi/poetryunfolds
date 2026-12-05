@@ -29,31 +29,17 @@ const mailtoHref = computed(() => {
         <DsFleuron width="6rem" />
         <p class="app-footer__quote">
           „Nu credeam să-nvăț a muri vreodată.”
-          <span class="app-footer__attribution">
-            — Mihai Eminescu
-          </span>
+          <span class="app-footer__attribution"> — Mihai Eminescu </span>
         </p>
 
-        <nav
-          class="app-footer__nav"
-          aria-label="Footer"
-        >
-          <NuxtLink
-            to="/descopera"
-            class="ds-link app-footer__link"
-          >
+        <nav class="app-footer__nav" aria-label="Footer">
+          <NuxtLink to="/descopera" class="ds-link app-footer__link">
             {{ t('nav.discover') }}
           </NuxtLink>
-          <NuxtLink
-            to="/write"
-            class="ds-link app-footer__link"
-          >
+          <NuxtLink to="/write" class="ds-link app-footer__link">
             {{ t('nav.write') }}
           </NuxtLink>
-          <a
-            :href="mailtoHref"
-            class="app-footer__email"
-          >
+          <a :href="mailtoHref" class="app-footer__email">
             {{ t('footer.emailCta') }}
           </a>
           <LanguageSwitch v-if="showLanguageSwitch" />

@@ -24,17 +24,18 @@ export default defineNuxtPlugin((nuxtApp) => {
     isLoading.value = false
   }
 
-  nuxtApp.hook('page:start', (to, from) => {
+  const router = useRouter()
+  router.beforeEach((to, from) => {
     if (isFirstNavigation) return
     // Query-only updates on the same page (e.g. carousel ?slug=) must not remount the overlay.
-    if (from && to && from.path === to.path) return
+    if (from.path === to.path) return
     startLoading()
   })
 
-  nuxtApp.hook('page:finish', () => {
+  router.afterEach(() => {
     isFirstNavigation = false
     stopLoading()
   })
-  nuxtApp.hook('page:error', stopLoading)
+
   nuxtApp.hook('app:error', stopLoading)
 })

@@ -15,7 +15,8 @@ export default defineEventHandler(async (event) => {
   }
 
   const q = getQuery(event)
-  const redirectAfter = typeof q.redirect === 'string' && q.redirect.startsWith('/') ? q.redirect : '/'
+  const redirectAfter =
+    typeof q.redirect === 'string' && q.redirect.startsWith('/') ? q.redirect : '/'
 
   const state = randomBytes(24).toString('hex')
   const cookieOpts = {

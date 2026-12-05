@@ -63,10 +63,13 @@ async function saveProfile() {
   profileMsg.value = null
   profileLoading.value = true
   try {
-    const updated = await $fetch<{ id: string; email: string; name?: string }>('/api/user/me/profile', {
-      method: 'PATCH',
-      body: { name: profileName.value.trim() },
-    })
+    const updated = await $fetch<{ id: string; email: string; name?: string }>(
+      '/api/user/me/profile',
+      {
+        method: 'PATCH',
+        body: { name: profileName.value.trim() },
+      },
+    )
     if (user.value) user.value = { ...user.value, name: updated.name }
     profileMsg.value = { ok: true, text: t('account.profileSaved') }
   } catch {
@@ -116,21 +119,17 @@ async function savePassword() {
 }
 
 // ── Reading preferences ─────────────────────────────────────────────────────
-const {
-  fontKey,
-  fontSizePx,
-  lineHeight,
-  letterSpacingEm,
-  onReaderPreferenceChange,
-  fontOptions,
-} = useReaderPreferences()
+const { fontKey, fontSizePx, lineHeight, letterSpacingEm, onReaderPreferenceChange, fontOptions } =
+  useReaderPreferences()
 
 // ── Account info ────────────────────────────────────────────────────────────
 const memberSince = computed(() => {
   const d = user.value?.createdAt
   if (!d) return null
   return new Date(d).toLocaleDateString(locale.value === 'ro' ? 'ro-RO' : 'en-US', {
-    year: 'numeric', month: 'long', day: 'numeric',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
   })
 })
 
@@ -197,7 +196,10 @@ async function confirmDeleteAccount() {
     closeDeleteModal()
     await navigateTo('/')
   } catch (err: unknown) {
-    const code = err && typeof err === 'object' && 'statusCode' in err ? (err as { statusCode?: number }).statusCode : undefined
+    const code =
+      err && typeof err === 'object' && 'statusCode' in err
+        ? (err as { statusCode?: number }).statusCode
+        : undefined
     const msg =
       code === 401
         ? hasPassword.value
@@ -225,14 +227,21 @@ onMounted(() => {
   <div class="account-page">
     <div class="account-page__stack">
       <!-- ── Profile ──────────────────────────────────────────────────── -->
-      <section
-        class="account-page__card">
+      <section class="account-page__card">
         <div class="account-page__card-head">
-          <span
-            class="account-page__card-icon">
-            <svg class="account-page__card-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          <span class="account-page__card-icon">
+            <svg
+              class="account-page__card-icon-svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.75"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              />
             </svg>
           </span>
           <div>
@@ -246,19 +255,32 @@ onMounted(() => {
             <label class="account-page__label">
               {{ t('account.nameLabel') }}
             </label>
-            <input v-model="profileName" type="text" :placeholder="t('account.namePlaceholder')" maxlength="80"
-              autocomplete="name" required
-              class="account-page__input" />
+            <input
+              v-model="profileName"
+              type="text"
+              :placeholder="t('account.namePlaceholder')"
+              maxlength="80"
+              autocomplete="name"
+              required
+              class="account-page__input"
+            />
           </div>
 
           <Transition name="msg">
-            <p v-if="profileMsg" :class="profileMsg.ok ? 'account-page__msg--ok' : 'account-page__msg--err'"
-              class="account-page__msg">
+            <p
+              v-if="profileMsg"
+              :class="profileMsg.ok ? 'account-page__msg--ok' : 'account-page__msg--err'"
+              class="account-page__msg"
+            >
               {{ profileMsg.text }}
             </p>
           </Transition>
 
-          <button type="submit" :disabled="profileLoading" class="ds-btn-primary disabled:opacity-50">
+          <button
+            type="submit"
+            :disabled="profileLoading"
+            class="ds-btn-primary disabled:opacity-50"
+          >
             {{ profileLoading ? t('account.savingProfile') : t('account.saveProfile') }}
           </button>
         </form>
@@ -270,20 +292,24 @@ onMounted(() => {
               <p class="account-page__poet-desc">{{ t('account.poetDesc') }}</p>
             </div>
             <label class="account-page__toggle">
-              <input class="peer sr-only" type="checkbox" :checked="poetEnabled" :disabled="poetLoading"
-                @change="onPoetToggle" />
-              <span
-                class="account-page__toggle-track"
-                aria-hidden="true" />
-              <span
-                class="account-page__toggle-thumb"
-                aria-hidden="true" />
+              <input
+                class="peer sr-only"
+                type="checkbox"
+                :checked="poetEnabled"
+                :disabled="poetLoading"
+                @change="onPoetToggle"
+              />
+              <span class="account-page__toggle-track" aria-hidden="true" />
+              <span class="account-page__toggle-thumb" aria-hidden="true" />
             </label>
           </div>
 
           <Transition name="msg">
-            <p v-if="poetMsg" :class="poetMsg.ok ? 'account-page__msg--ok' : 'account-page__msg--err'"
-              class="account-page__msg account-page__msg--mt">
+            <p
+              v-if="poetMsg"
+              :class="poetMsg.ok ? 'account-page__msg--ok' : 'account-page__msg--err'"
+              class="account-page__msg account-page__msg--mt"
+            >
               {{ poetMsg.text }}
             </p>
           </Transition>
@@ -382,14 +408,21 @@ onMounted(() => {
     </section> -->
 
       <!-- ── Reading preferences ────────────────────────────────────────── -->
-      <section
-        class="account-page__card">
+      <section class="account-page__card">
         <div class="account-page__card-head">
-          <span
-            class="account-page__card-icon">
-            <svg class="account-page__card-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          <span class="account-page__card-icon">
+            <svg
+              class="account-page__card-icon-svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.75"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+              />
             </svg>
           </span>
           <div>
@@ -397,7 +430,7 @@ onMounted(() => {
             <p class="account-page__card-desc">{{ t('account.readingDesc') }}</p>
           </div>
         </div>
-  
+
         <div class="account-page__prefs">
           <div>
             <label class="account-page__label account-page__label--mb2">
@@ -407,66 +440,98 @@ onMounted(() => {
           </div>
 
           <div>
-            <label class="account-page__label">{{
-              t('viewer.font') }}</label>
-            <select v-model="fontKey"
+            <label class="account-page__label">{{ t('viewer.font') }}</label>
+            <select
+              v-model="fontKey"
               class="account-page__input"
-              @change="onReaderPreferenceChange">
-              <option v-for="f in fontOptions" :key="f" :value="f">{{ t(READER_FONT_I18N_KEYS[f]) }}</option>
+              @change="onReaderPreferenceChange"
+            >
+              <option v-for="f in fontOptions" :key="f" :value="f">
+                {{ t(READER_FONT_I18N_KEYS[f]) }}
+              </option>
             </select>
           </div>
 
           <div>
             <div class="account-page__range-head">
-              <label class="account-page__label">{{
-                t('viewer.fontSize') }}</label>
+              <label class="account-page__label">{{ t('viewer.fontSize') }}</label>
               <span class="account-page__range-val">{{ fontSizePx }}px</span>
             </div>
-            <input v-model.number="fontSizePx" type="range" min="16" max="48" step="1" class="account-page__range"
-              @change="onReaderPreferenceChange" />
+            <input
+              v-model.number="fontSizePx"
+              type="range"
+              min="16"
+              max="48"
+              step="1"
+              class="account-page__range"
+              @change="onReaderPreferenceChange"
+            />
           </div>
 
           <div>
             <div class="account-page__range-head">
-              <label class="account-page__label">{{
-                t('viewer.lineHeight') }}</label>
+              <label class="account-page__label">{{ t('viewer.lineHeight') }}</label>
               <span class="account-page__range-val">{{ lineHeight.toFixed(2) }}</span>
             </div>
-            <input v-model.number="lineHeight" type="range" :min="READER_LINE_HEIGHT_MIN" :max="READER_LINE_HEIGHT_MAX"
-              :step="READER_LINE_HEIGHT_STEP" class="account-page__range" @change="onReaderPreferenceChange" />
+            <input
+              v-model.number="lineHeight"
+              type="range"
+              :min="READER_LINE_HEIGHT_MIN"
+              :max="READER_LINE_HEIGHT_MAX"
+              :step="READER_LINE_HEIGHT_STEP"
+              class="account-page__range"
+              @change="onReaderPreferenceChange"
+            />
           </div>
 
           <div>
             <div class="account-page__range-head">
-              <label class="account-page__label">{{
-                t('viewer.letterSpacing') }}</label>
+              <label class="account-page__label">{{ t('viewer.letterSpacing') }}</label>
               <span class="account-page__range-val">{{ letterSpacingEm.toFixed(3) }}em</span>
             </div>
-            <input v-model.number="letterSpacingEm" type="range" :min="READER_LETTER_SPACING_MIN"
-              :max="READER_LETTER_SPACING_MAX" :step="READER_LETTER_SPACING_STEP" class="account-page__range"
-              @change="onReaderPreferenceChange" />
+            <input
+              v-model.number="letterSpacingEm"
+              type="range"
+              :min="READER_LETTER_SPACING_MIN"
+              :max="READER_LETTER_SPACING_MAX"
+              :step="READER_LETTER_SPACING_STEP"
+              class="account-page__range"
+              @change="onReaderPreferenceChange"
+            />
           </div>
 
-          <div class="account-page__preview" :style="{
-            fontFamily: READER_FONT_STACKS[fontKey as ReaderFontKey],
-            fontSize: `${fontSizePx}px`,
-            lineHeight,
-            letterSpacing: `${letterSpacingEm}em`,
-          }">
-            <span class="italic">"Two roads diverged in a yellow wood,<br />And sorry I could not travel both."</span>
+          <div
+            class="account-page__preview"
+            :style="{
+              fontFamily: READER_FONT_STACKS[fontKey as ReaderFontKey],
+              fontSize: `${fontSizePx}px`,
+              lineHeight,
+              letterSpacing: `${letterSpacingEm}em`,
+            }"
+          >
+            <span class="italic"
+              >"Two roads diverged in a yellow wood,<br />And sorry I could not travel both."</span
+            >
           </div>
         </div>
       </section>
 
       <!-- ── Account info ───────────────────────────────────────────────── -->
-      <section
-        class="account-page__card">
+      <section class="account-page__card">
         <div class="account-page__card-head">
-          <span
-            class="account-page__card-icon">
-            <svg class="account-page__card-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <span class="account-page__card-icon">
+            <svg
+              class="account-page__card-icon-svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.75"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
             </svg>
           </span>
           <div>
@@ -475,30 +540,29 @@ onMounted(() => {
         </div>
         <dl class="account-page__info-grid">
           <div class="account-page__info-cell">
-            <dt class="account-page__info-dt">{{ t('account.emailLabel') }}
-            </dt>
+            <dt class="account-page__info-dt">{{ t('account.emailLabel') }}</dt>
             <dd class="account-page__info-dd">{{ user?.email }}</dd>
           </div>
           <div class="account-page__info-cell">
             <dt class="account-page__info-dt">{{ t('account.roleLabel') }}</dt>
             <dd class="account-page__info-dd">
-              <span class="account-page__role-badge"
-                :class="roleBadgeClass">
+              <span class="account-page__role-badge" :class="roleBadgeClass">
                 {{ roleDisplayName }}
               </span>
             </dd>
           </div>
           <div v-if="memberSince" class="account-page__info-cell">
-            <dt class="account-page__info-dt">{{ t('account.memberSince') }}
-            </dt>
+            <dt class="account-page__info-dt">{{ t('account.memberSince') }}</dt>
             <dd class="account-page__info-dd">{{ memberSince }}</dd>
           </div>
         </dl>
       </section>
 
       <!-- ── Delete account ─────────────────────────────────────────────── -->
-      <section class="account-page__card account-page__card--danger"
-        :aria-label="t('account.deleteAccountSection')">
+      <section
+        class="account-page__card account-page__card--danger"
+        :aria-label="t('account.deleteAccountSection')"
+      >
         <h2 class="account-page__card-title">{{ t('account.deleteAccountSection') }}</h2>
         <p class="account-page__card-desc account-page__card-desc--lead">
           {{ t('account.deleteAccountLead') }}
@@ -506,9 +570,7 @@ onMounted(() => {
         <p v-if="isSiteOwnerAccount" class="account-page__owner-note">
           {{ t('account.deleteAccountOwnerNote') }}
         </p>
-        <button v-else type="button"
-          class="account-page__delete-btn"
-          @click="openDeleteModal">
+        <button v-else type="button" class="account-page__delete-btn" @click="openDeleteModal">
           {{ t('account.deleteAccountButton') }}
         </button>
       </section>
@@ -517,37 +579,63 @@ onMounted(() => {
     <Teleport to="body">
       <div v-if="deleteModalOpen" class="account-page__modal">
         <div class="account-page__modal-backdrop" aria-hidden="true" @click="closeDeleteModal" />
-        <div role="alertdialog" aria-modal="true" aria-labelledby="delete-account-title"
+        <div
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="delete-account-title"
           aria-describedby="delete-account-desc"
           class="account-page__modal-panel"
-          @click.stop>
+          @click.stop
+        >
           <h3 id="delete-account-title" class="account-page__modal-title">
             {{ t('account.deleteAccountModalTitle') }}
           </h3>
           <p id="delete-account-desc" class="account-page__modal-desc">
-            {{ hasPassword ? t('account.deleteAccountModalBody') : t('account.deleteAccountModalBodyGoogle') }}
+            {{
+              hasPassword
+                ? t('account.deleteAccountModalBody')
+                : t('account.deleteAccountModalBodyGoogle')
+            }}
           </p>
           <div class="account-page__modal-field">
             <label class="account-page__label">
-              {{ hasPassword ? t('account.currentPassword') : t('account.deleteAccountConfirmEmailLabel') }}
+              {{
+                hasPassword
+                  ? t('account.currentPassword')
+                  : t('account.deleteAccountConfirmEmailLabel')
+              }}
             </label>
-            <input v-model="deleteConfirmInput" :type="hasPassword ? 'password' : 'email'"
+            <input
+              v-model="deleteConfirmInput"
+              :type="hasPassword ? 'password' : 'email'"
               :autocomplete="hasPassword ? 'current-password' : 'email'"
               class="account-page__input"
-              @keydown.enter.prevent="confirmDeleteAccount" />
+              @keydown.enter.prevent="confirmDeleteAccount"
+            />
           </div>
           <p v-if="deleteError" class="account-page__modal-error">
             {{ deleteError }}
           </p>
           <div class="account-page__modal-actions">
-            <button type="button" class="ds-btn-secondary ds-btn--sm" :disabled="deleteLoading"
-              @click="closeDeleteModal">
+            <button
+              type="button"
+              class="ds-btn-secondary ds-btn--sm"
+              :disabled="deleteLoading"
+              @click="closeDeleteModal"
+            >
               {{ t('account.deleteAccountCancel') }}
             </button>
-            <button type="button"
+            <button
+              type="button"
               class="account-page__modal-confirm"
-              :disabled="deleteLoading" @click="confirmDeleteAccount">
-              {{ deleteLoading ? t('account.deleteAccountDeleting') : t('account.deleteAccountConfirm') }}
+              :disabled="deleteLoading"
+              @click="confirmDeleteAccount"
+            >
+              {{
+                deleteLoading
+                  ? t('account.deleteAccountDeleting')
+                  : t('account.deleteAccountConfirm')
+              }}
             </button>
           </div>
         </div>

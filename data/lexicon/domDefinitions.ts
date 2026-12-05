@@ -82,13 +82,11 @@ export const DOM_LEXICON_DEFINITIONS: readonly DomLexiconEntry[] = [
   },
   {
     word: 'nume',
-    definition:
-      'Numele proprii la obiect direct cer aproape mereu „pe”: „îl cunosc pe Maria”.',
+    definition: 'Numele proprii la obiect direct cer aproape mereu „pe”: „îl cunosc pe Maria”.',
   },
   {
     word: 'propriu',
-    definition:
-      'Împreună cu „nume” — nume propriu; la obiect direct apare după „pe” (marcaj DOM).',
+    definition: 'Împreună cu „nume” — nume propriu; la obiect direct apare după „pe” (marcaj DOM).',
   },
   {
     word: 'animat',
@@ -147,53 +145,43 @@ export const DOM_LEXICON_DEFINITIONS: readonly DomLexiconEntry[] = [
   },
   {
     word: 'prieten',
-    definition:
-      'Substantiv animat; „pe prietenul meu” la obiect direct personalizat.',
+    definition: 'Substantiv animat; „pe prietenul meu” la obiect direct personalizat.',
   },
   {
     word: 'vecin',
-    definition:
-      'Persoană individuată la obiect direct: „îl salut pe vecin”.',
+    definition: 'Persoană individuată la obiect direct: „îl salut pe vecin”.',
   },
   {
     word: 'soră',
-    definition:
-      'Rudenime; ca persoană concretă la obiect: construcții cu „pe” (DOM).',
+    definition: 'Rudenime; ca persoană concretă la obiect: construcții cu „pe” (DOM).',
   },
   {
     word: 'frate',
-    definition:
-      'Rudenime; la obiect personalizat folosește tiparul cu „pe”.',
+    definition: 'Rudenime; la obiect personalizat folosește tiparul cu „pe”.',
   },
   {
     word: 'bunic',
-    definition:
-      'Substantiv animat — candidat tipic pentru „pe” la obiectul direct individualizat.',
+    definition: 'Substantiv animat — candidat tipic pentru „pe” la obiectul direct individualizat.',
   },
   {
     word: 'bunică',
-    definition:
-      'Substantiv animat — același tipar DOM ca pentru celelalte rude denumite.',
+    definition: 'Substantiv animat — același tipar DOM ca pentru celelalte rude denumite.',
   },
   {
     word: 'elev',
-    definition:
-      'Substantiv animat („pe elevul X” când referința e specifică).',
+    definition: 'Substantiv animat („pe elevul X” când referința e specifică).',
   },
   {
     word: 'student',
-    definition:
-      'Substantiv animat; „pe studentul…” cu referință determinată.',
+    definition: 'Substantiv animat; „pe studentul…” cu referință determinată.',
   },
   {
     word: 'profesor',
-    definition:
-      'Substantiv animat; „îl caut pe profesor” — exemplu frevent de DOM.',
+    definition: 'Substantiv animat; „îl caut pe profesor” — exemplu frevent de DOM.',
   },
   {
     word: 'medic',
-    definition:
-      'Substantiv animat; „pe doctor/medic” la obiect personalizat.',
+    definition: 'Substantiv animat; „pe doctor/medic” la obiect personalizat.',
   },
   {
     word: 'doctor',
@@ -202,8 +190,7 @@ export const DOM_LEXICON_DEFINITIONS: readonly DomLexiconEntry[] = [
   },
   {
     word: 'director',
-    definition:
-      'Substantiv animat — „îl aștept pe director”.',
+    definition: 'Substantiv animat — „îl aștept pe director”.',
   },
   {
     word: 'sef',
@@ -227,13 +214,11 @@ export const DOM_LEXICON_DEFINITIONS: readonly DomLexiconEntry[] = [
   },
   {
     word: 'pisică',
-    definition:
-      'Animal domestic; animat individuat → tipar cu „pe”.',
+    definition: 'Animal domestic; animat individuat → tipar cu „pe”.',
   },
   {
     word: 'cal',
-    definition:
-      'Animal; ca individ denumit sau indicat clar poate fi marcat cu „pe” la obiect.',
+    definition: 'Animal; ca individ denumit sau indicat clar poate fi marcat cu „pe” la obiect.',
   },
   {
     word: 'pasare',

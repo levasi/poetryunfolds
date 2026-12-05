@@ -96,7 +96,9 @@ const filteredProjects = computed(() => {
 })
 
 const unfiledProjects = computed(() =>
-  filteredProjects.value.filter((p) => !p.folderId || !folderList.value.some((f) => f.id === p.folderId)),
+  filteredProjects.value.filter(
+    (p) => !p.folderId || !folderList.value.some((f) => f.id === p.folderId),
+  ),
 )
 
 const folderSections = computed(() => {
@@ -121,9 +123,7 @@ const triggerMeta = computed(() => {
 
 const hasAnyProjects = computed(() => projectList.value.length > 0)
 const hasAnyFolders = computed(() => folderList.value.length > 0)
-const listIsEmpty = computed(
-  () => !unfiledProjects.value.length && !folderSections.value.length,
-)
+const listIsEmpty = computed(() => !unfiledProjects.value.length && !folderSections.value.length)
 
 function isActiveProject(p: { id: string }) {
   const cid = projectStore.currentProjectId
@@ -346,9 +346,9 @@ function onFolderDragLeave(folderId: string | null, e: DragEvent) {
 async function onFolderDrop(folderId: string | null, e: DragEvent) {
   e.preventDefault()
   const id =
-    e.dataTransfer?.getData('application/x-poetry-unfolds-project')
-    || e.dataTransfer?.getData('text/plain')
-    || draggingProjectId.value
+    e.dataTransfer?.getData('application/x-poetry-unfolds-project') ||
+    e.dataTransfer?.getData('text/plain') ||
+    draggingProjectId.value
   draggingProjectId.value = null
   dropTargetKey.value = null
   dropInsert.value = null
@@ -387,11 +387,10 @@ async function onProjectItemDrop(target: WriteProject, e: DragEvent) {
   e.preventDefault()
   e.stopPropagation()
   const id =
-    e.dataTransfer?.getData('application/x-poetry-unfolds-project')
-    || e.dataTransfer?.getData('text/plain')
-    || draggingProjectId.value
-  const place =
-    dropInsert.value?.id === target.id ? dropInsert.value.place : 'after'
+    e.dataTransfer?.getData('application/x-poetry-unfolds-project') ||
+    e.dataTransfer?.getData('text/plain') ||
+    draggingProjectId.value
+  const place = dropInsert.value?.id === target.id ? dropInsert.value.place : 'after'
   draggingProjectId.value = null
   dropTargetKey.value = null
   dropInsert.value = null
@@ -480,8 +479,13 @@ onUnmounted(() => {
   <div class="write-tools" aria-label="Instrumente">
     <div class="write-tools__row">
       <div ref="rootRef" class="write-tools__project">
-        <button type="button" class="write-tools__trigger" :aria-expanded="dropdownOpen" aria-haspopup="listbox"
-          @click.stop="toggleDropdown">
+        <button
+          type="button"
+          class="write-tools__trigger"
+          :aria-expanded="dropdownOpen"
+          aria-haspopup="listbox"
+          @click.stop="toggleDropdown"
+        >
           <span class="write-tools__trigger-icon-wrap" aria-hidden="true">
             <Icon :icon="icons.folder" class="write-tools__icon" />
           </span>
@@ -499,7 +503,11 @@ onUnmounted(() => {
                 {{ t('write.newProject') }}
               </button>
               <button type="button" class="write-tools__new-folder-btn" @click="openNewFolderModal">
-                <Icon :icon="icons.folder" class="write-tools__new-folder-icon" aria-hidden="true" />
+                <Icon
+                  :icon="icons.folder"
+                  class="write-tools__new-folder-icon"
+                  aria-hidden="true"
+                />
                 {{ t('write.newFolder') }}
               </button>
             </div>
@@ -511,8 +519,14 @@ onUnmounted(() => {
                   <Icon :icon="icons.magnifyingGlass" class="write-tools__icon" />
                 </span>
                 <label class="sr-only">{{ t('write.searchProjects') }}</label>
-                <input v-model="projectSearch" type="search" :placeholder="t('write.filterByName')" autocomplete="off"
-                  class="write-tools__search-input" @keydown.escape="dropdownOpen = false" />
+                <input
+                  v-model="projectSearch"
+                  type="search"
+                  :placeholder="t('write.filterByName')"
+                  autocomplete="off"
+                  class="write-tools__search-input"
+                  @keydown.escape="dropdownOpen = false"
+                />
               </div>
             </div>
 
@@ -537,12 +551,20 @@ onUnmounted(() => {
                       @click="projectStore.toggleFolderCollapsed(section.folder.id)"
                     >
                       <Icon
-                        :icon="projectStore.isFolderCollapsed(section.folder.id) ? icons.chevronRight : icons.chevronDown"
+                        :icon="
+                          projectStore.isFolderCollapsed(section.folder.id)
+                            ? icons.chevronRight
+                            : icons.chevronDown
+                        "
                         class="write-tools__folder-chevron"
                         aria-hidden="true"
                       />
                       <Icon
-                        :icon="projectStore.isFolderCollapsed(section.folder.id) ? icons.folder : icons.folderOpen"
+                        :icon="
+                          projectStore.isFolderCollapsed(section.folder.id)
+                            ? icons.folder
+                            : icons.folderOpen
+                        "
                         class="write-tools__folder-icon"
                         aria-hidden="true"
                       />
@@ -573,14 +595,20 @@ onUnmounted(() => {
                     v-if="!projectStore.isFolderCollapsed(section.folder.id)"
                     class="write-tools__folder-list"
                   >
-                    <li v-for="p in section.projects" :key="p.id" class="write-tools__item write-tools__item--nested">
+                    <li
+                      v-for="p in section.projects"
+                      :key="p.id"
+                      class="write-tools__item write-tools__item--nested"
+                    >
                       <div
                         class="write-tools__item-row"
                         :class="{
                           'write-tools__item-row--active': isActiveProject(p),
                           'write-tools__item-row--dragging': draggingProjectId === p.id,
-                          'write-tools__item-row--drop-before': dropInsert?.id === p.id && dropInsert.place === 'before',
-                          'write-tools__item-row--drop-after': dropInsert?.id === p.id && dropInsert.place === 'after',
+                          'write-tools__item-row--drop-before':
+                            dropInsert?.id === p.id && dropInsert.place === 'before',
+                          'write-tools__item-row--drop-after':
+                            dropInsert?.id === p.id && dropInsert.place === 'after',
                         }"
                         draggable="true"
                         @dragstart="onProjectDragStart(p, $event)"
@@ -589,10 +617,19 @@ onUnmounted(() => {
                         @dragleave="onProjectItemDragLeave(p, $event)"
                         @drop="onProjectItemDrop(p, $event)"
                       >
-                        <button type="button" class="write-tools__item-btn"
-                          :class="{ 'write-tools__item-btn--active': isActiveProject(p) }" role="option"
-                          :aria-selected="isActiveProject(p)" @click="selectProject(p.id)">
-                          <span v-if="isActiveProject(p)" class="write-tools__item-check" aria-hidden="true">
+                        <button
+                          type="button"
+                          class="write-tools__item-btn"
+                          :class="{ 'write-tools__item-btn--active': isActiveProject(p) }"
+                          role="option"
+                          :aria-selected="isActiveProject(p)"
+                          @click="selectProject(p.id)"
+                        >
+                          <span
+                            v-if="isActiveProject(p)"
+                            class="write-tools__item-check"
+                            aria-hidden="true"
+                          >
                             <Icon :icon="icons.check" class="write-tools__icon" />
                           </span>
                           <span v-else class="write-tools__item-check-empty" aria-hidden="true" />
@@ -607,15 +644,32 @@ onUnmounted(() => {
                             :aria-expanded="moveMenuProjectId === p.id"
                             @click="toggleMoveMenu(p.id, $event)"
                           >
-                            <Icon :icon="icons.folder" class="write-tools__icon" aria-hidden="true" />
+                            <Icon
+                              :icon="icons.folder"
+                              class="write-tools__icon"
+                              aria-hidden="true"
+                            />
                           </button>
-                          <button type="button" class="write-tools__item-delete" title="Șterge proiectul"
-                            aria-label="Șterge proiectul" @click="requestDeleteProject(p, $event)">
-                            <Icon :icon="icons.trash" class="write-tools__icon" aria-hidden="true" />
+                          <button
+                            type="button"
+                            class="write-tools__item-delete"
+                            title="Șterge proiectul"
+                            aria-label="Șterge proiectul"
+                            @click="requestDeleteProject(p, $event)"
+                          >
+                            <Icon
+                              :icon="icons.trash"
+                              class="write-tools__icon"
+                              aria-hidden="true"
+                            />
                           </button>
                         </div>
                       </div>
-                      <div v-if="moveMenuProjectId === p.id" class="write-tools__move-menu" @click.stop>
+                      <div
+                        v-if="moveMenuProjectId === p.id"
+                        class="write-tools__move-menu"
+                        @click.stop
+                      >
                         <button
                           type="button"
                           class="write-tools__move-option"
@@ -636,9 +690,7 @@ onUnmounted(() => {
                         </button>
                       </div>
                     </li>
-                    <li v-if="!section.projects.length" class="write-tools__folder-empty">
-                      —
-                    </li>
+                    <li v-if="!section.projects.length" class="write-tools__folder-empty">—</li>
                   </ul>
                 </li>
               </template>
@@ -660,8 +712,10 @@ onUnmounted(() => {
                   :class="{
                     'write-tools__item-row--active': isActiveProject(p),
                     'write-tools__item-row--dragging': draggingProjectId === p.id,
-                    'write-tools__item-row--drop-before': dropInsert?.id === p.id && dropInsert.place === 'before',
-                    'write-tools__item-row--drop-after': dropInsert?.id === p.id && dropInsert.place === 'after',
+                    'write-tools__item-row--drop-before':
+                      dropInsert?.id === p.id && dropInsert.place === 'before',
+                    'write-tools__item-row--drop-after':
+                      dropInsert?.id === p.id && dropInsert.place === 'after',
                   }"
                   draggable="true"
                   @dragstart="onProjectDragStart(p, $event)"
@@ -670,10 +724,19 @@ onUnmounted(() => {
                   @dragleave="onProjectItemDragLeave(p, $event)"
                   @drop="onProjectItemDrop(p, $event)"
                 >
-                  <button type="button" class="write-tools__item-btn"
-                    :class="{ 'write-tools__item-btn--active': isActiveProject(p) }" role="option"
-                    :aria-selected="isActiveProject(p)" @click="selectProject(p.id)">
-                    <span v-if="isActiveProject(p)" class="write-tools__item-check" aria-hidden="true">
+                  <button
+                    type="button"
+                    class="write-tools__item-btn"
+                    :class="{ 'write-tools__item-btn--active': isActiveProject(p) }"
+                    role="option"
+                    :aria-selected="isActiveProject(p)"
+                    @click="selectProject(p.id)"
+                  >
+                    <span
+                      v-if="isActiveProject(p)"
+                      class="write-tools__item-check"
+                      aria-hidden="true"
+                    >
                       <Icon :icon="icons.check" class="write-tools__icon" />
                     </span>
                     <span v-else class="write-tools__item-check-empty" aria-hidden="true" />
@@ -691,8 +754,13 @@ onUnmounted(() => {
                     >
                       <Icon :icon="icons.folder" class="write-tools__icon" aria-hidden="true" />
                     </button>
-                    <button type="button" class="write-tools__item-delete" title="Șterge proiectul"
-                      aria-label="Șterge proiectul" @click="requestDeleteProject(p, $event)">
+                    <button
+                      type="button"
+                      class="write-tools__item-delete"
+                      title="Șterge proiectul"
+                      aria-label="Șterge proiectul"
+                      @click="requestDeleteProject(p, $event)"
+                    >
                       <Icon :icon="icons.trash" class="write-tools__icon" aria-hidden="true" />
                     </button>
                   </div>
@@ -722,7 +790,9 @@ onUnmounted(() => {
               <li v-if="listIsEmpty" class="write-tools__empty">
                 <template v-if="!hasAnyProjects && !hasAnyFolders">
                   <p class="write-tools__empty-title">Niciun proiect încă</p>
-                  <p class="write-tools__empty-hint">Salvează ciorna, creează un proiect sau un dosar.</p>
+                  <p class="write-tools__empty-hint">
+                    Salvează ciorna, creează un proiect sau un dosar.
+                  </p>
                 </template>
                 <template v-else>
                   <p class="write-tools__empty-title">Niciun rezultat</p>
@@ -746,7 +816,11 @@ onUnmounted(() => {
             :aria-label="t('write.cardFontAria')"
             @click="toggleFontMenu"
           >
-            <Icon icon="heroicons:cog-6-tooth" class="write-tools__autosave-bulb-icon" aria-hidden="true" />
+            <Icon
+              icon="heroicons:cog-6-tooth"
+              class="write-tools__autosave-bulb-icon"
+              aria-hidden="true"
+            />
           </button>
           <div
             v-show="fontMenuOpen"
@@ -835,7 +909,8 @@ onUnmounted(() => {
             type="button"
             class="ds-btn-secondary write-tools__btn"
             :class="{
-              'write-tools__btn--save-idle': showSaveIdleTip || (props.autosaveEnabled && !props.saveLoading),
+              'write-tools__btn--save-idle':
+                showSaveIdleTip || (props.autosaveEnabled && !props.saveLoading),
               'write-tools__btn--save-autosave': props.autosaveEnabled,
             }"
             :disabled="saveButtonDisabled"
@@ -848,20 +923,10 @@ onUnmounted(() => {
               class="ph-spinner write-tools__spinner"
               aria-hidden="true"
             />
-            <Icon
-              v-else
-              icon="ph:floppy-disk"
-              class="write-tools__icon"
-              aria-hidden="true"
-            />
+            <Icon v-else icon="ph:floppy-disk" class="write-tools__icon" aria-hidden="true" />
             {{ t('write.saveBtn') }}
           </button>
-          <span
-            v-if="showSaveTip"
-            id="write-save-tip"
-            class="write-tools__save-tip"
-            role="tooltip"
-          >
+          <span v-if="showSaveTip" id="write-save-tip" class="write-tools__save-tip" role="tooltip">
             {{ saveTipText }}
           </span>
         </div>
@@ -882,11 +947,7 @@ onUnmounted(() => {
               aria-hidden="true"
             />
           </button>
-          <span
-            id="write-autosave-tip"
-            class="write-tools__autosave-tip"
-            role="tooltip"
-          >
+          <span id="write-autosave-tip" class="write-tools__autosave-tip" role="tooltip">
             {{ t('write.autosaveToggle') }}
           </span>
         </div>
@@ -900,14 +961,23 @@ onUnmounted(() => {
   </div>
 
   <Teleport to="body">
-    <div v-if="deleteModalOpen && deleteTarget" class="write-tools__modal write-tools__modal--alert">
+    <div
+      v-if="deleteModalOpen && deleteTarget"
+      class="write-tools__modal write-tools__modal--alert"
+    >
       <div class="write-tools__modal-backdrop" aria-hidden="true" @click="closeDeleteModal" />
-      <div role="alertdialog" aria-modal="true" aria-labelledby="delete-project-title"
-        aria-describedby="delete-project-desc" class="write-tools__modal-panel" @click.stop>
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="delete-project-title"
+        aria-describedby="delete-project-desc"
+        class="write-tools__modal-panel"
+        @click.stop
+      >
         <h2 id="delete-project-title" class="write-tools__modal-title">Ștergi proiectul?</h2>
         <p id="delete-project-desc" class="write-tools__modal-desc">
-          Proiectul <span class="write-tools__modal-strong">„{{ deleteTarget.name }}”</span> va fi șters definitiv
-          (versuri și cuvinte salvate pentru acest proiect).
+          Proiectul <span class="write-tools__modal-strong">„{{ deleteTarget.name }}”</span> va fi
+          șters definitiv (versuri și cuvinte salvate pentru acest proiect).
         </p>
         <div class="write-tools__modal-actions">
           <button type="button" class="write-tools__modal-cancel" @click="closeDeleteModal">
@@ -920,11 +990,22 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <div v-if="deleteFolderModalOpen && deleteFolderTarget" class="write-tools__modal write-tools__modal--alert">
+    <div
+      v-if="deleteFolderModalOpen && deleteFolderTarget"
+      class="write-tools__modal write-tools__modal--alert"
+    >
       <div class="write-tools__modal-backdrop" aria-hidden="true" @click="closeDeleteFolderModal" />
-      <div role="alertdialog" aria-modal="true" aria-labelledby="delete-folder-title"
-        aria-describedby="delete-folder-desc" class="write-tools__modal-panel" @click.stop>
-        <h2 id="delete-folder-title" class="write-tools__modal-title">{{ t('write.deleteFolderTitle') }}</h2>
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="delete-folder-title"
+        aria-describedby="delete-folder-desc"
+        class="write-tools__modal-panel"
+        @click.stop
+      >
+        <h2 id="delete-folder-title" class="write-tools__modal-title">
+          {{ t('write.deleteFolderTitle') }}
+        </h2>
         <p id="delete-folder-desc" class="write-tools__modal-desc">
           {{ t('write.deleteFolderDesc', { name: deleteFolderTarget.name }) }}
         </p>
@@ -941,14 +1022,28 @@ onUnmounted(() => {
 
     <div v-if="newProjectModalOpen" class="write-tools__modal">
       <div class="write-tools__modal-backdrop" aria-hidden="true" @click="closeNewProjectModal" />
-      <div role="dialog" aria-modal="true" aria-labelledby="new-project-title" class="write-tools__modal-panel"
-        @click.stop>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="new-project-title"
+        class="write-tools__modal-panel"
+        @click.stop
+      >
         <h2 id="new-project-title" class="write-tools__modal-title">{{ t('write.newProject') }}</h2>
-        <p class="write-tools__modal-desc">Alege un nume pentru proiect. Îl poți schimba oricând din meniu.</p>
+        <p class="write-tools__modal-desc">
+          Alege un nume pentru proiect. Îl poți schimba oricând din meniu.
+        </p>
         <label for="new-project-name" class="write-tools__modal-label">Nume</label>
-        <input id="new-project-name" ref="newProjectInputRef" v-model="newProjectNameDraft" type="text"
-          class="write-tools__modal-input" placeholder="ex. Versuri aprilie" autocomplete="off"
-          @keydown.enter.prevent="canSubmitNewProject && confirmNewProject()" />
+        <input
+          id="new-project-name"
+          ref="newProjectInputRef"
+          v-model="newProjectNameDraft"
+          type="text"
+          class="write-tools__modal-input"
+          placeholder="ex. Versuri aprilie"
+          autocomplete="off"
+          @keydown.enter.prevent="canSubmitNewProject && confirmNewProject()"
+        />
         <label v-if="folderList.length" for="new-project-folder" class="write-tools__modal-label">
           {{ t('write.moveToFolder') }}
         </label>
@@ -965,7 +1060,12 @@ onUnmounted(() => {
           <button type="button" class="write-tools__modal-cancel" @click="closeNewProjectModal">
             Anulează
           </button>
-          <button type="button" class="ds-btn-primary" :disabled="!canSubmitNewProject" @click="confirmNewProject">
+          <button
+            type="button"
+            class="ds-btn-primary"
+            :disabled="!canSubmitNewProject"
+            @click="confirmNewProject"
+          >
             Adaugă proiectul
           </button>
         </div>
@@ -974,18 +1074,37 @@ onUnmounted(() => {
 
     <div v-if="newFolderModalOpen" class="write-tools__modal">
       <div class="write-tools__modal-backdrop" aria-hidden="true" @click="closeNewFolderModal" />
-      <div role="dialog" aria-modal="true" aria-labelledby="new-folder-title" class="write-tools__modal-panel"
-        @click.stop>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="new-folder-title"
+        class="write-tools__modal-panel"
+        @click.stop
+      >
         <h2 id="new-folder-title" class="write-tools__modal-title">{{ t('write.newFolder') }}</h2>
-        <label for="new-folder-name" class="write-tools__modal-label">{{ t('write.folderName') }}</label>
-        <input id="new-folder-name" ref="newFolderInputRef" v-model="newFolderNameDraft" type="text"
-          class="write-tools__modal-input" :placeholder="t('write.folderNamePlaceholder')" autocomplete="off"
-          @keydown.enter.prevent="canSubmitNewFolder && confirmNewFolder()" />
+        <label for="new-folder-name" class="write-tools__modal-label">{{
+          t('write.folderName')
+        }}</label>
+        <input
+          id="new-folder-name"
+          ref="newFolderInputRef"
+          v-model="newFolderNameDraft"
+          type="text"
+          class="write-tools__modal-input"
+          :placeholder="t('write.folderNamePlaceholder')"
+          autocomplete="off"
+          @keydown.enter.prevent="canSubmitNewFolder && confirmNewFolder()"
+        />
         <div class="write-tools__modal-actions">
           <button type="button" class="write-tools__modal-cancel" @click="closeNewFolderModal">
             Anulează
           </button>
-          <button type="button" class="ds-btn-primary" :disabled="!canSubmitNewFolder" @click="confirmNewFolder">
+          <button
+            type="button"
+            class="ds-btn-primary"
+            :disabled="!canSubmitNewFolder"
+            @click="confirmNewFolder"
+          >
             {{ t('write.addFolder') }}
           </button>
         </div>

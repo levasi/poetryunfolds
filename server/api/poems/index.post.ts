@@ -3,22 +3,25 @@ import { z } from 'zod'
 import { prisma } from '~/server/utils/prisma'
 import { requireAuthorCatalogEditor } from '~/server/utils/auth'
 import { slugify, uniqueSlug, estimateReadingTime, extractExcerpt } from '~/server/utils/slug'
-import { invalidateAuthorDetailCaches, invalidateCatalogListCaches } from '~/server/utils/invalidatePublicCache'
+import {
+  invalidateAuthorDetailCaches,
+  invalidateCatalogListCaches,
+} from '~/server/utils/invalidatePublicCache'
 
 const schema = z.object({
-  title:    z.string().min(1).max(500),
-  content:  z.string().min(1),
+  title: z.string().min(1).max(500),
+  content: z.string().min(1),
   authorId: z.string().min(1),
   language: z.string().default('en'),
-  source:   z.string().default('classic'),
+  source: z.string().default('classic'),
   sourceUrl: z.string().url().optional().or(z.literal('')),
   featured: z.boolean().default(false),
-  tagIds:   z.array(z.string()).default([]),
+  tagIds: z.array(z.string()).default([]),
 })
 
 export default defineEventHandler(async (event) => {
   const actor = await requireAuthorCatalogEditor(event)
-  const body   = await readBody(event)
+  const body = await readBody(event)
   const parsed = schema.safeParse(body)
 
   if (!parsed.success) {
@@ -33,7 +36,11 @@ export default defineEventHandler(async (event) => {
 
   const titleTrimmed = data.title.trim()
   if (!titleTrimmed) {
-    throw createError({ statusCode: 400, statusMessage: 'Validation error', data: { title: ['Title cannot be empty'] } })
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Validation error',
+      data: { title: ['Title cannot be empty'] },
+    })
   }
 
   const dup = await prisma.poem.findFirst({
@@ -88,7 +95,7 @@ export default defineEventHandler(async (event) => {
       },
     },
     include: {
-      author:   { select: { id: true, name: true, slug: true, imageUrl: true } },
+      author: { select: { id: true, name: true, slug: true, imageUrl: true } },
       poemTags: { include: { tag: true } },
     },
   })

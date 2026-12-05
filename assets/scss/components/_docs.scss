@@ -143,7 +143,9 @@
     background-color: ph-rgb(surface-raised);
     padding: $p-4;
     box-shadow: var(--shadow-ds-card);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
 
     &:hover {
       border-color: ph-rgb(edge);
@@ -313,7 +315,10 @@
   padding: $p-2 $p-3 $p-2 $p-4;
   font-size: 0.875rem;
   color: ph-rgb(content-muted);
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     border-left-color: ph-rgb(edge-subtle);

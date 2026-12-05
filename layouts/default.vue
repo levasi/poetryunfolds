@@ -18,10 +18,7 @@ const mainPadClass = computed(() => {
   <div class="page-shell" :class="{ 'page-shell--static-nav': isWritePage }">
     <FavoritesFlash />
     <AppNav />
-    <main
-      class="page-shell__main"
-      :class="mainPadClass"
-    >
+    <main class="page-shell__main" :class="mainPadClass">
       <div :class="PAGE_SHELL_INSET_CLASS">
         <slot />
       </div>

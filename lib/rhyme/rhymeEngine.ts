@@ -54,7 +54,7 @@ function classifyRhyme(
   targetLast: string,
   candKey: string,
   candLast: string,
-  filters: RhymeFilters
+  filters: RhymeFilters,
 ): { kind: RhymeKind; score: number } | null {
   const ek = foldDiacritics(targetKey)
   const ck = foldDiacritics(candKey)
@@ -106,7 +106,7 @@ function classifyRhyme(
 export function getRhymes(
   rawWord: string,
   corpus: WordRecord[],
-  filters: RhymeFilters
+  filters: RhymeFilters,
 ): RhymeMatch[] {
   const needle = normalizeWord(rawWord)
   if (!needle) return []

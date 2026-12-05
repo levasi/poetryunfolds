@@ -134,17 +134,23 @@
 
   &--md {
     display: none;
-    @media (min-width: $bp-md) { display: table-cell; }
+    @media (min-width: $bp-md) {
+      display: table-cell;
+    }
   }
 
   &--sm {
     display: none;
-    @media (min-width: 640px) { display: table-cell; }
+    @media (min-width: 640px) {
+      display: table-cell;
+    }
   }
 
   &--lg {
     display: none;
-    @media (min-width: $bp-lg) { display: table-cell; }
+    @media (min-width: $bp-lg) {
+      display: table-cell;
+    }
   }
 }
 
@@ -185,17 +191,23 @@
 
   &--md {
     display: none;
-    @media (min-width: $bp-md) { display: table-cell; }
+    @media (min-width: $bp-md) {
+      display: table-cell;
+    }
   }
 
   &--sm {
     display: none;
-    @media (min-width: 640px) { display: table-cell; }
+    @media (min-width: 640px) {
+      display: table-cell;
+    }
   }
 
   &--lg {
     display: none;
-    @media (min-width: $bp-lg) { display: table-cell; }
+    @media (min-width: $bp-lg) {
+      display: table-cell;
+    }
   }
 }
 
@@ -545,8 +557,12 @@
   font-weight: 500;
   color: #fff;
 
-  &:hover { background-color: rgb(4 120 87); }
-  &:disabled { opacity: 0.5; }
+  &:hover {
+    background-color: rgb(4 120 87);
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
 }
 
 .admin-page__btn-blue {
@@ -557,8 +573,12 @@
   font-weight: 500;
   color: #fff;
 
-  &:hover { background-color: rgb(29 78 216); }
-  &:disabled { opacity: 0.5; }
+  &:hover {
+    background-color: rgb(29 78 216);
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
 }
 
 .admin-page__btn-violet {
@@ -569,8 +589,12 @@
   font-weight: 500;
   color: #fff;
 
-  &:hover { background-color: rgb(109 40 217); }
-  &:disabled { opacity: 0.5; }
+  &:hover {
+    background-color: rgb(109 40 217);
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
 }
 
 .admin-page__result-box {
@@ -622,7 +646,9 @@
   border: 1px solid ph-rgb(edge-subtle);
   padding: $ph-space-1-5 $p-4;
   font-size: 0.875rem;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 
   &--active {
     border-color: ph-rgb(brand);
@@ -653,7 +679,9 @@
   font-variant-numeric: tabular-nums;
   color: ph-rgb(content-muted);
 
-  &--wide { width: 3rem; }
+  &--wide {
+    width: 3rem;
+  }
 }
 
 .admin-page__select {
@@ -867,7 +895,6 @@
   color: ph-rgb(content-secondary);
 }
 
-
 .admin-page__font-select {
   display: block;
   margin-bottom: $m-6;
@@ -885,7 +912,10 @@
   border: 1px solid ph-rgb(edge-subtle);
   padding: $ph-space-0-5 $p-3;
   font-size: 0.75rem;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &--active {
     border-color: ph-rgb(brand);

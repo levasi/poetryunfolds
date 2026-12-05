@@ -21,8 +21,7 @@ const meta = {
     layout: 'fullscreen',
     docs: {
       description: {
-        component:
-          'Site header with desktop nav, mobile drawer, and auth-aware actions.',
+        component: 'Site header with desktop nav, mobile drawer, and auth-aware actions.',
       },
     },
   },

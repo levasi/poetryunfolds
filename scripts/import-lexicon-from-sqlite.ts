@@ -56,7 +56,10 @@ async function main() {
     }
     console.log(`WriteLexiconWord: inserate (noi, duplicate ignorate): ${insertedWords}`)
 
-    const cacheRows = sqlite.prepare(`SELECT * FROM CachedLookup`).all() as Record<string, unknown>[]
+    const cacheRows = sqlite.prepare(`SELECT * FROM CachedLookup`).all() as Record<
+      string,
+      unknown
+    >[]
     console.log(`SQLite CachedLookup: ${cacheRows.length} rânduri`)
 
     let insertedCache = 0

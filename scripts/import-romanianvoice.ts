@@ -298,7 +298,9 @@ async function main() {
   if (romanianOnly) {
     const before = queue.length
     queue = queue.filter((q) => q.lang === 'ro')
-    console.log(`   Romanian-only: ${queue.length} URLs (dropped ${before - queue.length} non-ro).\n`)
+    console.log(
+      `   Romanian-only: ${queue.length} URLs (dropped ${before - queue.length} non-ro).\n`,
+    )
   } else {
     console.log(`   Found ${queue.length} unique poem URLs.\n`)
   }

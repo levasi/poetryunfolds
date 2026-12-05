@@ -27,11 +27,7 @@ function onChange(e: Event) {
 </script>
 
 <template>
-  <select
-    class="ds-input carousel-font-select"
-    :value="props.modelValue"
-    @change="onChange"
-  >
+  <select class="ds-input carousel-font-select" :value="props.modelValue" @change="onChange">
     <option
       v-for="key in READER_FONT_OPTIONS_ORDER"
       :key="key"

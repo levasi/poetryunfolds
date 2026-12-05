@@ -87,8 +87,7 @@ export default defineEventHandler(async (event) => {
     wordSearchOptions.containsUseSyllables = containsUseSyllables
     wordSearchOptions.containsSyllablesOverride = containsSyllablesOverride ?? null
     const rawMatchAll = query.syllablesMatchAll?.toString().toLowerCase()
-    wordSearchOptions.containsSyllablesMatchAll =
-      rawMatchAll === '1' || rawMatchAll === 'true'
+    wordSearchOptions.containsSyllablesMatchAll = rawMatchAll === '1' || rawMatchAll === 'true'
   }
 
   try {
@@ -97,7 +96,13 @@ export default defineEventHandler(async (event) => {
       return { mode, query: terms, offset, limit, total: 0, hasMore: false, results: [] }
     }
 
-    const { results, total, hasMore } = searchLexiconPaged(mode, terms, offset, limit, wordSearchOptions)
+    const { results, total, hasMore } = searchLexiconPaged(
+      mode,
+      terms,
+      offset,
+      limit,
+      wordSearchOptions,
+    )
     return {
       mode,
       query: terms,

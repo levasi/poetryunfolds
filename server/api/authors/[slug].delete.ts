@@ -9,10 +9,12 @@ export default defineEventHandler(async (event) => {
   const existing = await prisma.author.findUnique({ where: { slug } })
   if (!existing) throw createError({ statusCode: 404, statusMessage: 'Author not found' })
 
-  const poemSlugs = await prisma.poem.findMany({
-    where: { authorId: existing.id },
-    select: { slug: true },
-  }).then((rows) => rows.map((r) => r.slug))
+  const poemSlugs = await prisma.poem
+    .findMany({
+      where: { authorId: existing.id },
+      select: { slug: true },
+    })
+    .then((rows) => rows.map((r) => r.slug))
 
   await prisma.author.delete({ where: { slug } })
   await invalidateCachesAfterAuthorDelete(slug, poemSlugs)

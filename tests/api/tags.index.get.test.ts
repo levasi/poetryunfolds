@@ -19,9 +19,7 @@ describe('GET /api/tags', () => {
 
   it('lists all tags when no category filter', async () => {
     const res = await callHandler<unknown[]>('../../server/api/tags/index.get', buildGetEvent())
-    expect(prisma.tag.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ where: {} }),
-    )
+    expect(prisma.tag.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: {} }))
     expect(res).toHaveLength(1)
   })
 

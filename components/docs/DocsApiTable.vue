@@ -23,11 +23,7 @@ const authLabel: Record<string, string> = {
 
 <template>
   <div class="docs-api-table">
-    <section
-      v-for="group in groups"
-      :id="group.id"
-      :key="group.id"
-    >
+    <section v-for="group in groups" :id="group.id" :key="group.id">
       <h2 class="docs-api-heading">{{ group.title }}</h2>
       <div class="docs-api-table__scroll">
         <table>
@@ -40,15 +36,9 @@ const authLabel: Record<string, string> = {
             </tr>
           </thead>
           <tbody>
-            <tr
-              v-for="route in group.routes"
-              :key="`${route.method}-${route.path}`"
-            >
+            <tr v-for="route in group.routes" :key="`${route.method}-${route.path}`">
               <td>
-                <span
-                  class="docs-api-table__method"
-                  :class="methodModifier[route.method]"
-                >
+                <span class="docs-api-table__method" :class="methodModifier[route.method]">
                   {{ route.method }}
                 </span>
               </td>

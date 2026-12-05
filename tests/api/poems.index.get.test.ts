@@ -54,8 +54,6 @@ describe('GET /api/poems', () => {
 
   it('caps limit at 50', async () => {
     await callHandler('../../server/api/poems/index.get', buildGetEvent({ limit: '999' }))
-    expect(prisma.poem.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ take: 50 }),
-    )
+    expect(prisma.poem.findMany).toHaveBeenCalledWith(expect.objectContaining({ take: 50 }))
   })
 })

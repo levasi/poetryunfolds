@@ -73,7 +73,8 @@ async function main() {
             rows.findIndex((r) => r.word === args.resumeFrom),
           )
 
-    const slice = args.limit > 0 ? rows.slice(startIdx, startIdx + args.limit) : rows.slice(startIdx)
+    const slice =
+      args.limit > 0 ? rows.slice(startIdx, startIdx + args.limit) : rows.slice(startIdx)
 
     console.log(
       `[wiktionary-rel] plan: rows=${rows.length}, start=${startIdx}, run=${slice.length}, dryRun=${args.dryRun}`,

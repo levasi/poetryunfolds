@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { getFetchErrorDataCode, getFetchErrorMessage, getFetchErrorStatus } from '~/utils/fetchApiError'
+import {
+  getFetchErrorDataCode,
+  getFetchErrorMessage,
+  getFetchErrorStatus,
+} from '~/utils/fetchApiError'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
@@ -7,28 +11,28 @@ const { t } = useI18n()
 const { labelForTag } = useTagLabel()
 useSeoMeta({ title: computed(() => t('seo.adminNewPoem')) })
 
-const router  = useRouter()
+const router = useRouter()
 const loading = ref(false)
-const error   = ref('')
+const error = ref('')
 
 const { data: authors } = await useFetch('/api/authors', { params: { limit: 200 } })
-const { data: tags }    = await useFetch('/api/tags')
+const { data: tags } = await useFetch('/api/tags')
 
 const form = reactive({
-  title:     '',
-  content:   '',
-  authorId:  '',
-  language:  'en',
-  source:    'classic',
+  title: '',
+  content: '',
+  authorId: '',
+  language: 'en',
+  source: 'classic',
   sourceUrl: '',
-  featured:  false,
-  tagIds:    [] as string[],
+  featured: false,
+  tagIds: [] as string[],
 })
 
 function toggleTag(id: string) {
   const i = form.tagIds.indexOf(id)
   if (i === -1) form.tagIds.push(id)
-  else           form.tagIds.splice(i, 1)
+  else form.tagIds.splice(i, 1)
 }
 
 async function submit() {
@@ -37,7 +41,7 @@ async function submit() {
     return
   }
   loading.value = true
-  error.value   = ''
+  error.value = ''
   try {
     const poem = await $fetch('/api/poems', { method: 'POST', body: form })
     router.push(`/admin/poems/${(poem as { slug: string }).slug}`)
@@ -58,7 +62,9 @@ async function submit() {
 <template>
   <div class="admin-page">
     <div class="admin-page__header admin-page__header--form">
-      <NuxtLink to="/admin/poems" class="admin-page__back">{{ t('admin.poemForm.backPoems') }}</NuxtLink>
+      <NuxtLink to="/admin/poems" class="admin-page__back">{{
+        t('admin.poemForm.backPoems')
+      }}</NuxtLink>
       <h1 class="admin-page__title">{{ t('admin.poemForm.newTitle') }}</h1>
     </div>
 
@@ -71,7 +77,13 @@ async function submit() {
       <!-- Title -->
       <div>
         <label class="admin-page__field-label">{{ t('admin.poemForm.titleRequired') }}</label>
-        <input v-model="form.title" type="text" required class="admin-input" :placeholder="t('admin.poemForm.placeholderTitle')" />
+        <input
+          v-model="form.title"
+          type="text"
+          required
+          class="admin-input"
+          :placeholder="t('admin.poemForm.placeholderTitle')"
+        />
       </div>
 
       <!-- Author -->
@@ -79,7 +91,11 @@ async function submit() {
         <label class="admin-page__field-label">{{ t('admin.poemForm.authorRequired') }}</label>
         <select v-model="form.authorId" required class="admin-input">
           <option value="">{{ t('admin.poemForm.selectAuthor') }}</option>
-          <option v-for="a in (authors as { data: { id: string; name: string }[] })?.data" :key="a.id" :value="a.id">
+          <option
+            v-for="a in (authors as { data: { id: string; name: string }[] })?.data"
+            :key="a.id"
+            :value="a.id"
+          >
             {{ a.name }}
           </option>
         </select>
@@ -123,7 +139,10 @@ async function submit() {
 
       <!-- Source URL -->
       <div>
-        <label class="admin-page__field-label">{{ t('admin.poemForm.sourceUrl') }} <span class="admin-page__optional">{{ t('admin.poemForm.optional') }}</span></label>
+        <label class="admin-page__field-label"
+          >{{ t('admin.poemForm.sourceUrl') }}
+          <span class="admin-page__optional">{{ t('admin.poemForm.optional') }}</span></label
+        >
         <input v-model="form.sourceUrl" type="url" class="admin-input" placeholder="https://…" />
       </div>
 
@@ -132,7 +151,12 @@ async function submit() {
         <label class="admin-page__field-label">{{ t('admin.poemForm.tags') }}</label>
         <div class="admin-page__tag-row">
           <button
-            v-for="tag in (tags as { id: string; name: string; color: string | null }[])"
+            v-for="tag in tags as {
+              id: string
+              name: string
+              slug: string
+              color: string | null
+            }[]"
             :key="tag.id"
             type="button"
             class="admin-page__tag-chip"
@@ -152,11 +176,7 @@ async function submit() {
 
       <!-- Submit -->
       <div class="admin-page__form-actions">
-        <button
-          type="submit"
-          :disabled="loading"
-          class="admin-page__btn-brand"
-        >
+        <button type="submit" :disabled="loading" class="admin-page__btn-brand">
           {{ loading ? t('admin.poemForm.saving') : t('admin.poemForm.create') }}
         </button>
         <NuxtLink to="/admin/poems" class="admin-page__btn-ghost">
@@ -166,5 +186,3 @@ async function submit() {
     </form>
   </div>
 </template>
-
-

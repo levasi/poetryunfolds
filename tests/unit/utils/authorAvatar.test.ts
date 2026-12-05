@@ -21,8 +21,6 @@ describe('authorAvatar', () => {
 
   it('falls back to dicebear for missing author or image', () => {
     expect(authorAvatarUrl(null)).toContain('seed=unknown')
-    expect(
-      authorAvatarUrl({ slug: 'test', name: 'Test', imageUrl: '  ' }),
-    ).toContain('seed=test')
+    expect(authorAvatarUrl({ slug: 'test', name: 'Test', imageUrl: '  ' })).toContain('seed=test')
   })
 })

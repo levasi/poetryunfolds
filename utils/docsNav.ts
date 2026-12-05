@@ -14,9 +14,7 @@ export const docsTabGroups: DocsTabGroup[] = [
   {
     id: 'start',
     label: 'Start',
-    items: [
-      { label: 'Overview', to: '/docs', description: 'Architecture and main flows' },
-    ],
+    items: [{ label: 'Overview', to: '/docs', description: 'Architecture and main flows' }],
   },
   {
     id: 'stack',
@@ -31,9 +29,7 @@ export const docsTabGroups: DocsTabGroup[] = [
   {
     id: 'api',
     label: 'API',
-    items: [
-      { label: 'API routes', to: '/docs/api', description: 'All Nitro endpoints' },
-    ],
+    items: [{ label: 'API routes', to: '/docs/api', description: 'All Nitro endpoints' }],
   },
   {
     id: 'features',

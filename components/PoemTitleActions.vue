@@ -39,11 +39,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div
-    v-if="showActions"
-    class="poem-title__actions"
-    :class="`poem-title__actions--${variant}`"
-  >
+  <div v-if="showActions" class="poem-title__actions" :class="`poem-title__actions--${variant}`">
     <button
       v-if="poemId"
       type="button"
@@ -65,16 +61,8 @@ onUnmounted(() => {
       :aria-label="copied ? t('viewer.linkCopied') : t('viewer.sharePoem')"
       @click.prevent="sharePoem"
     >
-      <Icon
-        icon="heroicons:share"
-        class="poem-title__action-icon"
-        aria-hidden="true"
-      />
+      <Icon icon="heroicons:share" class="poem-title__action-icon" aria-hidden="true" />
     </button>
-    <PoemCarouselIcon
-      v-if="showCarousel"
-      :slug="slug"
-      :size="instagramSize"
-    />
+    <PoemCarouselIcon v-if="showCarousel" :slug="slug" :size="instagramSize" />
   </div>
 </template>

@@ -7,31 +7,37 @@ const { t } = useI18n()
 const { labelForTag } = useTagLabel()
 useSeoMeta({ title: computed(() => t('seo.adminPoems')) })
 
-const page    = ref(1)
-const search  = ref('')
+const page = ref(1)
+const search = ref('')
 const deleting = ref<string | null>(null)
 
-const { data, refresh } = await useFetch<{ data: Poem[]; meta: { total: number; totalPages: number } }>('/api/poems', {
+const { data, refresh } = await useFetch<{
+  data: Poem[]
+  meta: { total: number; totalPages: number }
+}>('/api/poems', {
   params: computed(() => ({ page: page.value, limit: 20, search: search.value || undefined })),
 })
 
 let searchTimer: ReturnType<typeof setTimeout>
 watch(search, () => {
   clearTimeout(searchTimer)
-  searchTimer = setTimeout(() => { page.value = 1; refresh() }, 350)
+  searchTimer = setTimeout(() => {
+    page.value = 1
+    refresh()
+  }, 350)
 })
 
 watch(page, () => refresh())
 
-const poems      = computed(() => data.value?.data ?? [])
-const meta       = computed(() => data.value?.meta)
+const poems = computed(() => data.value?.data ?? [])
+const meta = computed(() => data.value?.meta)
 const totalPages = computed(() => meta.value?.totalPages ?? 1)
 
 async function deletePoem(slug: string) {
   if (!confirm(t('admin.poems.confirmDelete'))) return
   deleting.value = slug
   try {
-    await $fetch(`/api/poems/${slug}`, { method: 'DELETE' })
+    await $fetch(`/api/poems/${slug}`, { method: 'DELETE' } as never)
     refresh()
   } catch (err) {
     alert((err as Error).message)
@@ -42,7 +48,7 @@ async function deletePoem(slug: string) {
 </script>
 
 <template>
-<div class="admin-page">
+  <div class="admin-page">
     <div class="admin-page__header">
       <h1 class="admin-page__title">{{ t('admin.poems.title') }}</h1>
       <NuxtLink to="/admin/poems/new" class="ds-btn-primary">
@@ -68,7 +74,11 @@ async function deletePoem(slug: string) {
           <tr v-for="poem in poems" :key="poem.id">
             <td class="admin-page__td admin-page__td--truncate">
               <div class="admin-page__cell-row">
-                <span v-if="poem.featured" class="admin-page__featured-dot" :title="t('admin.poems.featuredTitle')" />
+                <span
+                  v-if="poem.featured"
+                  class="admin-page__featured-dot"
+                  :title="t('admin.poems.featuredTitle')"
+                />
                 <span>{{ poem.title }}</span>
               </div>
             </td>
@@ -90,9 +100,11 @@ async function deletePoem(slug: string) {
                   {{ t('admin.poems.edit') }}
                 </NuxtLink>
                 <NuxtLink
-                  :to="poem.author?.slug
-                    ? { path: `/authors/${poem.author.slug}`, query: { poem: poem.slug } }
-                    : `/poems/${poem.slug}`"
+                  :to="
+                    poem.author?.slug
+                      ? { path: `/authors/${poem.author.slug}`, query: { poem: poem.slug } }
+                      : `/poems/${poem.slug}`
+                  "
                   target="_blank"
                   class="admin-page__action"
                 >
@@ -118,7 +130,15 @@ async function deletePoem(slug: string) {
     </div>
 
     <div v-if="totalPages > 1" class="admin-page__pagination">
-      <PaginationNav :page="page" :total-pages="totalPages" @update:page="(p) => { page = p }" />
+      <PaginationNav
+        :page="page"
+        :total-pages="totalPages"
+        @update:page="
+          (p) => {
+            page = p
+          }
+        "
+      />
     </div>
   </div>
 </template>

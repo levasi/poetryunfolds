@@ -7,7 +7,9 @@ import { SITE_OWNER_EMAIL } from './roles'
 export const CAROUSEL_DEFAULTS_ADMIN_EMAIL = SITE_OWNER_EMAIL
 
 export function resolveCarouselDefaultsAdminEmail(fromRuntime?: string | null): string {
-  const s = String(fromRuntime ?? '').trim().toLowerCase()
+  const s = String(fromRuntime ?? '')
+    .trim()
+    .toLowerCase()
   return s || CAROUSEL_DEFAULTS_ADMIN_EMAIL
 }
 

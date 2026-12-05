@@ -59,7 +59,7 @@ export const READER_FONT_STACKS: Record<ReaderFontKey, string> = {
   crimson: "'Crimson Pro', Georgia, serif",
   'noto-serif': "'Noto Serif', Georgia, serif",
   'eb-garamond': "'EB Garamond', 'Times New Roman', serif",
-  verdana: "Verdana, Geneva, sans-serif",
+  verdana: 'Verdana, Geneva, sans-serif',
   roboto: "'Roboto', system-ui, sans-serif",
   helvetica: "Helvetica, 'Helvetica Neue', Arial, ui-sans-serif, sans-serif",
   bookerly: "'Literata', 'Merriweather', Georgia, serif",
@@ -109,7 +109,8 @@ function prefsFromUser(u: AuthUser | null): {
   if (!isFontKey(u.poemFontFamily)) return null
   const raw = typeof u.poemFontSize === 'number' ? u.poemFontSize : 16
   const lhRaw = typeof u.poemLineHeight === 'number' ? u.poemLineHeight : READER_LINE_HEIGHT_DEFAULT
-  const lsRaw = typeof u.poemLetterSpacing === 'number' ? u.poemLetterSpacing : READER_LETTER_SPACING_DEFAULT
+  const lsRaw =
+    typeof u.poemLetterSpacing === 'number' ? u.poemLetterSpacing : READER_LETTER_SPACING_DEFAULT
   return {
     font: u.poemFontFamily,
     size: Math.min(48, Math.max(16, raw)),
@@ -144,7 +145,10 @@ export function useReaderPreferences() {
   const fontKey = useState<ReaderFontKey>('reader-pref-font', () => 'typewriter')
   const fontSizePx = useState<number>('reader-pref-size', () => 16)
   const lineHeight = useState<number>('reader-pref-line-height', () => READER_LINE_HEIGHT_DEFAULT)
-  const letterSpacingEm = useState<number>('reader-pref-letter-spacing', () => READER_LETTER_SPACING_DEFAULT)
+  const letterSpacingEm = useState<number>(
+    'reader-pref-letter-spacing',
+    () => READER_LETTER_SPACING_DEFAULT,
+  )
 
   const fontFamilyCss = computed(() => READER_FONT_STACKS[fontKey.value])
 
@@ -168,7 +172,9 @@ export function useReaderPreferences() {
       font: font ?? 'playfair',
       size: Number.isFinite(size) && size >= 16 && size <= 48 ? size : 16,
       lineHeight: Number.isFinite(lh) ? clampLineHeight(lh) : READER_LINE_HEIGHT_DEFAULT,
-      letterSpacingEm: Number.isFinite(ls) ? clampLetterSpacingEm(ls) : READER_LETTER_SPACING_DEFAULT,
+      letterSpacingEm: Number.isFinite(ls)
+        ? clampLetterSpacingEm(ls)
+        : READER_LETTER_SPACING_DEFAULT,
     }
   }
 

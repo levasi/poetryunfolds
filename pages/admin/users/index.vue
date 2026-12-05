@@ -24,15 +24,20 @@ const toast = ref<{ ok: boolean; text: string } | null>(null)
 
 const { data: adminSession } = await useFetch<{ id: string; email: string }>('/api/auth/me')
 
-const { data, refresh } = await useFetch<{ data: AdminUser[]; meta: { total: number; totalPages: number } }>(
-  '/api/admin/users',
-  { params: computed(() => ({ page: page.value, limit: 30, search: search.value || undefined })) },
-)
+const { data, refresh } = await useFetch<{
+  data: AdminUser[]
+  meta: { total: number; totalPages: number }
+}>('/api/admin/users', {
+  params: computed(() => ({ page: page.value, limit: 30, search: search.value || undefined })),
+})
 
 let searchTimer: ReturnType<typeof setTimeout>
 watch(search, () => {
   clearTimeout(searchTimer)
-  searchTimer = setTimeout(() => { page.value = 1; refresh() }, 350)
+  searchTimer = setTimeout(() => {
+    page.value = 1
+    refresh()
+  }, 350)
 })
 watch(page, () => refresh())
 
@@ -41,7 +46,9 @@ const totalPages = computed(() => data.value?.meta.totalPages ?? 1)
 
 function formatDate(d: string) {
   return new Date(d).toLocaleDateString(locale.value === 'ro' ? 'ro-RO' : 'en-US', {
-    year: 'numeric', month: 'short', day: 'numeric',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
   })
 }
 
@@ -103,7 +110,7 @@ async function onDeleteUser(u: AdminUser) {
 </script>
 
 <template>
-<div class="admin-page">
+  <div class="admin-page">
     <div class="admin-page__header">
       <h1 class="admin-page__title">{{ t('admin.users.title') }}</h1>
       <span class="admin-page__meta">{{ data?.meta.total ?? 0 }} total</span>
@@ -145,7 +152,7 @@ async function onDeleteUser(u: AdminUser) {
           </tr>
         </thead>
         <tbody class="admin-page__tbody">
-          <tr v-for="u in users" :key="u.id" >
+          <tr v-for="u in users" :key="u.id">
             <td class="admin-page__td">
               <div class="admin-page__cell-row">
                 <span class="admin-page__avatar">
@@ -162,7 +169,9 @@ async function onDeleteUser(u: AdminUser) {
               <select
                 :value="u.role"
                 class="admin-input admin-input--compact"
-                :disabled="updatingId === u.id || u.id === adminSession?.id || isOwnerAccount(u.email)"
+                :disabled="
+                  updatingId === u.id || u.id === adminSession?.id || isOwnerAccount(u.email)
+                "
                 :title="
                   u.id === adminSession?.id
                     ? t('admin.users.cannotChangeSelf')
@@ -214,7 +223,15 @@ async function onDeleteUser(u: AdminUser) {
     </div>
 
     <div v-if="totalPages > 1" class="admin-page__pagination">
-      <PaginationNav :page="page" :total-pages="totalPages" @update:page="(p) => { page = p }" />
+      <PaginationNav
+        :page="page"
+        :total-pages="totalPages"
+        @update:page="
+          (p) => {
+            page = p
+          }
+        "
+      />
     </div>
   </div>
 </template>

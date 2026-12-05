@@ -1,5 +1,5 @@
 // PUT /api/carousel/defaults — staff or site owner (user JWT); last-slide CTA only editable by site owner
-import { Prisma } from '@prisma/client'
+import type { Prisma } from '@prisma/client'
 import { prisma } from '~/server/utils/prisma'
 import { getUserOrAdminFromEvent } from '~/server/utils/auth'
 import {

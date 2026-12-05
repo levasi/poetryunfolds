@@ -65,7 +65,14 @@ const homeFavorites = computed(() => {
 
 const showFavoritesSection = computed(() => homeFavorites.value.length > 0)
 
-const { query: searchQuery, results: searchResults, loading: searchLoading, error: searchError, searched, clear: clearSearch } = useSearch()
+const {
+  query: searchQuery,
+  results: searchResults,
+  loading: searchLoading,
+  error: searchError,
+  searched,
+  clear: clearSearch,
+} = useSearch()
 const showSearchResults = computed(() => searched.value || searchLoading.value)
 
 const { data: heroPoem } = await useFetch<Poem>('/api/poems/random', {
@@ -105,7 +112,9 @@ async function loadRandomPoem() {
           <div class="home-page__hero-copy">
             <h1 class="home-page__title">
               <span class="home-page__title-line">{{ t('home.heroLine1') }}</span>
-              <span class="home-page__title-line home-page__title-line--brand">{{ t('home.heroLine2') }}</span>
+              <span class="home-page__title-line home-page__title-line--brand">{{
+                t('home.heroLine2')
+              }}</span>
             </h1>
             <p class="home-page__subtitle">
               {{ t('home.subtitle') }}
@@ -115,8 +124,13 @@ async function loadRandomPoem() {
                 <Icon icon="mdi:compass-outline" class="home-page__cta-icon" aria-hidden="true" />
                 {{ t('home.explorePoems') }}
               </NuxtLink>
-              <button type="button" class="ds-btn-secondary home-page__cta" :disabled="randomLoading"
-                :aria-busy="randomLoading" @click="loadRandomPoem">
+              <button
+                type="button"
+                class="ds-btn-secondary home-page__cta"
+                :disabled="randomLoading"
+                :aria-busy="randomLoading"
+                @click="loadRandomPoem"
+              >
                 <span v-if="randomLoading" class="home-page__spinner" aria-hidden="true" />
                 <Icon v-else icon="mdi:dice-5" class="home-page__cta-icon" aria-hidden="true" />
                 {{ t('home.randomPoem') }}
@@ -130,8 +144,13 @@ async function loadRandomPoem() {
               <Icon icon="mdi:compass-outline" class="home-page__cta-icon" aria-hidden="true" />
               {{ t('home.explorePoems') }}
             </NuxtLink>
-            <button type="button" class="ds-btn-secondary home-page__cta-mobile-btn" :disabled="randomLoading"
-              :aria-busy="randomLoading" @click="loadRandomPoem">
+            <button
+              type="button"
+              class="ds-btn-secondary home-page__cta-mobile-btn"
+              :disabled="randomLoading"
+              :aria-busy="randomLoading"
+              @click="loadRandomPoem"
+            >
               <span v-if="randomLoading" class="home-page__spinner" aria-hidden="true" />
               <Icon v-else icon="mdi:dice-5" class="home-page__cta-icon" aria-hidden="true" />
               {{ t('home.randomPoem') }}
@@ -140,8 +159,14 @@ async function loadRandomPoem() {
 
           <figure class="home-page__figure">
             <div class="home-page__figure-frame">
-              <img src="/hero-banner.png" :alt="t('home.heroBannerAlt')" width="1200" height="800" fetchpriority="high"
-                class="home-page__figure-img">
+              <img
+                src="/hero-banner.png"
+                :alt="t('home.heroBannerAlt')"
+                width="1200"
+                height="800"
+                fetchpriority="high"
+                class="home-page__figure-img"
+              />
             </div>
           </figure>
         </div>
@@ -149,7 +174,9 @@ async function loadRandomPoem() {
       <div class="home-page__mobile-copy">
         <h1 class="home-page__mobile-title">
           <span class="home-page__title-line">{{ t('home.heroLine1') }}</span>
-          <span class="home-page__title-line home-page__title-line--brand">{{ t('home.heroLine2') }}</span>
+          <span class="home-page__title-line home-page__title-line--brand">{{
+            t('home.heroLine2')
+          }}</span>
         </h1>
         <p class="home-page__mobile-subtitle">
           {{ t('home.subtitle') }}
@@ -180,11 +207,19 @@ async function loadRandomPoem() {
           </p>
 
           <div v-if="searchResults.length" class="home-page__grid">
-            <PoetryCard v-for="poem in searchResults" :key="poem.id" :poem="poem" :quick-read-list="searchResults" />
+            <PoetryCard
+              v-for="poem in searchResults"
+              :key="poem.id"
+              :poem="poem"
+              :quick-read-list="searchResults"
+            />
           </div>
 
-          <DsEmpty v-else :title="t('search.noResults', { q: searchQuery.trim() })"
-            :description="t('search.tryBrowse')">
+          <DsEmpty
+            v-else
+            :title="t('search.noResults', { q: searchQuery.trim() })"
+            :description="t('search.tryBrowse')"
+          >
             <NuxtLink to="/descopera" class="ds-btn-primary">
               {{ t('nav.discover') }}
             </NuxtLink>
@@ -209,12 +244,20 @@ async function loadRandomPoem() {
             </NuxtLink>
           </div>
           <div class="home-page__grid home-page__grid--gap-6">
-            <PoetryCard v-for="poem in mostSavedPoems" :key="poem.id" :poem="poem" :quick-read-list="mostSavedPoems" />
+            <PoetryCard
+              v-for="poem in mostSavedPoems"
+              :key="poem.id"
+              :poem="poem"
+              :quick-read-list="mostSavedPoems"
+            />
           </div>
         </section>
 
         <!-- Authors spotlight -->
-        <section v-if="spotlightAuthors.length" class="home-page__section home-page__section--ruled">
+        <section
+          v-if="spotlightAuthors.length"
+          class="home-page__section home-page__section--ruled"
+        >
           <div class="home-page__section-head">
             <h2 class="section-title">
               {{ t('home.authorsSpotlight') }}
@@ -224,10 +267,20 @@ async function loadRandomPoem() {
             </NuxtLink>
           </div>
           <div class="home-page__authors-rail">
-            <NuxtLink v-for="author in spotlightAuthors" :key="author.id" :to="`/authors/${author.slug}`"
-              class="home-page__author-chip">
-              <img :src="authorAvatarUrl(author)" :alt="author.name" width="56" height="56" loading="lazy"
-                class="home-page__author-avatar">
+            <NuxtLink
+              v-for="author in spotlightAuthors"
+              :key="author.id"
+              :to="`/authors/${author.slug}`"
+              class="home-page__author-chip"
+            >
+              <img
+                :src="authorAvatarUrl(author)"
+                :alt="author.name"
+                width="56"
+                height="56"
+                loading="lazy"
+                class="home-page__author-avatar"
+              />
               <span class="home-page__author-name">
                 {{ author.name }}
               </span>
@@ -249,7 +302,12 @@ async function loadRandomPoem() {
             </NuxtLink>
           </div>
           <div class="home-page__grid home-page__grid--gap-6 home-page__grid--two">
-            <PoetryCard v-for="poem in homeFavorites" :key="poem.id" :poem="poem" :quick-read-list="homeFavorites" />
+            <PoetryCard
+              v-for="poem in homeFavorites"
+              :key="poem.id"
+              :poem="poem"
+              :quick-read-list="homeFavorites"
+            />
           </div>
         </section>
 

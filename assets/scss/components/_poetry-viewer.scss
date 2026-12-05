@@ -133,7 +133,9 @@
   font-size: 0.875rem;
   font-weight: 500;
   color: ph-rgb(content-secondary);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover:not(:disabled) {
     border-color: ph-rgb(edge);
@@ -157,7 +159,9 @@
   font-weight: 500;
   color: ph-rgb(content-secondary);
   box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
 
   @media (min-width: $bp-md) {
     padding: $p-2 $p-4;

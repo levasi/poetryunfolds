@@ -108,7 +108,9 @@
   padding: $ph-space-2-5 $p-3;
   font-size: 0.875rem;
   color: ph-rgb(content-muted);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 
   & + & {
     margin-top: 0.125rem;
@@ -146,7 +148,9 @@
   padding: $ph-space-2-5 $p-3;
   font-size: 0.875rem;
   color: ph-rgb(content-muted);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover {
     background-color: rgb(var(--color-danger) / 0.05);
@@ -204,7 +208,9 @@
   align-items: center;
   justify-content: center;
   border-radius: $ph-radius-full;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   .account-layout__mobile-tab--active & {
     background-color: rgb(var(--color-brand-soft) / 0.4);

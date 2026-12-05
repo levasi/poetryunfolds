@@ -3,38 +3,59 @@ definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
 const { t } = useI18n()
 
-const route   = useRoute()
-const router  = useRouter()
-const slug    = route.params.slug as string
+const route = useRoute()
+const router = useRouter()
+const slug = route.params.slug as string
 const loading = ref(false)
-const error   = ref('')
+const error = ref('')
 
 const { data } = await useFetch(`/api/authors/${slug}`)
 if (!data.value) throw createError({ statusCode: 404 })
 
-const author = computed(() => (data.value as { author: { name: string; bio: string | null; nationality: string | null; birthYear: number | null; deathYear: number | null; imageUrl: string | null } })?.author)
+const author = computed(
+  () =>
+    (
+      data.value as {
+        author: {
+          name: string
+          bio: string | null
+          nationality: string | null
+          birthYear: number | null
+          deathYear: number | null
+          imageUrl: string | null
+        }
+      }
+    )?.author,
+)
 useSeoMeta({ title: computed(() => t('seo.adminEditAuthor', { name: author.value?.name ?? '' })) })
 
 const form = reactive({
-  name:        author.value?.name        ?? '',
-  bio:         author.value?.bio         ?? '',
+  name: author.value?.name ?? '',
+  bio: author.value?.bio ?? '',
   nationality: author.value?.nationality ?? '',
-  birthYear:   author.value?.birthYear   ?? null as number | null,
-  deathYear:   author.value?.deathYear   ?? null as number | null,
-  imageUrl:    author.value?.imageUrl    ?? '',
+  birthYear: author.value?.birthYear ?? (null as number | null),
+  deathYear: author.value?.deathYear ?? (null as number | null),
+  imageUrl: author.value?.imageUrl ?? '',
 })
 
 async function submit() {
   loading.value = true
-  error.value   = ''
+  error.value = ''
   try {
     await $fetch(`/api/authors/${slug}`, {
       method: 'PUT',
-      body: { ...form, birthYear: form.birthYear || null, deathYear: form.deathYear || null, imageUrl: form.imageUrl || null },
+      body: {
+        ...form,
+        birthYear: form.birthYear || null,
+        deathYear: form.deathYear || null,
+        imageUrl: form.imageUrl || null,
+      },
     })
     router.push('/admin/authors')
   } catch (err: unknown) {
-    error.value = (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? t('admin.authors.updateFailed')
+    error.value =
+      (err as { data?: { statusMessage?: string } })?.data?.statusMessage ??
+      t('admin.authors.updateFailed')
   } finally {
     loading.value = false
   }
@@ -42,10 +63,14 @@ async function submit() {
 </script>
 
 <template>
-<div class="admin-page">
+  <div class="admin-page">
     <div class="admin-page__header admin-page__header--form">
-      <NuxtLink to="/admin/authors" class="admin-page__back">{{ t('admin.authors.backList') }}</NuxtLink>
-      <h1 class="admin-page__title admin-page__title--truncate">{{ t('admin.authors.editTitle', { name: form.name }) }}</h1>
+      <NuxtLink to="/admin/authors" class="admin-page__back">{{
+        t('admin.authors.backList')
+      }}</NuxtLink>
+      <h1 class="admin-page__title admin-page__title--truncate">
+        {{ t('admin.authors.editTitle', { name: form.name }) }}
+      </h1>
     </div>
 
     <form class="admin-page__form" @submit.prevent="submit">
@@ -81,10 +106,10 @@ async function submit() {
         <button type="submit" :disabled="loading" class="admin-page__btn-brand">
           {{ loading ? t('admin.authors.saving') : t('admin.authors.save') }}
         </button>
-        <NuxtLink to="/admin/authors" class="admin-page__btn-ghost">{{ t('admin.authors.cancel') }}</NuxtLink>
+        <NuxtLink to="/admin/authors" class="admin-page__btn-ghost">{{
+          t('admin.authors.cancel')
+        }}</NuxtLink>
       </div>
     </form>
   </div>
 </template>
-
-

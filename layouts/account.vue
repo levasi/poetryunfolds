@@ -76,7 +76,13 @@ const displayName = computed(() => user.value?.name || user.value?.email?.split(
             class="account-layout__nav-link"
             :class="{ 'account-layout__nav-link--active': navIsActive(item.to) }"
           >
-            <svg class="account-layout__nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <svg
+              class="account-layout__nav-icon"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
               <path stroke-linecap="round" stroke-linejoin="round" :d="item.icon" />
             </svg>
             {{ item.label }}
@@ -84,13 +90,19 @@ const displayName = computed(() => user.value?.name || user.value?.email?.split(
         </nav>
 
         <div class="account-layout__footer">
-          <button
-            type="button"
-            class="account-layout__logout"
-            @click="logout"
-          >
-            <svg class="account-layout__logout-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          <button type="button" class="account-layout__logout" @click="logout">
+            <svg
+              class="account-layout__logout-icon"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+              />
             </svg>
             {{ t('account.signOut') }}
           </button>
@@ -107,7 +119,13 @@ const displayName = computed(() => user.value?.name || user.value?.email?.split(
           :class="{ 'account-layout__mobile-tab--active': navIsActive(item.to) }"
         >
           <span class="account-layout__mobile-tab-icon-wrap">
-            <svg class="account-layout__mobile-tab-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <svg
+              class="account-layout__mobile-tab-icon"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
               <path stroke-linecap="round" stroke-linejoin="round" :d="item.icon" />
             </svg>
           </span>

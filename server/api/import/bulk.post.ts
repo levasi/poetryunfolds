@@ -7,27 +7,31 @@ import { slugify, uniqueSlug, estimateReadingTime, extractExcerpt } from '~/serv
 import { invalidateCatalogListCaches } from '~/server/utils/invalidatePublicCache'
 
 const poemSchema = z.object({
-  title:    z.string().min(1),
-  content:  z.string().min(1),
-  author:   z.string().min(1),
+  title: z.string().min(1),
+  content: z.string().min(1),
+  author: z.string().min(1),
   language: z.string().default('en'),
-  source:   z.string().default('classic'),
-  tags:     z.array(z.string()).default([]),
+  source: z.string().default('classic'),
+  tags: z.array(z.string()).default([]),
 })
 
 const bodySchema = z.array(poemSchema).min(1).max(500)
 
 export default defineEventHandler(async (event) => {
   await requireAdmin(event)
-  const body   = await readBody(event)
+  const body = await readBody(event)
   const parsed = bodySchema.safeParse(body)
 
   if (!parsed.success) {
-    throw createError({ statusCode: 400, statusMessage: 'Invalid bulk payload', data: parsed.error.flatten() })
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'Invalid bulk payload',
+      data: parsed.error.flatten(),
+    })
   }
 
   let imported = 0
-  let skipped  = 0
+  let skipped = 0
   const errors: string[] = []
 
   for (const item of parsed.data) {
@@ -41,7 +45,10 @@ export default defineEventHandler(async (event) => {
 
       // Duplicate check
       const dup = await prisma.poem.findFirst({ where: { title: item.title, authorId: author.id } })
-      if (dup) { skipped++; continue }
+      if (dup) {
+        skipped++
+        continue
+      }
 
       // Build slug
       let poemSlug = slugify(item.title)
@@ -53,7 +60,7 @@ export default defineEventHandler(async (event) => {
       for (const tagName of item.tags) {
         const tagSlug = slugify(tagName)
         const tag = await prisma.tag.upsert({
-          where:  { slug: tagSlug },
+          where: { slug: tagSlug },
           update: {},
           create: { name: tagName, slug: tagSlug },
         })
@@ -62,15 +69,15 @@ export default defineEventHandler(async (event) => {
 
       await prisma.poem.create({
         data: {
-          title:       item.title,
-          slug:        poemSlug,
-          content:     item.content,
-          excerpt:     extractExcerpt(item.content),
+          title: item.title,
+          slug: poemSlug,
+          content: item.content,
+          excerpt: extractExcerpt(item.content),
           readingTime: estimateReadingTime(item.content),
-          authorId:    author.id,
-          language:    item.language,
-          source:      item.source,
-          poemTags:    { create: tagIds.map((tagId) => ({ tagId })) },
+          authorId: author.id,
+          language: item.language,
+          source: item.source,
+          poemTags: { create: tagIds.map((tagId) => ({ tagId })) },
         },
       })
 
@@ -82,12 +89,12 @@ export default defineEventHandler(async (event) => {
 
   await prisma.importLog.create({
     data: {
-      source:   'bulk-json',
-      status:   errors.length === 0 ? 'success' : 'partial',
+      source: 'bulk-json',
+      status: errors.length === 0 ? 'success' : 'partial',
       imported,
       skipped,
-      errors:   errors.length,
-      details:  errors.length > 0 ? errors.join('\n') : null,
+      errors: errors.length,
+      details: errors.length > 0 ? errors.join('\n') : null,
     },
   })
 

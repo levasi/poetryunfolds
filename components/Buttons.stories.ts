@@ -46,8 +46,7 @@ export const Primary: Story = {
 
 export const PrimaryDisabled: Story = {
   render: () => ({
-    template:
-      '<button type="button" class="ds-btn-primary" disabled>Se salvează…</button>',
+    template: '<button type="button" class="ds-btn-primary" disabled>Se salvează…</button>',
   }),
 }
 
@@ -61,8 +60,7 @@ export const PrimaryCompact: Story = {
     },
   },
   render: () => ({
-    template:
-      '<button type="button" class="ds-btn-primary !py-1.5 text-sm">Înregistrare</button>',
+    template: '<button type="button" class="ds-btn-primary !py-1.5 text-sm">Înregistrare</button>',
   }),
 }
 
@@ -137,8 +135,7 @@ export const Secondary: Story = {
 
 export const SecondaryDisabled: Story = {
   render: () => ({
-    template:
-      '<button type="button" class="ds-btn-secondary" disabled>Se șterge…</button>',
+    template: '<button type="button" class="ds-btn-secondary" disabled>Se șterge…</button>',
   }),
 }
 

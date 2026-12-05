@@ -24,7 +24,9 @@
   color: ph-rgb(content-secondary);
   box-shadow: var(--shadow-ds-card);
   backdrop-filter: blur(4px);
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
   top: 50%;
   transform: translateY(-50%);
 
@@ -56,7 +58,9 @@
   &--active {
     border-color: ph-rgb(brand, 0.5);
     color: ph-rgb(brand);
-    box-shadow: 0 0 0 2px ph-rgb(brand, 0.25), var(--shadow-ds-card);
+    box-shadow:
+      0 0 0 2px ph-rgb(brand, 0.25),
+      var(--shadow-ds-card);
   }
 }
 
@@ -331,7 +335,9 @@
   font-size: 0.875rem;
   font-weight: 500;
   color: ph-rgb(brand);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(brand, 0.45);
@@ -370,7 +376,10 @@
   border: 1px solid ph-rgb(edge-subtle);
   background-color: ph-rgb(surface-subtle);
   color: ph-rgb(content-secondary);
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(brand, 0.45);
@@ -441,7 +450,9 @@
   padding: $ph-space-2-5 $p-3;
   text-align: left;
   color: ph-rgb(content-secondary);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(edge-subtle);
@@ -531,7 +542,10 @@
   padding: $ph-space-2-5 $p-3;
   text-align: left;
   color: ph-rgb(content-secondary);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(edge-subtle);
@@ -662,7 +676,9 @@
   font-size: 0.875rem;
   font-weight: 500;
   color: ph-rgb(content-secondary);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(edge);

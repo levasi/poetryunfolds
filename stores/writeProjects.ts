@@ -185,14 +185,12 @@ export const useWriteProjectsStore = defineStore('writeProjects', () => {
     }
   }
 
-  const currentProject = computed(() =>
-    projects.value.find((p) => p.id === currentProjectId.value) ?? null,
+  const currentProject = computed(
+    () => projects.value.find((p) => p.id === currentProjectId.value) ?? null,
   )
 
-  const displayProjectName = computed(() =>
-    currentProject.value?.name
-    || lastActiveName.value
-    || null,
+  const displayProjectName = computed(
+    () => currentProject.value?.name || lastActiveName.value || null,
   )
 
   function authUserId(): string | null {
@@ -250,11 +248,7 @@ export const useWriteProjectsStore = defineStore('writeProjects', () => {
   }
 
   /** Place `draggedId` before/after `targetId` in the project list order. */
-  function reorderProject(
-    draggedId: string,
-    targetId: string,
-    place: 'before' | 'after',
-  ) {
+  function reorderProject(draggedId: string, targetId: string, place: 'before' | 'after') {
     if (draggedId === targetId) return
     const dragged = projects.value.find((p) => p.id === draggedId)
     const target = projects.value.find((p) => p.id === targetId)
@@ -303,9 +297,7 @@ export const useWriteProjectsStore = defineStore('writeProjects', () => {
 
   function findProjectByToken(token: string | null | undefined): WriteProject | null {
     if (!token) return null
-    return (
-      projects.value.find((p) => p.draftId === token || p.id === token) ?? null
-    )
+    return projects.value.find((p) => p.draftId === token || p.id === token) ?? null
   }
 
   function hydrateActivePreferenceFromStorage() {
@@ -415,9 +407,7 @@ export const useWriteProjectsStore = defineStore('writeProjects', () => {
       })
       const remote = Array.isArray(res.data) ? res.data : []
       const byDraftId = new Map(
-        projects.value
-          .filter((p) => p.draftId)
-          .map((p) => [p.draftId as string, p] as const),
+        projects.value.filter((p) => p.draftId).map((p) => [p.draftId as string, p] as const),
       )
       const unsavedLocals = projects.value.filter((p) => !p.draftId)
       const folderIds = new Set(folders.value.map((f) => f.id))
@@ -462,8 +452,8 @@ export const useWriteProjectsStore = defineStore('writeProjects', () => {
           // only clear when we know there is nothing to restore.
           if (!lastActiveToken.value) clearActivePreference()
         } else if (
-          !currentProjectId.value
-          || !projects.value.some((p) => p.id === currentProjectId.value)
+          !currentProjectId.value ||
+          !projects.value.some((p) => p.id === currentProjectId.value)
         ) {
           selectFirstAvailableProject()
         }
@@ -539,8 +529,7 @@ export const useWriteProjectsStore = defineStore('writeProjects', () => {
   async function setProjectFolder(projectId: string, folderId: string | null) {
     const p = projects.value.find((x) => x.id === projectId)
     if (!p) return
-    const next =
-      folderId && folders.value.some((f) => f.id === folderId) ? folderId : null
+    const next = folderId && folders.value.some((f) => f.id === folderId) ? folderId : null
     const prev = p.folderId
     p.folderId = next
     if (!p.draftId) return
@@ -589,8 +578,12 @@ export const useWriteProjectsStore = defineStore('writeProjects', () => {
       clearActivePreference()
       return
     }
-    if (currentProjectId.value === id || !projects.value.some((p) => p.id === currentProjectId.value)) {
-      currentProjectId.value = projects.value[Math.max(0, Math.min(idx, projects.value.length - 1))]!.id
+    if (
+      currentProjectId.value === id ||
+      !projects.value.some((p) => p.id === currentProjectId.value)
+    ) {
+      currentProjectId.value =
+        projects.value[Math.max(0, Math.min(idx, projects.value.length - 1))]!.id
       clearScratch()
     }
     rememberActiveProject()
@@ -708,9 +701,7 @@ export const useWriteProjectsStore = defineStore('writeProjects', () => {
     return list.some((s) => s.toLowerCase() === low)
   }
 
-  const activeSavedWords = computed(() =>
-    currentProject.value?.savedWords ?? scratch.savedWords,
-  )
+  const activeSavedWords = computed(() => currentProject.value?.savedWords ?? scratch.savedWords)
 
   /** Title/lyrics for the editor — listed project or unlisted scratch. */
   const editorTitle = computed(() => currentProject.value?.title ?? scratch.title)

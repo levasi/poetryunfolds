@@ -30,12 +30,9 @@
   --color-brand-tint: 250 243 225;
   --color-poem-text: 45 45 38;
   --shadow-ds-nav: 0 1px 0 0 rgb(208 208 196 / 0.9);
-  --shadow-ds-card:
-    0 1px 2px rgb(15 15 10 / 0.04), 0 2px 8px -2px rgb(15 15 10 / 0.06);
-  --shadow-ds-card-hover:
-    0 4px 16px -4px rgb(15 15 10 / 0.08), 0 2px 6px -2px rgb(15 15 10 / 0.05);
-  --shadow-ds-popover:
-    0 12px 48px -8px rgb(15 15 10 / 0.12), 0 4px 20px -6px rgb(15 15 10 / 0.06);
+  --shadow-ds-card: 0 1px 2px rgb(15 15 10 / 0.04), 0 2px 8px -2px rgb(15 15 10 / 0.06);
+  --shadow-ds-card-hover: 0 4px 16px -4px rgb(15 15 10 / 0.08), 0 2px 6px -2px rgb(15 15 10 / 0.05);
+  --shadow-ds-popover: 0 12px 48px -8px rgb(15 15 10 / 0.12), 0 4px 20px -6px rgb(15 15 10 / 0.06);
 }
 
 [data-color-scheme='ink'] {
@@ -66,10 +63,8 @@
   --color-poem-text: 238 234 222;
   --shadow-ds-nav: 0 1px 0 0 rgb(0 0 0 / 0.45);
   --shadow-ds-card: 0 1px 2px rgb(0 0 0 / 0.45), 0 2px 10px -2px rgb(0 0 0 / 0.35);
-  --shadow-ds-card-hover:
-    0 6px 20px -4px rgb(0 0 0 / 0.5), 0 2px 8px -2px rgb(0 0 0 / 0.35);
-  --shadow-ds-popover:
-    0 16px 48px -8px rgb(0 0 0 / 0.55), 0 6px 24px -6px rgb(0 0 0 / 0.4);
+  --shadow-ds-card-hover: 0 6px 20px -4px rgb(0 0 0 / 0.5), 0 2px 8px -2px rgb(0 0 0 / 0.35);
+  --shadow-ds-popover: 0 16px 48px -8px rgb(0 0 0 / 0.55), 0 6px 24px -6px rgb(0 0 0 / 0.4);
 }
 
 [data-color-scheme='sepia'] {
@@ -98,12 +93,9 @@
   --color-brand-tint: 240 228 200;
   --color-poem-text: 58 48 36;
   --shadow-ds-nav: 0 1px 0 0 rgb(120 100 70 / 0.35);
-  --shadow-ds-card:
-    0 1px 2px rgb(60 45 30 / 0.06), 0 2px 8px -2px rgb(60 45 30 / 0.08);
-  --shadow-ds-card-hover:
-    0 4px 16px -4px rgb(60 45 30 / 0.1), 0 2px 6px -2px rgb(60 45 30 / 0.06);
-  --shadow-ds-popover:
-    0 12px 40px -8px rgb(60 45 30 / 0.14), 0 4px 18px -6px rgb(60 45 30 / 0.08);
+  --shadow-ds-card: 0 1px 2px rgb(60 45 30 / 0.06), 0 2px 8px -2px rgb(60 45 30 / 0.08);
+  --shadow-ds-card-hover: 0 4px 16px -4px rgb(60 45 30 / 0.1), 0 2px 6px -2px rgb(60 45 30 / 0.06);
+  --shadow-ds-popover: 0 12px 40px -8px rgb(60 45 30 / 0.14), 0 4px 18px -6px rgb(60 45 30 / 0.08);
 }
 
 /* Qi-inspired: warm ivory editorial (magazine / book interior), antique gold accents */
@@ -133,12 +125,9 @@
   --color-brand-tint: 246 236 214;
   --color-poem-text: 40 36 30;
   --shadow-ds-nav: 0 1px 0 0 rgb(180 165 140 / 0.35);
-  --shadow-ds-card:
-    0 1px 0 0 rgb(200 188 168 / 0.45), 0 4px 18px -4px rgb(90 70 50 / 0.08);
-  --shadow-ds-card-hover:
-    0 1px 0 0 rgb(200 188 168 / 0.5), 0 8px 28px -6px rgb(90 70 50 / 0.12);
-  --shadow-ds-popover:
-    0 12px 40px -8px rgb(70 55 40 / 0.12), 0 4px 18px -6px rgb(70 55 40 / 0.07);
+  --shadow-ds-card: 0 1px 0 0 rgb(200 188 168 / 0.45), 0 4px 18px -4px rgb(90 70 50 / 0.08);
+  --shadow-ds-card-hover: 0 1px 0 0 rgb(200 188 168 / 0.5), 0 8px 28px -6px rgb(90 70 50 / 0.12);
+  --shadow-ds-popover: 0 12px 40px -8px rgb(70 55 40 / 0.12), 0 4px 18px -6px rgb(70 55 40 / 0.07);
 }
 
 /**
@@ -172,12 +161,9 @@
   --color-brand-tint: 240 228 204;
   --color-poem-text: 58 44 34;
   --shadow-ds-nav: 0 1px 0 0 rgb(100 80 55 / 0.22);
-  --shadow-ds-card:
-    0 1px 2px rgb(60 45 32 / 0.06), 0 3px 12px -2px rgb(80 60 40 / 0.1);
-  --shadow-ds-card-hover:
-    0 4px 18px -4px rgb(60 45 32 / 0.12), 0 2px 8px -2px rgb(80 60 40 / 0.08);
-  --shadow-ds-popover:
-    0 14px 44px -8px rgb(50 38 28 / 0.18), 0 4px 20px -6px rgb(60 45 32 / 0.1);
+  --shadow-ds-card: 0 1px 2px rgb(60 45 32 / 0.06), 0 3px 12px -2px rgb(80 60 40 / 0.1);
+  --shadow-ds-card-hover: 0 4px 18px -4px rgb(60 45 32 / 0.12), 0 2px 8px -2px rgb(80 60 40 / 0.08);
+  --shadow-ds-popover: 0 14px 44px -8px rgb(50 38 28 / 0.18), 0 4px 20px -6px rgb(60 45 32 / 0.1);
 }
 
 /** Historic map variant — deep navy paper, antique gold accents (poetryunfolds.vercel.app “Hartă istorică”) */

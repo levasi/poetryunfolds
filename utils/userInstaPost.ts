@@ -1,5 +1,8 @@
 import { z } from 'zod'
-import { poemCarouselSettingsSchema, ensurePoemCarouselFontFamily } from '~/utils/poemCarouselFontSettings'
+import {
+  poemCarouselSettingsSchema,
+  ensurePoemCarouselFontFamily,
+} from '~/utils/poemCarouselFontSettings'
 
 export const USER_INSTA_POST_ASPECT_RATIO_IDS = ['3:4', '4:5', '1:1'] as const
 

@@ -1,9 +1,5 @@
 import type { AuthUser } from '~/composables/useAuth'
-import {
-  DEFAULT_COLOR_SCHEME,
-  isColorSchemeId,
-  type ColorSchemeId,
-} from '~/utils/colorScheme'
+import { DEFAULT_COLOR_SCHEME, isColorSchemeId, type ColorSchemeId } from '~/utils/colorScheme'
 
 export type { ColorSchemeId } from '~/utils/colorScheme'
 

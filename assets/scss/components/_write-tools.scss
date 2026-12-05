@@ -48,7 +48,9 @@
   }
 
   &:focus-visible {
-    box-shadow: 0 0 0 2px rgb(var(--color-brand) / 0.35), 0 0 0 4px ph-rgb(surface-page);
+    box-shadow:
+      0 0 0 2px rgb(var(--color-brand) / 0.35),
+      0 0 0 4px ph-rgb(surface-page);
   }
 }
 
@@ -99,11 +101,15 @@
 }
 
 .write-tools-dropdown-enter-active {
-  transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+  transition:
+    opacity 0.15s ease-out,
+    transform 0.15s ease-out;
 }
 
 .write-tools-dropdown-leave-active {
-  transition: opacity 0.1s ease-in, transform 0.1s ease-in;
+  transition:
+    opacity 0.1s ease-in,
+    transform 0.1s ease-in;
 }
 
 .write-tools-dropdown-enter-from {
@@ -145,9 +151,11 @@
   flex-direction: column;
   gap: 0.5rem;
   border-bottom: 1px solid rgb(var(--color-edge-subtle) / 0.9);
-  background: linear-gradient(to bottom,
-      rgb(var(--color-surface-subtle) / 0.8),
-      ph-rgb(surface-raised));
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--color-surface-subtle) / 0.8),
+    ph-rgb(surface-raised)
+  );
   padding: $p-3;
 }
 
@@ -193,7 +201,10 @@
   font-size: 0.8125rem;
   font-weight: 600;
   color: ph-rgb(content-secondary);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(edge);
@@ -254,7 +265,10 @@
   font-size: 1rem;
   color: ph-rgb(content);
   outline: none;
-  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
 
   &::placeholder {
     color: ph-rgb(content-soft);
@@ -293,7 +307,10 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: ph-rgb(content-muted);
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &--drop {
     border-color: ph-rgb(brand, 0.45);
@@ -308,7 +325,9 @@
   gap: 0.2rem;
   border-radius: $ph-radius-md;
   border: 1px dashed transparent;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 
   &--drop {
     border-color: ph-rgb(brand, 0.45);
@@ -333,7 +352,9 @@
   padding: 0.35rem 0.4rem;
   text-align: left;
   color: ph-rgb(content-secondary);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     background-color: ph-rgb(surface-subtle);
@@ -454,7 +475,10 @@
   border: 1px solid transparent;
   padding: $ph-space-0-5 $p-1;
   cursor: grab;
-  transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    opacity 0.15s ease;
 
   &:hover {
     border-color: rgb(var(--color-edge-subtle) / 0.8);
@@ -564,7 +588,9 @@
   justify-content: center;
   border-radius: $ph-radius-md;
   color: rgb(220 38 38 / 0.9);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     background-color: #fef2f2;
@@ -680,7 +706,10 @@
   color: ph-rgb(content-soft);
   cursor: pointer;
   box-shadow: var(--shadow-ds-card);
-  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(edge);
@@ -816,7 +845,9 @@
   color: ph-rgb(content-secondary);
   opacity: 0;
   box-shadow: var(--shadow-ds-popover);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
 
   &::after {
     content: '';
@@ -858,7 +889,9 @@
   color: ph-rgb(content-secondary);
   opacity: 0;
   box-shadow: var(--shadow-ds-popover);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
 
   &::after {
     content: '';

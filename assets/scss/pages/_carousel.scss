@@ -203,7 +203,6 @@
 }
 
 .carousel-page__card {
-
   @media (min-width: $bp-md) {
     padding: $p-4;
   }
@@ -330,7 +329,10 @@
   font-size: 0.75rem;
   line-height: 1.25;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(brand);
@@ -472,7 +474,10 @@
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: ph-rgb(content-muted);
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
     border-color: ph-rgb(edge-subtle);

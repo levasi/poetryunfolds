@@ -53,31 +53,19 @@ const authors = computed(() => data.value?.data ?? [])
 
 <template>
   <div class="home-authors">
-    <div
-      v-if="variant === 'sidebar'"
-      class="home-authors__header"
-    >
+    <div v-if="variant === 'sidebar'" class="home-authors__header">
       <p class="home-authors__heading">
         {{ t('home.sidebarAuthorsHeading') }}
       </p>
-      <NuxtLink
-        to="/descopera"
-        class="home-authors__all"
-      >
+      <NuxtLink to="/descopera" class="home-authors__all">
         {{ t('nav.allAuthors') }}
       </NuxtLink>
     </div>
-    <p
-      v-else
-      class="home-authors__heading home-authors__heading--shelf"
-    >
+    <p v-else class="home-authors__heading home-authors__heading--shelf">
       {{ t('home.sidebarAuthorsHeading') }}
     </p>
 
-    <div
-      v-if="variant === 'sidebar'"
-      class="home-authors__search"
-    >
+    <div v-if="variant === 'sidebar'" class="home-authors__search">
       <Icon
         icon="heroicons:magnifying-glass"
         class="home-authors__search-icon"
@@ -89,25 +77,15 @@ const authors = computed(() => data.value?.data ?? [])
         autocomplete="off"
         :placeholder="t('authors.searchPlaceholder')"
         class="home-authors__search-input"
-      >
+      />
     </div>
 
     <div :aria-busy="pending">
-      <div
-        v-if="pending"
-        class="home-authors__pending"
-        role="status"
-      >
-        <span
-          class="home-authors__spinner"
-          aria-hidden="true"
-        />
+      <div v-if="pending" class="home-authors__pending" role="status">
+        <span class="home-authors__spinner" aria-hidden="true" />
       </div>
 
-      <div
-        v-else-if="variant === 'shelf' && authors.length"
-        class="home-authors__shelf"
-      >
+      <div v-else-if="variant === 'shelf' && authors.length" class="home-authors__shelf">
         <NuxtLink
           v-for="a in authors.slice(0, 24)"
           :key="a.id"
@@ -122,19 +100,13 @@ const authors = computed(() => data.value?.data ?? [])
             height="28"
             loading="lazy"
             class="home-authors__avatar"
-          >
+          />
           <span class="home-authors__chip-name">{{ a.name }}</span>
         </NuxtLink>
       </div>
 
-      <ul
-        v-else-if="variant === 'sidebar' && authors.length"
-        class="home-authors__list"
-      >
-        <li
-          v-for="a in authors"
-          :key="a.id"
-        >
+      <ul v-else-if="variant === 'sidebar' && authors.length" class="home-authors__list">
+        <li v-for="a in authors" :key="a.id">
           <NuxtLink
             :to="{ path: '/descopera', query: { author: a.slug } }"
             class="home-authors__link"
@@ -147,7 +119,7 @@ const authors = computed(() => data.value?.data ?? [])
               height="28"
               loading="lazy"
               class="home-authors__avatar"
-            >
+            />
             <span class="home-authors__name">
               {{ a.name }}
             </span>
@@ -155,10 +127,7 @@ const authors = computed(() => data.value?.data ?? [])
         </li>
       </ul>
 
-      <p
-        v-else-if="!authors.length"
-        class="home-authors__empty"
-      >
+      <p v-else-if="!authors.length" class="home-authors__empty">
         {{ t('authors.none') }}
       </p>
     </div>

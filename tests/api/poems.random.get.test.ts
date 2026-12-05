@@ -27,7 +27,10 @@ describe('GET /api/poems/random', () => {
   })
 
   it('filters by author slug', async () => {
-    await callHandler('../../server/api/poems/random.get', buildGetEvent({ author: 'mihai-eminescu' }))
+    await callHandler(
+      '../../server/api/poems/random.get',
+      buildGetEvent({ author: 'mihai-eminescu' }),
+    )
     expect(db.poem.count).toHaveBeenCalledWith(
       expect.objectContaining({
         where: expect.objectContaining({ author: { slug: 'mihai-eminescu' } }),

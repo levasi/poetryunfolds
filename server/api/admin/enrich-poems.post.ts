@@ -53,7 +53,7 @@ export default defineEventHandler(async (event) => {
       }
       await enrichPoemWrittenDateIfNeeded(poem.id, { anthropicApiKey })
       enriched++
-    } catch (err) {
+    } catch {
       errors.push(poem.id)
     }
   }

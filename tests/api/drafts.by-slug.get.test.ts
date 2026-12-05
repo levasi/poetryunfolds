@@ -46,7 +46,10 @@ describe('GET /api/user/drafts/by-slug/:slug', () => {
       createdAt: new Date(),
     })
     const { default: handler } = await import('../../server/api/user/drafts/by-slug/[slug].get')
-    const event = createEvent({ method: 'GET', url: '/api/user/drafts/by-slug/extinctorul-pe-boxe' })
+    const event = createEvent({
+      method: 'GET',
+      url: '/api/user/drafts/by-slug/extinctorul-pe-boxe',
+    })
     const res = await (handler as (e: typeof event) => Promise<Record<string, unknown>>)(event)
     expect(findFirst).toHaveBeenCalledWith(
       expect.objectContaining({

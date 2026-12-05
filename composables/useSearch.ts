@@ -3,20 +3,24 @@ import type { Poem } from '~/composables/usePoems'
 
 export function useSearch() {
   const { t } = useI18n()
-  const query    = ref('')
-  const results  = ref<Poem[]>([])
-  const loading  = ref(false)
-  const error    = ref<string | null>(null)
+  const query = ref('')
+  const results = ref<Poem[]>([])
+  const loading = ref(false)
+  const error = ref<string | null>(null)
   const searched = ref(false)
 
   let debounceTimer: ReturnType<typeof setTimeout> | null = null
 
   async function search(q?: string) {
     const term = (q ?? query.value).trim()
-    if (!term) { results.value = []; searched.value = false; return }
+    if (!term) {
+      results.value = []
+      searched.value = false
+      return
+    }
 
     loading.value = true
-    error.value   = null
+    error.value = null
 
     try {
       const res = await $fetch<{ data: Poem[] }>('/api/poems', {
@@ -34,12 +38,16 @@ export function useSearch() {
   // Auto-search with 350ms debounce when `query` changes
   watch(query, (val) => {
     if (debounceTimer) clearTimeout(debounceTimer)
-    if (!val.trim()) { results.value = []; searched.value = false; return }
+    if (!val.trim()) {
+      results.value = []
+      searched.value = false
+      return
+    }
     debounceTimer = setTimeout(() => search(val), 350)
   })
 
   function clear() {
-    query.value   = ''
+    query.value = ''
     results.value = []
     searched.value = false
   }

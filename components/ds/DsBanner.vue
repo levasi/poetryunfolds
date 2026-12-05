@@ -35,11 +35,7 @@ const variantClass = computed(() => {
 </script>
 
 <template>
-  <div
-    role="alert"
-    class="ds-banner"
-    :class="variantClass"
-  >
+  <div role="alert" class="ds-banner" :class="variantClass">
     <Icon
       :icon="iconName"
       class="ds-banner__icon"
@@ -47,16 +43,10 @@ const variantClass = computed(() => {
       aria-hidden="true"
     />
     <div class="ds-banner__body">
-      <p
-        v-if="title"
-        class="ds-banner__title"
-      >
+      <p v-if="title" class="ds-banner__title">
         {{ title }}
       </p>
-      <div
-        class="ds-banner__content"
-        :class="{ 'ds-banner__content--spaced': title }"
-      >
+      <div class="ds-banner__content" :class="{ 'ds-banner__content--spaced': title }">
         <slot />
       </div>
     </div>

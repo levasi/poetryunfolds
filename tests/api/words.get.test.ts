@@ -77,21 +77,17 @@ describe('/api/words handler', () => {
       total: 1,
       hasMore: false,
     })
-    const res = await callWordsApi({
+    const res = (await callWordsApi({
       q: 'mare',
       mode: 'exact',
       offset: '10',
       limit: '50',
       strictDiacritics: 'true',
-    }) as { results: { word: string; synonyms: string[] }[] }
+    })) as { results: { word: string; synonyms: string[] }[] }
     expect(loadWordCorpus).toHaveBeenCalled()
-    expect(searchLexiconPaged).toHaveBeenCalledWith(
-      'exact',
-      ['mare'],
-      10,
-      50,
-      { strictDiacritics: true },
-    )
+    expect(searchLexiconPaged).toHaveBeenCalledWith('exact', ['mare'], 10, 50, {
+      strictDiacritics: true,
+    })
     expect(res.results).toHaveLength(1)
     expect(res.results[0]).toMatchObject({ word: 'mare', synonyms: ['vast', 'imens'] })
   })
@@ -99,37 +95,25 @@ describe('/api/words handler', () => {
   it('accepts rhyme mode', async () => {
     searchLexiconPaged.mockReturnValue({ results: [], total: 0, hasMore: false })
     await callWordsApi({ q: 'mare', mode: 'rhyme' })
-    expect(searchLexiconPaged).toHaveBeenCalledWith(
-      'rhyme',
-      ['mare'],
-      0,
-      500,
-      { strictDiacritics: false },
-    )
+    expect(searchLexiconPaged).toHaveBeenCalledWith('rhyme', ['mare'], 0, 500, {
+      strictDiacritics: false,
+    })
   })
 
   it('falls back to fuzzy for unknown mode', async () => {
     searchLexiconPaged.mockReturnValue({ results: [], total: 0, hasMore: false })
     await callWordsApi({ q: 'test', mode: 'invalid-mode' })
-    expect(searchLexiconPaged).toHaveBeenCalledWith(
-      'fuzzy',
-      ['test'],
-      0,
-      500,
-      { strictDiacritics: false },
-    )
+    expect(searchLexiconPaged).toHaveBeenCalledWith('fuzzy', ['test'], 0, 500, {
+      strictDiacritics: false,
+    })
   })
 
   it('deduplicates multiple q params', async () => {
     searchLexiconPaged.mockReturnValue({ results: [], total: 0, hasMore: false })
     await callWordsApi({ q: ['mare', 'mare', 'vast'] })
-    expect(searchLexiconPaged).toHaveBeenCalledWith(
-      'fuzzy',
-      ['mare', 'vast'],
-      0,
-      500,
-      { strictDiacritics: false },
-    )
+    expect(searchLexiconPaged).toHaveBeenCalledWith('fuzzy', ['mare', 'vast'], 0, 500, {
+      strictDiacritics: false,
+    })
   })
 
   it('maps contains syllable options', async () => {

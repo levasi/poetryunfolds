@@ -24,6 +24,9 @@ export default defineEventHandler(async (event) => {
   // 1) Account with role admin (same password as /api/user/login)
   const user = await prisma.user.findUnique({ where: { email } })
   if (user) {
+    if (!user.passwordHash) {
+      throw createError({ statusCode: 401, statusMessage: 'Invalid credentials' })
+    }
     const valid = await bcrypt.compare(password, user.passwordHash)
     if (!valid) {
       throw createError({ statusCode: 401, statusMessage: 'Invalid credentials' })
@@ -42,7 +45,10 @@ export default defineEventHandler(async (event) => {
       path: '/',
     })
 
-    return { ok: true, user: { id: user.id, email: user.email, name: user.name, role: 'admin' as const } }
+    return {
+      ok: true,
+      user: { id: user.id, email: user.email, name: user.name, role: 'admin' as const },
+    }
   }
 
   // 2) Legacy AdminUser (seed / env)
@@ -66,5 +72,13 @@ export default defineEventHandler(async (event) => {
     path: '/',
   })
 
-  return { ok: true, user: { id: adminUser.id, email: adminUser.email, name: adminUser.name, role: 'admin' as const } }
+  return {
+    ok: true,
+    user: {
+      id: adminUser.id,
+      email: adminUser.email,
+      name: adminUser.name,
+      role: 'admin' as const,
+    },
+  }
 })

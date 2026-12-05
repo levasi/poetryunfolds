@@ -2,11 +2,14 @@
 import { Icon } from '@iconify/vue'
 import { $fetch as rawFetch } from 'ofetch'
 import { displayNationality } from '~/utils/nationality'
-import { SITE_OWNER_EMAIL } from '~/utils/roles'
-import { isPoemEditorRoleOrSiteOwner, normalizeRole } from '~/utils/roles'
+import { SITE_OWNER_EMAIL, isPoemEditorRoleOrSiteOwner, normalizeRole } from '~/utils/roles'
 import type { Poem } from '~/composables/usePoems'
 import { PAGE_SHELL_INSET_CLASS, AUTHOR_EDIT_BAR_CLEARANCE } from '~/utils/pageShell'
-import { getFetchErrorDataCode, getFetchErrorMessage, getFetchErrorStatus } from '~/utils/fetchApiError'
+import {
+  getFetchErrorDataCode,
+  getFetchErrorMessage,
+  getFetchErrorStatus,
+} from '~/utils/fetchApiError'
 
 /** Matches GET /api/authors/:slug response shape. */
 interface AuthorDetailPayload {
@@ -135,9 +138,7 @@ watch(selectedSlug, loadActivePoem, { immediate: true })
 /** Other titles under the poem panel (“Mai multe de …”), excluding the active one. */
 const MORE_WORKS_LIMIT = 12
 const moreWorks = computed(() =>
-  works.value
-    .filter((w) => w.slug !== selectedSlug.value)
-    .slice(0, MORE_WORKS_LIMIT),
+  works.value.filter((w) => w.slug !== selectedSlug.value).slice(0, MORE_WORKS_LIMIT),
 )
 
 function selectWork(workSlug: string) {
@@ -178,7 +179,9 @@ const ogImage = computed(() => author.value?.imageUrl || `${config.public.appUrl
 
 useSeoMeta({
   title: computed(() => t('seo.authorTitle', { name: author.value?.name ?? '' })),
-  description: computed(() => author.value?.bio ?? t('seo.authorDesc', { name: author.value?.name ?? '' })),
+  description: computed(
+    () => author.value?.bio ?? t('seo.authorDesc', { name: author.value?.name ?? '' }),
+  ),
   ogImage,
   twitterCard: 'summary_large_image',
   twitterImage: ogImage,
@@ -187,17 +190,18 @@ useSeoMeta({
 function yearsLabel() {
   const a = author.value
   if (!a) return ''
-  if (a.birthYear && a.deathYear) return t('authors.lifeSpan', { birth: a.birthYear, death: a.deathYear })
+  if (a.birthYear && a.deathYear)
+    return t('authors.lifeSpan', { birth: a.birthYear, death: a.deathYear })
   if (a.birthYear) return t('authors.born', { year: a.birthYear })
   return ''
 }
 
-const avatarSrc = computed(() =>
-  author.value ? authorAvatarUrl(author.value) : '',
-)
+const avatarSrc = computed(() => (author.value ? authorAvatarUrl(author.value) : ''))
 
 /** Editor / moderator / admin / site owner — author name, bio & nationality on this page. */
-const canEditCatalog = computed(() => isPoemEditorRoleOrSiteOwner(user.value?.role, user.value?.email))
+const canEditCatalog = computed(() =>
+  isPoemEditorRoleOrSiteOwner(user.value?.role, user.value?.email),
+)
 
 /** Administrators only (`User.role === 'admin'`) — portrait file upload on this page. */
 const canUploadPortraitAsAdmin = computed(() => normalizeRole(user.value?.role) === 'admin')
@@ -291,17 +295,20 @@ async function persistAuthorDrafts(): Promise<boolean> {
   const urlTrim = imageUrlDraft.value.trim()
 
   try {
-    const updated = await rawFetch<AuthorDetailPayload['author']>(`/api/authors/${encodeURIComponent(slug)}`, {
-      method: 'PUT',
-      body: {
-        name: nameTrim,
-        bio: bioDraft.value.trim(),
-        nationality: ethnicityDraft.value.trim(),
-        imageUrl: urlTrim,
-        birthYear: by,
-        deathYear: dy,
+    const updated = await rawFetch<AuthorDetailPayload['author']>(
+      `/api/authors/${encodeURIComponent(slug)}`,
+      {
+        method: 'PUT',
+        body: {
+          name: nameTrim,
+          bio: bioDraft.value.trim(),
+          nationality: ethnicityDraft.value.trim(),
+          imageUrl: urlTrim,
+          birthYear: by,
+          deathYear: dy,
+        },
       },
-    })
+    )
     if (data.value?.author) Object.assign(data.value.author, updated)
     if (activePoem.value?.author?.id === updated.id) {
       activePoem.value = {
@@ -370,12 +377,19 @@ const authorPageBodyClass = computed(() => {
   return ''
 })
 
-const poetryViewerRef = ref<{ savePoemEdit: () => Promise<void>; cancelPoemEdit: () => void } | null>(null)
+const poetryViewerRef = ref<{
+  savePoemEdit: () => Promise<void>
+  cancelPoemEdit: () => void
+} | null>(null)
 
 const portraitFileInputRef = ref<HTMLInputElement | null>(null)
 const uploadingPortrait = ref(false)
 
-async function compressImageForPortrait(file: File, maxDim: number, quality: number): Promise<Blob> {
+async function compressImageForPortrait(
+  file: File,
+  maxDim: number,
+  quality: number,
+): Promise<Blob> {
   const bmp = await createImageBitmap(file)
   const w = bmp.width
   const h = bmp.height
@@ -436,7 +450,9 @@ async function onPortraitFileSelected(e: Event) {
     await refresh({ dedupe: 'cancel' })
   } catch (err: unknown) {
     const code =
-      err && typeof err === 'object' && 'statusCode' in err ? (err as { statusCode?: number }).statusCode : undefined
+      err && typeof err === 'object' && 'statusCode' in err
+        ? (err as { statusCode?: number }).statusCode
+        : undefined
     const msg =
       code === 403
         ? t('authors.portraitUploadForbidden')
@@ -470,8 +486,7 @@ function measureBioClamp() {
 }
 
 watch(
-  () =>
-    [author.value?.bio, author.value?.id, bioExpanded.value, authorEditMode.value] as const,
+  () => [author.value?.bio, author.value?.id, bioExpanded.value, authorEditMode.value] as const,
   () => nextTick(() => requestAnimationFrame(measureBioClamp)),
   { flush: 'post' },
 )
@@ -614,29 +629,27 @@ async function submitNewPoemFromModal() {
         class="author-page__edit-icon"
         aria-hidden="true"
       />
-      <Icon
-        v-else
-        icon="heroicons:x-mark"
-        class="author-page__edit-icon"
-        aria-hidden="true"
-      />
+      <Icon v-else icon="heroicons:x-mark" class="author-page__edit-icon" aria-hidden="true" />
     </button>
 
     <div v-if="author" class="author-page__body" :class="authorPageBodyClass">
       <!-- Author profile -->
       <div class="author-page__header">
         <div class="author-page__portrait-wrap">
-          <img :src="avatarSrc" :alt="author.name" loading="eager"
-            class="author-page__portrait" />
+          <img :src="avatarSrc" :alt="author.name" loading="eager" class="author-page__portrait" />
         </div>
 
         <div class="author-page__header-main">
           <template v-if="!authorEditMode">
             <div class="author-page__title-row">
               <h1 class="author-page__title">{{ author.name }}</h1>
-              <button v-if="isSiteOwner" type="button"
+              <button
+                v-if="isSiteOwner"
+                type="button"
                 class="author-page__danger-chip"
-                :disabled="deletingAuthor" @click="deleteAuthor">
+                :disabled="deletingAuthor"
+                @click="deleteAuthor"
+              >
                 {{ deletingAuthor ? t('admin.poems.deleting') : t('admin.authors.delete') }}
               </button>
             </div>
@@ -653,40 +666,66 @@ async function submitNewPoemFromModal() {
                 <label class="author-page__label">
                   {{ t('admin.authors.name') }}
                 </label>
-                <input v-model="nameDraft" type="text" maxlength="200"
+                <input
+                  v-model="nameDraft"
+                  type="text"
+                  maxlength="200"
                   class="author-page__input author-page__input--title"
-                  :placeholder="t('admin.authors.placeholderName')" autocomplete="off" />
+                  :placeholder="t('admin.authors.placeholderName')"
+                  autocomplete="off"
+                />
               </div>
               <div>
                 <label class="author-page__label">
                   {{ t('admin.authors.nationality') }}
                 </label>
-                <input v-model="ethnicityDraft" type="text"
+                <input
+                  v-model="ethnicityDraft"
+                  type="text"
                   class="author-page__input author-page__input--narrow"
-                  :placeholder="t('admin.authors.placeholderNationality')" />
+                  :placeholder="t('admin.authors.placeholderNationality')"
+                />
               </div>
               <div>
                 <label class="author-page__label">
                   {{ t('admin.authors.photoUrl') }}
                 </label>
-                <input v-model="imageUrlDraft" type="text"
+                <input
+                  v-model="imageUrlDraft"
+                  type="text"
                   class="author-page__input"
-                  :placeholder="t('authors.portraitUrlPlaceholder')" autocomplete="off" spellcheck="false" />
+                  :placeholder="t('authors.portraitUrlPlaceholder')"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
               </div>
-              <div v-if="canUploadPortraitAsAdmin"
-                class="author-page__portrait-panel">
+              <div v-if="canUploadPortraitAsAdmin" class="author-page__portrait-panel">
                 <p class="author-page__label">
                   {{ t('authors.portraitUploadLabel') }}
                 </p>
-                <input ref="portraitFileInputRef" type="file" accept="image/*,.heic,.heif" class="sr-only"
-                  @change="onPortraitFileSelected" />
+                <input
+                  ref="portraitFileInputRef"
+                  type="file"
+                  accept="image/*,.heic,.heif"
+                  class="sr-only"
+                  @change="onPortraitFileSelected"
+                />
                 <div class="author-page__portrait-actions">
-                  <button type="button"
+                  <button
+                    type="button"
                     class="author-page__portrait-btn"
-                    :disabled="uploadingPortrait" @click="portraitFileInputRef?.click()">
-                    {{ uploadingPortrait ? t('authors.portraitUploading') : t('authors.portraitUploadPick') }}
+                    :disabled="uploadingPortrait"
+                    @click="portraitFileInputRef?.click()"
+                  >
+                    {{
+                      uploadingPortrait
+                        ? t('authors.portraitUploading')
+                        : t('authors.portraitUploadPick')
+                    }}
                   </button>
-                  <span class="author-page__hint author-page__hint--inline">{{ t('authors.portraitUploadAdminOnly') }}</span>
+                  <span class="author-page__hint author-page__hint--inline">{{
+                    t('authors.portraitUploadAdminOnly')
+                  }}</span>
                 </div>
                 <p class="author-page__hint">
                   {{ t('authors.portraitUploadHint') }}
@@ -697,21 +736,35 @@ async function submitNewPoemFromModal() {
                   <label class="author-page__label">
                     {{ t('admin.authors.birthYear') }}
                   </label>
-                  <input v-model="birthYearDraft" type="text" inputmode="numeric" maxlength="4"
-                    class="author-page__input author-page__input--year" />
+                  <input
+                    v-model="birthYearDraft"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="4"
+                    class="author-page__input author-page__input--year"
+                  />
                 </div>
                 <div>
                   <label class="author-page__label">
                     {{ t('admin.authors.deathYear') }}
                   </label>
-                  <input v-model="deathYearDraft" type="text" inputmode="numeric" maxlength="4"
-                    class="author-page__input author-page__input--year" />
+                  <input
+                    v-model="deathYearDraft"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="4"
+                    class="author-page__input author-page__input--year"
+                  />
                 </div>
               </div>
               <p class="author-page__hint">{{ t('authors.profileDetailsHint') }}</p>
-              <button v-if="isSiteOwner" type="button"
+              <button
+                v-if="isSiteOwner"
+                type="button"
                 class="author-page__danger-chip"
-                :disabled="deletingAuthor" @click="deleteAuthor">
+                :disabled="deletingAuthor"
+                @click="deleteAuthor"
+              >
                 {{ deletingAuthor ? t('admin.poems.deleting') : t('admin.authors.delete') }}
               </button>
             </div>
@@ -727,18 +780,24 @@ async function submitNewPoemFromModal() {
       <section class="author-page__section">
         <h2 class="author-page__section-title">{{ t('authors.biography') }}</h2>
         <template v-if="authorEditMode">
-          <textarea v-model="bioDraft" rows="14"
-            class="author-page__bio-input" />
+          <textarea v-model="bioDraft" rows="14" class="author-page__bio-input" />
         </template>
         <template v-else>
           <div v-if="author.bio" class="author-page__bio-read">
-            <p ref="bioReadRef" class="author-page__bio-text"
-              :class="{ 'author-page__bio-text--clamped': !bioExpanded }">
+            <p
+              ref="bioReadRef"
+              class="author-page__bio-text"
+              :class="{ 'author-page__bio-text--clamped': !bioExpanded }"
+            >
               {{ author.bio }}
             </p>
-            <button v-if="bioToggleVisible && !authorEditMode" type="button"
+            <button
+              v-if="bioToggleVisible && !authorEditMode"
+              type="button"
               class="author-page__bio-more"
-              :aria-expanded="bioExpanded" @click="bioExpanded = !bioExpanded">
+              :aria-expanded="bioExpanded"
+              @click="bioExpanded = !bioExpanded"
+            >
               {{ bioExpanded ? t('authors.biographyCollapse') : t('authors.biographyExpand') }}
             </button>
           </div>
@@ -747,12 +806,20 @@ async function submitNewPoemFromModal() {
       </section>
 
       <!-- Bibliography + active poem -->
-      <section v-if="works.length || canAddPoemFromBibliography" class="author-page__section author-page__section--works">
+      <section
+        v-if="works.length || canAddPoemFromBibliography"
+        class="author-page__section author-page__section--works"
+      >
         <div class="author-page__works-head">
           <h2 class="author-page__section-title">{{ t('authors.bibliography') }}</h2>
-          <button v-if="canAddPoemFromBibliography" type="button"
+          <button
+            v-if="canAddPoemFromBibliography"
+            type="button"
             class="author-page__add-poem"
-            :aria-label="t('authors.addPoemAria')" :title="t('authors.addPoemAria')" @click="openAddPoemModal">
+            :aria-label="t('authors.addPoemAria')"
+            :title="t('authors.addPoemAria')"
+            @click="openAddPoemModal"
+          >
             <Icon icon="heroicons:plus" class="author-page__add-icon" aria-hidden="true" />
           </button>
         </div>
@@ -807,8 +874,10 @@ async function submitNewPoemFromModal() {
               <p v-else-if="poemLoadFailed" class="author-page__poem-msg">
                 {{ t('authors.poemCouldNotLoad') }}
               </p>
-              <p v-else-if="!works.length && canAddPoemFromBibliography"
-                class="author-page__poem-msg author-page__poem-msg--pad">
+              <p
+                v-else-if="!works.length && canAddPoemFromBibliography"
+                class="author-page__poem-msg author-page__poem-msg--pad"
+              >
                 {{ t('authors.addFirstPoemInPanelHint') }}
               </p>
             </div>
@@ -824,11 +893,7 @@ async function submitNewPoemFromModal() {
             </h3>
             <ul class="author-page__more-list" role="list">
               <li v-for="w in moreWorks" :key="w.slug">
-                <button
-                  type="button"
-                  class="author-page__more-item"
-                  @click="selectWork(w.slug)"
-                >
+                <button type="button" class="author-page__more-item" @click="selectWork(w.slug)">
                   <span class="author-page__more-item-title">{{ w.title }}</span>
                   <PoemCarouselIcon :slug="w.slug" size="sm" class="shrink-0" />
                 </button>
@@ -846,14 +911,20 @@ async function submitNewPoemFromModal() {
     <!-- Unified save / discard — fixed to viewport -->
     <div v-if="authorEditMode && author" class="author-page__edit-bar">
       <div :class="[PAGE_SHELL_INSET_CLASS, 'author-page__edit-bar-inner']">
-        <button type="button"
+        <button
+          type="button"
           class="author-page__edit-save"
-          :disabled="savingEdits" @click="saveAllEdits">
+          :disabled="savingEdits"
+          @click="saveAllEdits"
+        >
           {{ savingEdits ? t('admin.authors.saving') : t('authors.saveAuthorChanges') }}
         </button>
-        <button type="button"
+        <button
+          type="button"
           class="author-page__edit-discard"
-          :disabled="savingEdits" @click="discardAllEdits">
+          :disabled="savingEdits"
+          @click="discardAllEdits"
+        >
           {{ t('authors.discardEdits') }}
         </button>
       </div>
@@ -861,50 +932,87 @@ async function submitNewPoemFromModal() {
 
     <Teleport to="body">
       <div v-if="addPoemModalOpen && author" class="author-page__modal">
-        <div class="author-page__modal-backdrop" aria-hidden="true"
-          @click="onAddPoemModalBackdropClick" />
-        <div role="dialog" aria-modal="true" aria-labelledby="authors-add-poem-modal-title"
-          class="author-page__modal-panel">
+        <div
+          class="author-page__modal-backdrop"
+          aria-hidden="true"
+          @click="onAddPoemModalBackdropClick"
+        />
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="authors-add-poem-modal-title"
+          class="author-page__modal-panel"
+        >
           <div class="author-page__modal-header">
             <h3 id="authors-add-poem-modal-title" class="author-page__modal-title">
               {{ t('authors.addPoemModalTitle') }}
             </h3>
-            <p class="author-page__modal-sub">{{ t('authors.addPoemForAuthor', { name: author.name }) }}</p>
+            <p class="author-page__modal-sub">
+              {{ t('authors.addPoemForAuthor', { name: author.name }) }}
+            </p>
           </div>
           <div class="author-page__modal-body">
             <div v-if="createPoemError" class="author-page__modal-error">
               {{ createPoemError }}
             </div>
-            <label class="author-page__label"
-              for="authors-new-poem-title">{{ t('admin.poemForm.titleRequired') }}</label>
+            <label class="author-page__label" for="authors-new-poem-title">{{
+              t('admin.poemForm.titleRequired')
+            }}</label>
             <div class="author-page__modal-field">
-              <input id="authors-new-poem-title" v-model="newPoemTitle" type="text" maxlength="500"
+              <input
+                id="authors-new-poem-title"
+                v-model="newPoemTitle"
+                type="text"
+                maxlength="500"
                 class="author-page__modal-input"
-                :class="newPoemTitleLooksDuplicate
-                  ? 'author-page__modal-input--dup'
-                  : 'author-page__modal-input--ok'"
-                :placeholder="t('admin.poemForm.placeholderTitle')" autocomplete="off"
+                :class="
+                  newPoemTitleLooksDuplicate
+                    ? 'author-page__modal-input--dup'
+                    : 'author-page__modal-input--ok'
+                "
+                :placeholder="t('admin.poemForm.placeholderTitle')"
+                autocomplete="off"
                 :aria-invalid="newPoemTitleLooksDuplicate ? 'true' : undefined"
-                :aria-describedby="newPoemTitleLooksDuplicate ? 'authors-new-poem-title-dup' : undefined" />
-              <p v-if="newPoemTitleLooksDuplicate" id="authors-new-poem-title-dup" role="alert"
-                class="author-page__modal-warn">
+                :aria-describedby="
+                  newPoemTitleLooksDuplicate ? 'authors-new-poem-title-dup' : undefined
+                "
+              />
+              <p
+                v-if="newPoemTitleLooksDuplicate"
+                id="authors-new-poem-title-dup"
+                role="alert"
+                class="author-page__modal-warn"
+              >
                 {{ t('authors.duplicatePoemTitle') }}
               </p>
             </div>
-            <label class="author-page__label"
-              for="authors-new-poem-content">{{ t('admin.poemForm.contentRequired') }}</label>
-            <textarea id="authors-new-poem-content" v-model="newPoemContent" rows="12"
+            <label class="author-page__label" for="authors-new-poem-content">{{
+              t('admin.poemForm.contentRequired')
+            }}</label>
+            <textarea
+              id="authors-new-poem-content"
+              v-model="newPoemContent"
+              rows="12"
               class="author-page__modal-input author-page__modal-input--textarea"
-              :placeholder="t('admin.poemForm.placeholderContent')" />
+              :placeholder="t('admin.poemForm.placeholderContent')"
+            />
             <p class="author-page__hint">{{ t('admin.poemForm.contentHint') }}</p>
           </div>
           <div class="author-page__modal-footer">
-            <button type="button"
+            <button
+              type="button"
               class="author-page__modal-cancel"
-              :disabled="creatingPoem" @click="closeAddPoemModal">{{ t('admin.poemForm.cancel') }}</button>
-            <button type="button"
+              :disabled="creatingPoem"
+              @click="closeAddPoemModal"
+            >
+              {{ t('admin.poemForm.cancel') }}
+            </button>
+            <button
+              type="button"
               class="author-page__modal-submit"
-              :disabled="creatingPoem || newPoemTitleLooksDuplicate" @click="submitNewPoemFromModal">
+              :disabled="creatingPoem || newPoemTitleLooksDuplicate"
+              @click="submitNewPoemFromModal"
+            >
               {{ creatingPoem ? t('admin.poemForm.saving') : t('authors.addPoemSubmit') }}
             </button>
           </div>

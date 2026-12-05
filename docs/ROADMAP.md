@@ -7,6 +7,7 @@
 ## Product Overview
 
 **Poetry Unfolds** is a bilingual (Romanian/English) poetry reading platform with:
+
 - A curated library of classic and AI-generated poems
 - A distraction-free reader with 14 fonts and full typography control
 - An Instagram carousel generator (PNG/ZIP export)
@@ -20,33 +21,34 @@
 
 ## Feature Inventory (confirmed from code)
 
-| Feature | Status | Notes |
-|---------|--------|-------|
-| Poem browsing (mood/theme/source filter) | ✅ | URL-synced filters, 12/page pagination |
-| Poem reader (14 fonts, size, line height, letter spacing) | ✅ | Prefs synced to account or localStorage |
-| Stanza view (slide-by-slide with keyboard nav) | ✅ | Keyboard ← → + Esc |
-| Reading progress bar | ✅ | Fixed top bar |
-| Daily poem page | ❌ removed | Was `/daily`; homepage random poem covers discovery |
-| Favorites (local + server sync on login) | ✅ | `useFavorites.ts` |
-| Authors directory + profiles | ✅ | Profiles at `/authors/:slug`; list redirects to `/descopera` |
-| Global search (fuse.js client-side) | ✅ | Debounced, counts |
-| Instagram carousel generator | ✅ | 4 themes, 13 fonts, PNG/ZIP export |
-| AI-generated poems | ❌ removed | Source type removed from UI, admin forms, filters, and cards |
-| Romanian dictionary + rhyme tool (`/write`) | ✅ | ~10k lexicon words |
-| User accounts (register/login/logout) | ✅ | JWT HttpOnly cookies |
-| Reader preference sync | ✅ | PATCH /api/user/me/preferences |
-| 4 color schemes (Paper, Ink, Sepia, Qi) | ✅ | CSS vars, localStorage, no-FOUC script |
-| Full i18n (Romanian + English, 520+ strings) | ✅ | @nuxtjs/i18n lazy-loaded |
-| Admin panel (CRUD poems/authors, bulk import) | ✅ | Role-based JWT |
-| "More by this author" section | ✅ | `/poems?author=&excludeSlug=` |
-| Related poems batch fetch (favorites) | ✅ | Single `WHERE id IN (...)` query |
-| Poem insight via Claude | ✅ | `/api/poems/[slug]/insight` (24h cache) |
-| Social share button | ✅ | `navigator.share` + copy-link fallback |
-| og:image + twitterCard meta | ✅ | Per poem and author pages |
-| Sitemap XML | ✅ | `/sitemap.xml` — all poems + authors |
-| Rate limiting on login | ✅ | In-memory 10 attempts/IP/60s |
+| Feature                                                   | Status     | Notes                                                        |
+| --------------------------------------------------------- | ---------- | ------------------------------------------------------------ |
+| Poem browsing (mood/theme/source filter)                  | ✅         | URL-synced filters, 12/page pagination                       |
+| Poem reader (14 fonts, size, line height, letter spacing) | ✅         | Prefs synced to account or localStorage                      |
+| Stanza view (slide-by-slide with keyboard nav)            | ✅         | Keyboard ← → + Esc                                           |
+| Reading progress bar                                      | ✅         | Fixed top bar                                                |
+| Daily poem page                                           | ❌ removed | Was `/daily`; homepage random poem covers discovery          |
+| Favorites (local + server sync on login)                  | ✅         | `useFavorites.ts`                                            |
+| Authors directory + profiles                              | ✅         | Profiles at `/authors/:slug`; list redirects to `/descopera` |
+| Global search (fuse.js client-side)                       | ✅         | Debounced, counts                                            |
+| Instagram carousel generator                              | ✅         | 4 themes, 13 fonts, PNG/ZIP export                           |
+| AI-generated poems                                        | ❌ removed | Source type removed from UI, admin forms, filters, and cards |
+| Romanian dictionary + rhyme tool (`/write`)               | ✅         | ~10k lexicon words                                           |
+| User accounts (register/login/logout)                     | ✅         | JWT HttpOnly cookies                                         |
+| Reader preference sync                                    | ✅         | PATCH /api/user/me/preferences                               |
+| 4 color schemes (Paper, Ink, Sepia, Qi)                   | ✅         | CSS vars, localStorage, no-FOUC script                       |
+| Full i18n (Romanian + English, 520+ strings)              | ✅         | @nuxtjs/i18n lazy-loaded                                     |
+| Admin panel (CRUD poems/authors, bulk import)             | ✅         | Role-based JWT                                               |
+| "More by this author" section                             | ✅         | `/poems?author=&excludeSlug=`                                |
+| Related poems batch fetch (favorites)                     | ✅         | Single `WHERE id IN (...)` query                             |
+| Poem insight via Claude                                   | ✅         | `/api/poems/[slug]/insight` (24h cache)                      |
+| Social share button                                       | ✅         | `navigator.share` + copy-link fallback                       |
+| og:image + twitterCard meta                               | ✅         | Per poem and author pages                                    |
+| Sitemap XML                                               | ✅         | `/sitemap.xml` — all poems + authors                         |
+| Rate limiting on login                                    | ✅         | In-memory 10 attempts/IP/60s                                 |
 
 **Missing / not yet implemented:**
+
 - Shareable favorites URL (`/favorites/[username]`)
 - Email subscription for daily poem
 - Reading history / streaks
@@ -65,6 +67,7 @@
 ### Product (PM perspective)
 
 **Gaps:**
+
 1. No discovery loop after reading a poem — missing "if you liked this, try..." recommendations
 2. No return trigger — daily poem exists but no email/push/RSS to bring users back
 3. Carousel generator is buried in the nav — most users never discover it
@@ -72,6 +75,7 @@
 5. No social proof — no "X people saved this poem" signals
 
 **Opportunities:**
+
 - Personalized daily poem after 5+ favorites (tag intersection, no AI cost)
 - "Reading streak" counter in nav
 - Weekly reading summary email: "You read 7 poems this week, mostly Melancholy..."
@@ -79,12 +83,14 @@
 ### UX
 
 **Issues:**
+
 - `carousel-generator.vue` is 43KB — needs splitting (see Architecture section)
 - Empty favorites state: "Discover poems →" is weak; should show 3 inline featured poem cards
 - No "active filter" indicator in the page header when filters are applied
 - Discover filters lack counts per tag ("Melancholy (47)")
 
 **GSAP opportunities:**
+
 - Stanza view transitions: spring physics on slide change
 - Tag cloud on homepage: stagger fade-in by category
 - Carousel preview: zoom/flip on export action
@@ -92,30 +98,33 @@
 ### Growth / SEO
 
 **Done:**
+
 - `useSeoMeta` with title/description per route ✅
 - `og:image` per poem/author ✅
 - `sitemap.xml` ✅
 
 **Still missing:**
+
 - `hreflang` for ro/en alternate pages
 - JSON-LD: `Poem` and `Person` schema on respective detail pages
 - `og:image` dynamic generation (server-rendered card with poem text)
 - Carousel export Instagram tag prompt: "Tag @poetryunfolds when you post"
 
 **Viral loops to build:**
+
 - Shareable favorites: `/favorites/[username]` public page
 - Copy-poem-as-image button (for WhatsApp sharing)
 - "Daily poem" email capture (needs a daily surface again)
 
 ### Technical Debt
 
-| Issue | Priority | Fix |
-|-------|----------|-----|
-| `carousel-generator.vue` at 43KB (single file) | High | Split into components + composables |
-| Client-side fuse.js search won't scale past ~500 poems | Medium | Add `/api/search?q=` with Postgres `ILIKE` |
-| Dual admin user tables (`AdminUser` + `User` with role) | Medium | Migrate to single `User` table |
-| No rate limiting on `/api/user/register` | Low | Extend rate limiter plugin |
-| `enrichPoemWrittenDate` runs on every cache miss | Low | Add `writtenDateEnrichedAt` guard (already has field, check it's used) |
+| Issue                                                   | Priority | Fix                                                                    |
+| ------------------------------------------------------- | -------- | ---------------------------------------------------------------------- |
+| `carousel-generator.vue` at 43KB (single file)          | High     | Split into components + composables                                    |
+| Client-side fuse.js search won't scale past ~500 poems  | Medium   | Add `/api/search?q=` with Postgres `ILIKE`                             |
+| Dual admin user tables (`AdminUser` + `User` with role) | Medium   | Migrate to single `User` table                                         |
+| No rate limiting on `/api/user/register`                | Low      | Extend rate limiter plugin                                             |
+| `enrichPoemWrittenDate` runs on every cache miss        | Low      | Add `writtenDateEnrichedAt` guard (already has field, check it's used) |
 
 ---
 

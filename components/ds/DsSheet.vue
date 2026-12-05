@@ -47,17 +47,8 @@ onUnmounted(() => {
 
 <template>
   <Teleport to="body">
-    <div
-      v-if="open"
-      class="ds-sheet"
-      @keydown="onKeydown"
-    >
-      <button
-        type="button"
-        class="ds-sheet__backdrop"
-        aria-label="Închide"
-        @click="close"
-      />
+    <div v-if="open" class="ds-sheet" @keydown="onKeydown">
+      <button type="button" class="ds-sheet__backdrop" aria-label="Închide" @click="close" />
 
       <div
         ref="panelRef"
@@ -66,27 +57,14 @@ onUnmounted(() => {
         :aria-labelledby="title ? titleId : undefined"
         class="ds-sheet-panel"
       >
-        <div
-          class="ds-sheet__handle"
-          aria-hidden="true"
-        />
+        <div class="ds-sheet__handle" aria-hidden="true" />
 
         <header class="ds-sheet__header">
-          <h2
-            v-if="title"
-            :id="titleId"
-            class="ds-sheet__title"
-          >
+          <h2 v-if="title" :id="titleId" class="ds-sheet__title">
             {{ title }}
           </h2>
-          <div
-            v-else
-            class="ds-sheet__title-spacer"
-          />
-          <CloseButton
-            label="Închide panoul"
-            @click="close"
-          />
+          <div v-else class="ds-sheet__title-spacer" />
+          <CloseButton label="Închide panoul" @click="close" />
         </header>
 
         <div class="ds-sheet__body pb-mobile-tab">

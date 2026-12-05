@@ -42,7 +42,10 @@ function yearFromWikidataTime(timeStr: string | undefined): number | null {
   return null
 }
 
-function extractYearFromClaim(claims: Record<string, unknown> | undefined, pid: string): number | null {
+function extractYearFromClaim(
+  claims: Record<string, unknown> | undefined,
+  pid: string,
+): number | null {
   if (!claims || !claims[pid]) return null
   const arr = claims[pid] as Array<{ mainsnak?: { datavalue?: { value?: unknown } } }>
   if (!Array.isArray(arr) || !arr.length) return null
@@ -165,8 +168,12 @@ async function main() {
         continue
       }
 
-      let chosen: { qid: string; label: string; birth: number | null; death: number | null } | null =
-        null
+      let chosen: {
+        qid: string
+        label: string
+        birth: number | null
+        death: number | null
+      } | null = null
 
       for (const h of hits.slice(0, 5)) {
         await sleep(150)
@@ -210,9 +217,7 @@ async function main() {
     console.log('\n--- Preview (Wikidata) ---\n')
     for (const r of results) {
       const life =
-        r.birth != null || r.death != null
-          ? `${r.birth ?? '?'}–${r.death ?? '?'}`
-          : '(no years)'
+        r.birth != null || r.death != null ? `${r.birth ?? '?'}–${r.death ?? '?'}` : '(no years)'
       console.log(
         `${r.name}  [${r.slug}]\n  Q: ${r.qid ?? '-'}  ${r.label ? `“${r.label}”` : ''}  →  ${life}${r.note ? `  (${r.note})` : ''}\n`,
       )
