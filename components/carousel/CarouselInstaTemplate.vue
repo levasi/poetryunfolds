@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CarouselTheme, SlideVariant } from '~/composables/useCarouselGenerator'
+import type { CarouselTheme, SlideVariant } from '~/composables/carousel/useCarouselGenerator'
 import {
   CAROUSEL_WIDTH,
   CAROUSEL_HEIGHT,
@@ -8,8 +8,8 @@ import {
   coverGoldenSpacingPx,
   goldenSecondaryPxFromTitle,
   goldenTertiaryPxFromSecondary,
-} from '~/composables/useCarouselGenerator'
-import { READER_FONT_STACKS } from '~/composables/useReaderPreferences'
+} from '~/composables/carousel/useCarouselGenerator'
+import { READER_FONT_STACKS } from '~/composables/reader/useReaderPreferences'
 
 const props = withDefaults(
   defineProps<{

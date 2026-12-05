@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import type { Poem } from '~/composables/usePoems'
-import { authorAvatarUrl } from '~/utils/authorAvatar'
-import { useFavorites } from '~/composables/useFavorites'
-import { copyTextToClipboard } from '~/utils/shareUrl'
+import type { Poem } from '~/composables/reader/usePoems'
+import { authorAvatarUrl } from '~/utils/poem/authorAvatar'
+import { useFavorites } from '~/composables/reader/useFavorites'
+import { copyTextToClipboard } from '~/utils/poem/shareUrl'
 
 const props = defineProps<{
   poem: Poem

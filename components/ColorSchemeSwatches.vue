@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { COLOR_SCHEMES, type ColorSchemeId } from '~/utils/colorScheme'
-import { useColorScheme } from '~/composables/useColorScheme'
+import { COLOR_SCHEMES, type ColorSchemeId } from '~/utils/site/colorScheme'
+import { useColorScheme } from '~/composables/site/useColorScheme'
 
 const props = withDefaults(
   defineProps<{

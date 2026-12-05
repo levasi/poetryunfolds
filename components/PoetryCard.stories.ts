@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@nuxtjs/storybook'
-import type { Poem } from '~/composables/usePoems'
+import type { Poem } from '~/composables/reader/usePoems'
 import PoetryCard from './PoetryCard.vue'
 
 const samplePoem = {

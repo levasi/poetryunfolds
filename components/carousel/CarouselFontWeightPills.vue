@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CAROUSEL_FONT_WEIGHT_PRESETS } from '~/utils/carouselFontWeights'
+import { CAROUSEL_FONT_WEIGHT_PRESETS } from '~/utils/carousel/carouselFontWeights'
 
 const model = defineModel<number>({ required: true })
 

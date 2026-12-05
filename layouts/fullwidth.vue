@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MOBILE_TAB_BAR_CLEARANCE, PAGE_SHELL_INSET_CLASS } from '~/utils/pageShell'
+import { MOBILE_TAB_BAR_CLEARANCE, PAGE_SHELL_INSET_CLASS } from '~/utils/site/pageShell'
 
 const { keyboardOpen } = useMobileKeyboard()
 </script>

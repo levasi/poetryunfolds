@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import type { Poem } from '~/composables/usePoems'
+import type { Poem } from '~/composables/reader/usePoems'
 
 defineProps<{
   poem: Poem

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import { authorAvatarUrl } from '~/utils/authorAvatar'
-import { useFavorites } from '~/composables/useFavorites'
-import type { Poem } from '~/composables/usePoems'
+import { authorAvatarUrl } from '~/utils/poem/authorAvatar'
+import { useFavorites } from '~/composables/reader/useFavorites'
+import type { Poem } from '~/composables/reader/usePoems'
 
 const route = useRoute()
 if (route.query.tag || route.query.author) {

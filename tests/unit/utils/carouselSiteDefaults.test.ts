@@ -4,7 +4,7 @@ import {
   ensureCarouselFontFamily,
   getDefaultCarouselSiteDefaults,
   parseCarouselSiteDefaults,
-} from '~/utils/carouselSiteDefaults'
+} from '~/utils/carousel/carouselSiteDefaults'
 
 describe('carouselSiteDefaults', () => {
   it('returns hard defaults', () => {

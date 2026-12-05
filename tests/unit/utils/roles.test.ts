@@ -7,7 +7,7 @@ import {
   isStaffRole,
   normalizeRole,
   SITE_OWNER_EMAIL,
-} from '~/utils/roles'
+} from '~/utils/auth/roles'
 
 describe('roles', () => {
   it('identifies site owner email case-insensitively', () => {

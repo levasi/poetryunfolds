@@ -4,7 +4,7 @@ import { deleteCookie, getCookie, getQuery, sendRedirect } from 'h3'
 import { prisma } from '~/server/utils/prisma'
 import { setSessionCookie, signUserToken, USER_TOKEN_COOKIE } from '~/server/utils/auth'
 import { exchangeGoogleCode, fetchGoogleUserInfo } from '~/server/utils/googleOAuth'
-import { normalizeRole } from '~/utils/roles'
+import { normalizeRole } from '~/utils/auth/roles'
 import { getAppBaseUrl } from '~/server/utils/appBaseUrl'
 import { getGoogleOAuthCredentials } from '~/server/utils/googleOAuthConfig'
 

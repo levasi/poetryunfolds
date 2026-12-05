@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getFetchErrorMessage } from '~/utils/fetchApiError'
+import { getFetchErrorMessage } from '~/utils/site/fetchApiError'
 import type { AdminAuthorFormModel } from '~/components/admin/AdminAuthorForm.vue'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })

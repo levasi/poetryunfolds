@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ApiRouteGroup } from '~/utils/docsApiRoutes'
+import type { ApiRouteGroup } from '~/utils/docs/docsApiRoutes'
 
 defineProps<{
   groups: ApiRouteGroup[]

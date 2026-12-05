@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Poem } from '~/composables/usePoems'
+import type { Poem } from '~/composables/reader/usePoems'
 import { Icon } from '@iconify/vue'
 
 type SlideExpose = {

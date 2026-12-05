@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { displayNationality } from '~/utils/nationality'
-import type { Poem } from '~/composables/usePoems'
-import { authorAvatarUrl } from '~/utils/authorAvatar'
+import { displayNationality } from '~/utils/poem/nationality'
+import type { Poem } from '~/composables/reader/usePoems'
+import { authorAvatarUrl } from '~/utils/poem/authorAvatar'
 definePageMeta({
   layout: 'fullwidth',
 })

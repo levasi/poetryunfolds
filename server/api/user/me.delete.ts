@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { deleteCookie } from 'h3'
 import { prisma } from '~/server/utils/prisma'
 import { requireUser, USER_TOKEN_COOKIE } from '~/server/utils/auth'
-import { SITE_OWNER_EMAIL } from '~/utils/roles'
+import { SITE_OWNER_EMAIL } from '~/utils/auth/roles'
 
 const schema = z.object({
   password: z.string().min(1),

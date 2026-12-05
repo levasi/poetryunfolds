@@ -6,7 +6,7 @@
 
 import { PrismaClient, UserRole } from '@prisma/client'
 import bcrypt from 'bcryptjs'
-import { SITE_OWNER_EMAIL } from '../utils/roles'
+import { SITE_OWNER_EMAIL } from '../utils/auth/roles'
 import { estimateReadingTime, extractExcerpt } from '../server/utils/slug'
 
 const prisma = new PrismaClient()

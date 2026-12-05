@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { docsNavIsActive, docsTabForPath, docsTabGroups } from '~/utils/docsNav'
+import { docsNavIsActive, docsTabForPath, docsTabGroups } from '~/utils/docs/docsNav'
 
 defineProps<{
   /** Close mobile sheet after navigation */

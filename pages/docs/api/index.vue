@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { apiRouteGroups } from '~/utils/docsApiRoutes'
+import { apiRouteGroups } from '~/utils/docs/docsApiRoutes'
 
 definePageMeta({ layout: 'docs' })
 useHead({ title: 'API — Poetry Unfolds documentation' })

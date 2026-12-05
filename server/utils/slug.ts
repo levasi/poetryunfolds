@@ -1,4 +1,4 @@
-import { slugify } from '~/utils/slug'
+import { slugify } from '~/utils/poem/slug'
 import { prisma } from '~/server/utils/prisma'
 
 export {
@@ -7,7 +7,7 @@ export {
   uniqueSlug,
   estimateReadingTime,
   extractExcerpt,
-} from '~/utils/slug'
+} from '~/utils/poem/slug'
 
 /**
  * Pick a per-user unique draft slug from a title (`base`, `base-2`, …).

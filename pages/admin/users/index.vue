@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { Role } from '~/utils/roles'
-import { SITE_OWNER_EMAIL } from '~/utils/roles'
-import { getFetchErrorMessage } from '~/utils/fetchApiError'
+import type { Role } from '~/utils/auth/roles'
+import { SITE_OWNER_EMAIL } from '~/utils/auth/roles'
+import { getFetchErrorMessage } from '~/utils/site/fetchApiError'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 

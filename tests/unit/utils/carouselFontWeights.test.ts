@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { CAROUSEL_FONT_WEIGHT_PRESETS } from '~/utils/carouselFontWeights'
+import { CAROUSEL_FONT_WEIGHT_PRESETS } from '~/utils/carousel/carouselFontWeights'
 
 describe('carouselFontWeights', () => {
   it('exposes standard CSS weight presets', () => {

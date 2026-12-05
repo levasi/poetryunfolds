@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { canSearch, letterCount, searchableTerms } from '~/utils/writeSearch'
+import { canSearch, letterCount, searchableTerms } from '~/utils/write/writeSearch'
 
 describe('writeSearch', () => {
   it('counts Unicode letters', () => {

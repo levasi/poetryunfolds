@@ -10,7 +10,7 @@
  */
 
 import { PrismaClient } from '@prisma/client'
-import { estimateReadingTime, extractExcerpt, slugify, uniqueSlug } from '../utils/slug'
+import { estimateReadingTime, extractExcerpt, slugify, uniqueSlug } from '../utils/poem/slug'
 
 // ── CLI argument parsing ──────────────────────────────────────────────────────
 

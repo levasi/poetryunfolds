@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import { authorAvatarUrl } from '~/utils/authorAvatar'
+import { authorAvatarUrl } from '~/utils/poem/authorAvatar'
 
 const props = withDefaults(
   defineProps<{

@@ -5,8 +5,8 @@ import { requireUser } from '~/server/utils/auth'
 import {
   poemCarouselSettingsSchema,
   ensurePoemCarouselFontFamily,
-} from '~/utils/poemCarouselFontSettings'
-import { isStaffRole } from '~/utils/roles'
+} from '~/utils/carousel/poemCarouselFontSettings'
+import { isStaffRole } from '~/utils/auth/roles'
 import { invalidatePoemCaches } from '~/server/utils/invalidatePublicCache'
 
 export default defineEventHandler(async (event) => {

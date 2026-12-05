@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getFetchErrorMessage } from '~/utils/fetchApiError'
+import { getFetchErrorMessage } from '~/utils/site/fetchApiError'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 

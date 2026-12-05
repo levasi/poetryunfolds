@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import type { Poem } from '~/composables/usePoems'
-import { useFavorites } from '~/composables/useFavorites'
+import type { Poem } from '~/composables/reader/usePoems'
+import { useFavorites } from '~/composables/reader/useFavorites'
 
 const { t } = useI18n()
 

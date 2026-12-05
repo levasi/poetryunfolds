@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PAGE_SHELL_INSET_CLASS } from '~/utils/pageShell'
+import { PAGE_SHELL_INSET_CLASS } from '~/utils/site/pageShell'
 </script>
 
 <template>

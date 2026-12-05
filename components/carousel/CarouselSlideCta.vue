@@ -2,7 +2,7 @@
 /**
  * Last-slide CTA: extra line spacing, larger type; "poetry" accent + domain contrast per theme.
  */
-import type { CarouselTheme } from '~/composables/useCarouselGenerator'
+import type { CarouselTheme } from '~/composables/carousel/useCarouselGenerator'
 
 const props = defineProps<{
   ctaText: string

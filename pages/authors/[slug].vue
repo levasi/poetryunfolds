@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
 import { $fetch as rawFetch } from 'ofetch'
-import { displayNationality } from '~/utils/nationality'
-import { SITE_OWNER_EMAIL, isPoemEditorRoleOrSiteOwner, normalizeRole } from '~/utils/roles'
-import type { Poem } from '~/composables/usePoems'
-import { PAGE_SHELL_INSET_CLASS, AUTHOR_EDIT_BAR_CLEARANCE } from '~/utils/pageShell'
+import { displayNationality } from '~/utils/poem/nationality'
+import { SITE_OWNER_EMAIL, isPoemEditorRoleOrSiteOwner, normalizeRole } from '~/utils/auth/roles'
+import type { Poem } from '~/composables/reader/usePoems'
+import { PAGE_SHELL_INSET_CLASS, AUTHOR_EDIT_BAR_CLEARANCE } from '~/utils/site/pageShell'
 import {
   getFetchErrorDataCode,
   getFetchErrorMessage,
   getFetchErrorStatus,
-} from '~/utils/fetchApiError'
+} from '~/utils/site/fetchApiError'
 
 /** Matches GET /api/authors/:slug response shape. */
 interface AuthorDetailPayload {

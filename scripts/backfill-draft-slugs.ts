@@ -5,7 +5,7 @@
  *   npx tsx scripts/backfill-draft-slugs.ts
  */
 import { PrismaClient } from '@prisma/client'
-import { slugify } from '../utils/slug'
+import { slugify } from '../utils/poem/slug'
 
 const prisma = new PrismaClient()
 

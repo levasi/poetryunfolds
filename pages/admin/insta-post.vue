@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import type { CarouselTheme } from '~/composables/useCarouselGenerator'
-import { CAROUSEL_THEME_IDS } from '~/composables/useCarouselGenerator'
-import type { ReaderFontKey } from '~/composables/useReaderPreferences'
+import type { CarouselTheme } from '~/composables/carousel/useCarouselGenerator'
+import { CAROUSEL_THEME_IDS } from '~/composables/carousel/useCarouselGenerator'
+import type { ReaderFontKey } from '~/composables/reader/useReaderPreferences'
 import CarouselFontSelect from '~/components/carousel/CarouselFontSelect.vue'
-import type { CarouselSiteDefaultsPayload } from '~/utils/carouselSiteDefaults'
-import { CAROUSEL_FONT_WEIGHT_PRESETS, parseOptionalFontWeight } from '~/utils/carouselFontWeights'
+import type { CarouselSiteDefaultsPayload } from '~/utils/carousel/carouselSiteDefaults'
+import {
+  CAROUSEL_FONT_WEIGHT_PRESETS,
+  parseOptionalFontWeight,
+} from '~/utils/carousel/carouselFontWeights'
 import {
   isCarouselSiteOwnerEmail,
   userCanManageCarouselDefaults,
-} from '~/utils/carouselDefaultsAdmin'
+} from '~/utils/carousel/carouselDefaultsAdmin'
 
 /** Matches `scripts/seed.ts` placeholder poem (author slug + poem slug). */
 const PLACEHOLDER_AUTHOR_SLUG = 'poetry-unfolds'

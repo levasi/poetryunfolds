@@ -2,7 +2,10 @@
 import type { Prisma } from '@prisma/client'
 import { prisma } from '~/server/utils/prisma'
 import { requireUser } from '~/server/utils/auth'
-import { normalizeUserInstaPostPayload, userInstaPostBodySchema } from '~/utils/userInstaPost'
+import {
+  normalizeUserInstaPostPayload,
+  userInstaPostBodySchema,
+} from '~/utils/carousel/userInstaPost'
 
 export default defineEventHandler(async (event) => {
   const tokenUser = await requireUser(event)

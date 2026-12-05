@@ -1,4 +1,4 @@
-import { isPoemEditorRole, isSiteOwnerEmail } from '~/utils/roles'
+import { isPoemEditorRole, isSiteOwnerEmail } from '~/utils/auth/roles'
 
 /**
  * Who may change poem rows via user session (not admin JWT).

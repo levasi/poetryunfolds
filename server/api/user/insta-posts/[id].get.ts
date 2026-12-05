@@ -1,7 +1,7 @@
 // GET /api/user/insta-posts/:id — load one saved Instagram post
 import { prisma } from '~/server/utils/prisma'
 import { requireUser } from '~/server/utils/auth'
-import { parseUserInstaPostPayload } from '~/utils/userInstaPost'
+import { parseUserInstaPostPayload } from '~/utils/carousel/userInstaPost'
 
 export default defineEventHandler(async (event) => {
   const tokenUser = await requireUser(event)
