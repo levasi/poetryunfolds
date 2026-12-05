@@ -3,5 +3,16 @@
   "compilerOptions": {
     "strict": true,
     "skipLibCheck": true
-  }
+  },
+  "exclude": [
+    "scripts/**",
+    "tests/**",
+    "node_modules",
+    "dist",
+    ".output",
+    "storybook-static",
+    "playwright-report",
+    "test-results",
+    "**/*.stories.ts"
+  ]
 }

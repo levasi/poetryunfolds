@@ -52,12 +52,38 @@ npm run dev
 
 Do **not** run `db:push` / `db:migrate` against production unless you intend to change the live schema.
 
+## Code quality & CI
+
+Before opening a PR, run:
+
+```bash
+npm run quality
+```
+
+This runs, in order:
+
+1. `check:legacy-tokens` — design-token guard (no legacy `ink` / `gold` / `rose` classes)
+2. `typecheck` — `vue-tsc --noEmit` (requires `.nuxt` from `npm install` / `nuxt prepare`)
+3. `lint` — ESLint via `@nuxt/eslint`
+4. `format:check` — Prettier
+
+Local fixes: `npm run lint:fix`, `npm run format`, `npm run typecheck`.
+
+Pre-commit (Husky + lint-staged) runs ESLint `--fix` and Prettier `--write` on staged files.
+
+GitHub Actions (`.github/workflows/ci.yml`):
+
+- **quality** — tokens + typecheck + lint + format
+- **unit** — Vitest
+- **e2e** — Playwright smoke (needs quality + unit)
+
 ## Scripts
 
 | Command | Purpose |
 |---------|---------|
 | `npm run dev` | Development server |
 | `npm run build` | Production build |
+| `npm run quality` | Tokens + typecheck + lint + format check |
 | `npm test` / `npm run test:e2e` | Vitest / Playwright |
 | `npm run db:push` / `db:seed` / `db:studio` | Schema & seed |
 | `npm run poems:import` | Import from PoetryDB |
@@ -90,6 +116,7 @@ DATABASE_URL="…" npm run poems:import -- --count=100
 ```
 
 Admin: `/admin` with an admin-role account.
+
 
 ## License
 

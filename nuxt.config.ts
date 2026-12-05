@@ -39,14 +39,14 @@ function patchRollupExternals(rollupOptions: { external?: unknown } | undefined)
   const ext = rollupOptions.external
   if (Array.isArray(ext)) {
     const matchers = [...ext]
-    rollupOptions.external = (id: string, importer?: string, isResolved?: boolean) => {
+    rollupOptions.external = (id: string, _importer?: string, _isResolved?: boolean) => {
       if (shouldForceBundleRollupExternal(id)) return false
       return matchesRollupExternalArray(id, matchers)
     }
     return
   }
   if (typeof ext === 'function') {
-    const prev = ext as (id: string, importer?: string, isResolved?: boolean) => boolean | void
+    const prev = ext as (id: string, importer?: string, isResolved?: boolean) => boolean | undefined
     rollupOptions.external = (id: string, importer?: string, isResolved?: boolean) => {
       if (shouldForceBundleRollupExternal(id)) return false
       return Boolean(prev(id, importer, isResolved))
@@ -104,11 +104,13 @@ function injectNitropackRuntimeConfig(): import('vite').Plugin {
   }
 }
 
-function cacheNitroInlineRuntimeConfig(nuxt: { options: { runtimeConfig: Record<string, unknown> } }) {
-  nitroInlineRuntimeConfig = defu(nuxt.options.runtimeConfig, minimalNitroInlineRuntimeConfig) as Record<
-    string,
-    unknown
-  >
+function cacheNitroInlineRuntimeConfig(nuxt: {
+  options: { runtimeConfig: Record<string, unknown> }
+}) {
+  nitroInlineRuntimeConfig = defu(
+    nuxt.options.runtimeConfig,
+    minimalNitroInlineRuntimeConfig,
+  ) as Record<string, unknown>
 }
 
 /** Must run before Vite can transform nitropack SSR deps; `modules:done` refreshes late mutations. */
@@ -236,7 +238,13 @@ export default defineNuxtConfig({
     viteEnvironmentApi: false,
   },
 
-  modules: [poetryUnfoldsNitroRuntimeCache, '@pinia/nuxt', '@nuxtjs/i18n', '@nuxtjs/storybook'],
+  modules: [
+    poetryUnfoldsNitroRuntimeCache,
+    '@pinia/nuxt',
+    '@nuxtjs/i18n',
+    '@nuxtjs/storybook',
+    '@nuxt/eslint',
+  ],
 
   storybook: {
     host: 'http://127.0.0.1',
@@ -250,7 +258,6 @@ export default defineNuxtConfig({
       { code: 'ro', language: 'ro-RO', name: 'Română', file: 'ro.json' },
       { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
     ],
-    lazy: true,
     langDir: 'locales',
     restructureDir: 'i18n',
     defaultLocale: 'ro',
@@ -275,7 +282,9 @@ export default defineNuxtConfig({
      * the ID is only injected at deploy time (e.g. Vercel) without a rebuild.
      */
     oauthGoogleClientId:
-      process.env.NUXT_OAUTH_GOOGLE_CLIENT_ID || process.env.NUXT_PUBLIC_OAUTH_GOOGLE_CLIENT_ID || '',
+      process.env.NUXT_OAUTH_GOOGLE_CLIENT_ID ||
+      process.env.NUXT_PUBLIC_OAUTH_GOOGLE_CLIENT_ID ||
+      '',
     oauthGoogleClientSecret: process.env.NUXT_OAUTH_GOOGLE_CLIENT_SECRET || '',
     // Public (client + server)
     public: {
@@ -303,16 +312,32 @@ export default defineNuxtConfig({
     '/hero-banner.png': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
     '/mark-luceafar.svg': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
     '/_i18n/**': { headers: { 'cache-control': 'public, max-age=86400, s-maxage=86400' } },
-    '/api/home': { headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' } },
-    '/api/tags': { headers: { 'cache-control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=600' } },
-    '/api/carousel/defaults': { headers: { 'cache-control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=600' } },
-    '/api/site/settings': { headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' } },
-    '/api/poems': { headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' } },
+    '/api/home': {
+      headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' },
+    },
+    '/api/tags': {
+      headers: { 'cache-control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=600' },
+    },
+    '/api/carousel/defaults': {
+      headers: { 'cache-control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=600' },
+    },
+    '/api/site/settings': {
+      headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' },
+    },
+    '/api/poems': {
+      headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' },
+    },
     '/api/poems/random': { headers: { 'cache-control': 'private, no-store' } },
     '/api/poems/by-ids': { headers: { 'cache-control': 'private, no-store' } },
-    '/api/poems/**': { headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' } },
-    '/api/authors': { headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' } },
-    '/api/authors/**': { headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' } },
+    '/api/poems/**': {
+      headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' },
+    },
+    '/api/authors': {
+      headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' },
+    },
+    '/api/authors/**': {
+      headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' },
+    },
     '/admin/aspect': { redirect: { to: '/admin/setari', statusCode: 301 } },
   },
 
@@ -341,20 +366,20 @@ export default defineNuxtConfig({
         {
           rel: 'stylesheet',
           href:
-            'https://fonts.googleapis.com/css2'
-            + '?family=Courier+Prime:ital,wght@0,400;0,700;1,400'
-            + '&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400'
-            + '&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400'
-            + '&family=Inter:wght@400;500;600;700'
-            + '&family=JetBrains+Mono:wght@400'
-            + '&family=Literata:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400'
-            + '&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400'
-            + '&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400'
-            + '&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400'
-            + '&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400'
-            + '&family=Roboto:ital,wght@0,400;0,500;0,700;1,400'
-            + '&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400'
-            + '&display=swap',
+            'https://fonts.googleapis.com/css2' +
+            '?family=Courier+Prime:ital,wght@0,400;0,700;1,400' +
+            '&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400' +
+            '&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400' +
+            '&family=Inter:wght@400;500;600;700' +
+            '&family=JetBrains+Mono:wght@400' +
+            '&family=Literata:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400' +
+            '&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400' +
+            '&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400' +
+            '&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400' +
+            '&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400' +
+            '&family=Roboto:ital,wght@0,400;0,500;0,700;1,400' +
+            '&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400' +
+            '&display=swap',
         },
       ],
     },
