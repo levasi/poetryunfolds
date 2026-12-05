@@ -79,44 +79,7 @@ async function saveProfile() {
   }
 }
 
-// ── Security ────────────────────────────────────────────────────────────────
-const pwForm = reactive({ current: '', next: '', confirm: '' })
-const showCurrent = ref(false)
-const showNew = ref(false)
-const pwLoading = ref(false)
-const pwMsg = ref<{ ok: boolean; text: string } | null>(null)
-
 const hasPassword = computed(() => user.value?.hasPassword !== false)
-
-async function savePassword() {
-  pwMsg.value = null
-  if (pwForm.next !== pwForm.confirm) {
-    pwMsg.value = { ok: false, text: t('account.passwordNewMismatch') }
-    return
-  }
-  if (hasPassword.value && !pwForm.current) {
-    pwMsg.value = { ok: false, text: t('account.passwordError') }
-    return
-  }
-  pwLoading.value = true
-  try {
-    const body: { newPassword: string; currentPassword?: string } = { newPassword: pwForm.next }
-    if (hasPassword.value) body.currentPassword = pwForm.current
-    await $fetch('/api/user/me/password', {
-      method: 'PATCH',
-      body,
-    })
-    pwMsg.value = { ok: true, text: t('account.passwordChanged') }
-    pwForm.current = ''
-    pwForm.next = ''
-    pwForm.confirm = ''
-    await fetchMe()
-  } catch {
-    pwMsg.value = { ok: false, text: t('account.passwordError') }
-  } finally {
-    pwLoading.value = false
-  }
-}
 
 // ── Reading preferences ─────────────────────────────────────────────────────
 const { fontKey, fontSizePx, lineHeight, letterSpacingEm, onReaderPreferenceChange, fontOptions } =
@@ -315,97 +278,6 @@ onMounted(() => {
           </Transition>
         </div>
       </section>
-
-      <!-- ── Security ─────────────────────────────────────────────────── -->
-      <!-- <section class="account-page__card">
-      <div class="account-page__card-head">
-        <span class="account-page__card-icon">
-          <svg class="account-page__card-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-        </span>
-        <div>
-          <h2 class="account-page__card-title">{{ t('account.securitySection') }}</h2>
-          <p class="account-page__card-desc">{{ t('account.securityDesc') }}</p>
-          <p v-if="!hasPassword" class="mt-2 text-sm text-content-secondary">{{ t('account.googleOnlyPasswordHint') }}</p>
-        </div>
-      </div>
-
-      <form class="account-page__form" @submit.prevent="savePassword">
-        <div v-if="hasPassword">
-          <label class="account-page__label">
-            {{ t('account.currentPassword') }}
-          </label>
-          <div class="relative">
-            <input
-              v-model="pwForm.current"
-              :type="showCurrent ? 'text' : 'password'"
-              required
-              autocomplete="current-password"
-              class="w-full rounded-lg border border-edge-subtle bg-surface-subtle px-4 py-3 pr-11 text-sm text-content outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
-            />
-            <button type="button" tabindex="-1" class="absolute right-3 top-1/2 -translate-y-1/2 text-content-soft transition hover:text-content" @click="showCurrent = !showCurrent">
-              <svg v-if="!showCurrent" class="account-page__card-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-              <svg v-else class="account-page__card-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>
-            </button>
-          </div>
-        </div>
-
-        <div>
-          <label class="account-page__label">
-            {{ t('account.newPassword') }}
-          </label>
-          <div class="relative">
-            <input
-              v-model="pwForm.next"
-              :type="showNew ? 'text' : 'password'"
-              :placeholder="t('account.newPasswordMin')"
-              required
-              minlength="6"
-              autocomplete="new-password"
-              class="w-full rounded-lg border border-edge-subtle bg-surface-subtle px-4 py-3 pr-11 text-sm text-content outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
-            />
-            <button type="button" tabindex="-1" class="absolute right-3 top-1/2 -translate-y-1/2 text-content-soft transition hover:text-content" @click="showNew = !showNew">
-              <svg v-if="!showNew" class="account-page__card-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-              <svg v-else class="account-page__card-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>
-            </button>
-          </div>
-        </div>
-
-        <div>
-          <label class="account-page__label">
-            {{ t('account.confirmNewPassword') }}
-          </label>
-          <input
-            v-model="pwForm.confirm"
-            type="password"
-            required
-            autocomplete="new-password"
-            class="account-page__input"
-          />
-        </div>
-
-        <Transition name="msg">
-          <p
-            v-if="pwMsg"
-            :class="pwMsg.ok ? 'bg-green-50 text-green-700' : 'bg-danger/10 text-danger'"
-            class="account-page__msg"
-          >
-            {{ pwMsg.text }}
-          </p>
-        </Transition>
-
-        <button type="submit" :disabled="pwLoading" class="ds-btn-primary disabled:opacity-50">
-          {{
-            pwLoading
-              ? t('account.savingPassword')
-              : hasPassword
-                ? t('account.savePassword')
-                : t('account.setPassword')
-          }}
-        </button>
-      </form>
-    </section> -->
 
       <!-- ── Reading preferences ────────────────────────────────────────── -->
       <section class="account-page__card">

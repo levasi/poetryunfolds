@@ -3,6 +3,8 @@
  * Client-only: call export functions from onMounted or user gestures (uses html2canvas + JSZip).
  */
 
+import { slugify } from '~/utils/slug'
+
 /** All built-in Instagram carousel visual styles (controls + templates). */
 export const CAROUSEL_THEME_IDS = [
   'minimal',
@@ -105,17 +107,6 @@ export function formatAuthorLifespan(birthYear?: number | null, deathYear?: numb
  */
 export function coverAvatarDiameterPxFromTitle(titlePx: number): number {
   return Math.round(titlePx * PHI ** 3.85)
-}
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .trim()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^\w\s-]/g, '')
-    .replace(/[\s_-]+/g, '-')
-    .replace(/^-+|-+$/g, '')
 }
 
 /**
@@ -305,6 +296,15 @@ export async function elementToPngBlob(
   })
 }
 
+async function downloadBlob(blob: Blob, filename: string): Promise<void> {
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
 export async function blobsToZipDownload(
   files: Array<{ name: string; blob: Blob }>,
   zipName: string,
@@ -313,19 +313,5 @@ export async function blobsToZipDownload(
   const zip = new JSZip()
   for (const f of files) zip.file(f.name, f.blob)
   const blob = await zip.generateAsync({ type: 'blob' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = zipName.endsWith('.zip') ? zipName : `${zipName}.zip`
-  a.click()
-  URL.revokeObjectURL(url)
-}
-
-export async function downloadBlob(blob: Blob, filename: string): Promise<void> {
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = filename
-  a.click()
-  URL.revokeObjectURL(url)
+  await downloadBlob(blob, zipName.endsWith('.zip') ? zipName : `${zipName}.zip`)
 }

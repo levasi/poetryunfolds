@@ -99,10 +99,6 @@ export async function loadWordCorpus(force = false): Promise<WordRecord[]> {
   return loadInFlight
 }
 
-export function searchWords(query: string, limit: number): WordRecord[] {
-  return queryByMode('fuzzy', query, limit)
-}
-
 export function queryByMode(
   mode: SearchMode,
   query: string,
@@ -114,10 +110,6 @@ export function queryByMode(
 }
 
 export type { SearchMode, WordSearchOptions }
-
-export function getCorpusSnapshot(): WordRecord[] {
-  return corpus ?? []
-}
 
 export function patchWordDefinitionInCorpus(id: string, definition: string | null) {
   if (!corpus) return

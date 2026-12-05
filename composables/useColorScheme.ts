@@ -1,8 +1,6 @@
 import type { AuthUser } from '~/composables/useAuth'
 import { DEFAULT_COLOR_SCHEME, isColorSchemeId, type ColorSchemeId } from '~/utils/colorScheme'
 
-export type { ColorSchemeId } from '~/utils/colorScheme'
-
 const STORAGE_KEY = 'ph-color-scheme'
 
 function schemeFromUser(u: AuthUser | null): ColorSchemeId | null {

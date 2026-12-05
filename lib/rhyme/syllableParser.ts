@@ -37,14 +37,6 @@ export function splitSyllables(word: string): string[] {
   return syllables
 }
 
-/** Last N syllables joined (lowercase). */
-export function lastSyllableCluster(word: string, count: 2 | 3 = 2): string {
-  const parts = splitSyllables(word)
-  if (parts.length === 0) return ''
-  const n = Math.min(count, parts.length)
-  return parts.slice(-n).join('')
-}
-
 export function endingLastSyllable(word: string): string {
   const parts = splitSyllables(word)
   return parts.length ? parts[parts.length - 1]! : ''
