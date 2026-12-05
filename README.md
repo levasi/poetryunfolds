@@ -22,7 +22,7 @@ Romanian literature lacks a modern place to **read, write, and share** poetry wi
 | AI     | Optional Anthropic Claude literary insight    |
 | Deploy | Vercel (Nitro)                                |
 
-Deeper reference: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+In-app docs: [/docs](https://poetryunfolds.vercel.app/docs) (stack, API, features).
 
 ## Quick start
 
@@ -94,14 +94,15 @@ GitHub Actions (`.github/workflows/ci.yml`):
 
 ```
 poetryunfolds/
-├── pages/           # poems, authors, write, carousel, account, admin
-├── components/      # reader, cards, write editor, carousel
-├── composables/     # auth, poems, favorites, carousel
-├── stores/          # Pinia write workspace
-├── lib/rhyme/       # lexicon search & syllables
-├── server/api/      # Nitro REST
-├── prisma/          # schema
-└── docs/ARCHITECTURE.md
+├── pages/                 # thin route shells (write, carousel, …)
+├── components/{write,carousel,reader,home,auth,admin,ds}/
+├── composables/{auth,reader,write,carousel,site}/
+├── utils/{auth,poem,write,carousel,docs,site}/
+├── stores/write/          # Pinia write workspace
+├── lib/rhyme/             # lexicon search & syllables
+├── server/api/            # Nitro REST
+├── prisma/                # schema
+└── pages/docs/            # in-app documentation
 ```
 
 ## Deploy (Vercel)
