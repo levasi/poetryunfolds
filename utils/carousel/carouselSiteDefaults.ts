@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { READER_FONT_STACKS } from '~/composables/useReaderPreferences'
-import type { ReaderFontKey } from '~/composables/useReaderPreferences'
+import { READER_FONT_STACKS } from '~/composables/reader/useReaderPreferences'
+import type { ReaderFontKey } from '~/composables/reader/useReaderPreferences'
 
 /** Matches `READER_FONT_OPTIONS_ORDER` / `ReaderFontKey`. */
 export const CAROUSEL_SITE_FONT_KEYS = [

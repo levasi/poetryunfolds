@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { estimateReadingTime, extractExcerpt, slugify } from '~/utils/slug'
+import { estimateReadingTime, extractExcerpt, slugify } from '~/utils/poem/slug'
 
 describe('slugify', () => {
   it('creates URL-safe slugs and folds Romanian diacritics', () => {

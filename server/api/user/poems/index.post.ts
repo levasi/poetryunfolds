@@ -3,6 +3,10 @@ import { z } from 'zod'
 import { prisma } from '~/server/utils/prisma'
 import { requireUser } from '~/server/utils/auth'
 import { slugify, uniqueSlug, estimateReadingTime, extractExcerpt } from '~/server/utils/slug'
+import {
+  invalidateAuthorDetailCaches,
+  invalidateCatalogListCaches,
+} from '~/server/utils/invalidatePublicCache'
 
 const schema = z.object({
   title: z.string().min(1).max(500).trim(),
@@ -59,6 +63,8 @@ export default defineEventHandler(async (event) => {
       poemTags: { include: { tag: true } },
     },
   })
+
+  await Promise.all([invalidateCatalogListCaches(), invalidateAuthorDetailCaches(author.slug)])
 
   return poem
 })

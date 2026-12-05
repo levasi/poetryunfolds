@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { parsePoemCarouselSettings } from '~/utils/poemCarouselFontSettings'
+import { parsePoemCarouselSettings } from '~/utils/carousel/poemCarouselFontSettings'
 
 describe('parsePoemCarouselSettings', () => {
   const valid = {

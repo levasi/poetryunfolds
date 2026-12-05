@@ -3,7 +3,7 @@ import {
   getFetchErrorDataCode,
   getFetchErrorMessage,
   getFetchErrorStatus,
-} from '~/utils/fetchApiError'
+} from '~/utils/site/fetchApiError'
 import type { AdminPoemFormModel } from '~/components/admin/AdminPoemForm.vue'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })

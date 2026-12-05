@@ -2,7 +2,7 @@
 import { z } from 'zod'
 import { prisma } from '~/server/utils/prisma'
 import { requireAdmin } from '~/server/utils/auth'
-import { SITE_OWNER_EMAIL } from '~/utils/roles'
+import { SITE_OWNER_EMAIL } from '~/utils/auth/roles'
 
 const schema = z.object({
   role: z.enum(['user', 'editor', 'moderator', 'admin']),

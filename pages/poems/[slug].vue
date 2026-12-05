@@ -3,7 +3,7 @@
  * Canonical reading UI lives on `/authors/:authorSlug?poem=:slug`.
  * Keep `/poems/:slug` for bookmarks & external links → permanent redirect.
  */
-import type { Poem } from '~/composables/usePoems'
+import type { Poem } from '~/composables/reader/usePoems'
 
 const { t } = useI18n()
 const route = useRoute()

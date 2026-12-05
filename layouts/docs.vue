@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MOBILE_TAB_BAR_CLEARANCE } from '~/utils/pageShell'
+import { MOBILE_TAB_BAR_CLEARANCE } from '~/utils/site/pageShell'
 
 const route = useRoute()
 const mobileNavOpen = ref(false)

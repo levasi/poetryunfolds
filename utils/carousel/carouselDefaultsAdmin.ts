@@ -1,4 +1,4 @@
-import { SITE_OWNER_EMAIL } from './roles'
+import { SITE_OWNER_EMAIL } from '../auth/roles'
 
 /**
  * Default owner email for saving site-wide Instagram carousel settings.

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import gsap from 'gsap'
 import { Icon } from '@iconify/vue'
-import type { Poem } from '~/composables/usePoems'
-import { useFavorites } from '~/composables/useFavorites'
-import { authorAvatarUrl } from '~/utils/authorAvatar'
-import { shareOrCopyUrl } from '~/utils/shareUrl'
+import type { Poem } from '~/composables/reader/usePoems'
+import { useFavorites } from '~/composables/reader/useFavorites'
+import { authorAvatarUrl } from '~/utils/poem/authorAvatar'
+import { shareOrCopyUrl } from '~/utils/poem/shareUrl'
 
 const props = defineProps<{
   poem: Poem

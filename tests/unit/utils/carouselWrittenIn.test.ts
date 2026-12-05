@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { parseStrictPoemWrittenYear } from '~/utils/carouselWrittenIn'
+import { parseStrictPoemWrittenYear } from '~/utils/carousel/carouselWrittenIn'
 
 describe('parseStrictPoemWrittenYear', () => {
   it('accepts valid catalog years', () => {

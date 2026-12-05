@@ -9,7 +9,7 @@ import {
   invalidatePoemCaches,
 } from '~/server/utils/invalidatePublicCache'
 import { estimateReadingTime, extractExcerpt } from '~/server/utils/slug'
-import { isPoemEditorRole, isSiteOwnerEmail } from '~/utils/roles'
+import { isPoemEditorRole, isSiteOwnerEmail } from '~/utils/auth/roles'
 
 const WRITTEN_PERIOD_MAX = 220
 

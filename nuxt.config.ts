@@ -2,7 +2,7 @@
 import { defineNuxtModule } from '@nuxt/kit'
 import { defu } from 'defu'
 import { resolve } from 'node:path'
-import { CAROUSEL_DEFAULTS_ADMIN_EMAIL } from './utils/carouselDefaultsAdmin'
+import { CAROUSEL_DEFAULTS_ADMIN_EMAIL } from './utils/carousel/carouselDefaultsAdmin'
 
 /** Nitro virtual imports are not real package exports; they must be bundled, not loaded by Node. */
 const BUNDLE_NOT_EXTERNAL = ['nitropack/runtime', 'nitro/runtime'] as const

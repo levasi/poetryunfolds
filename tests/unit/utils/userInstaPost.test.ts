@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseUserInstaPostPayload, userInstaPostBodySchema } from '~/utils/userInstaPost'
+import { parseUserInstaPostPayload, userInstaPostBodySchema } from '~/utils/carousel/userInstaPost'
 
 describe('userInstaPost', () => {
   const valid = {

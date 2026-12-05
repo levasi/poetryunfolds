@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { UserRole } from '@prisma/client'
 import { prisma } from '~/server/utils/prisma'
 import { setSessionCookie, signUserToken, USER_TOKEN_COOKIE } from '~/server/utils/auth'
-import { normalizeRole } from '~/utils/roles'
+import { normalizeRole } from '~/utils/auth/roles'
 
 const schema = z.object({
   email: z.string().email(),

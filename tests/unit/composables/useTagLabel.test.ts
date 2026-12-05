@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { tagMessageKey } from '~/composables/useTagLabel'
+import { tagMessageKey } from '~/composables/site/useTagLabel'
 
 describe('tagMessageKey', () => {
   it('maps slug to i18n key with underscores', () => {

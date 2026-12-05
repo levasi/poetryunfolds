@@ -3,7 +3,7 @@ import { prisma } from '~/server/utils/prisma'
 import {
   getDefaultCarouselSiteDefaults,
   parseCarouselSiteDefaults,
-} from '~/utils/carouselSiteDefaults'
+} from '~/utils/carousel/carouselSiteDefaults'
 
 export default defineCachedEventHandler(
   async () => {

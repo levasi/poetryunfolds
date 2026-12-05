@@ -8,7 +8,7 @@ import {
   highlightSegments,
   slideFilename,
   splitPoemIntoSlides,
-} from '~/composables/useCarouselGenerator'
+} from '~/composables/carousel/useCarouselGenerator'
 
 describe('useCarouselGenerator (pure helpers)', () => {
   describe('formatAuthorLifespan', () => {

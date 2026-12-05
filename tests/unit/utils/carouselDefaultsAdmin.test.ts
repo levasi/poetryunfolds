@@ -4,8 +4,8 @@ import {
   isCarouselSiteOwnerEmail,
   resolveCarouselDefaultsAdminEmail,
   userCanManageCarouselDefaults,
-} from '~/utils/carouselDefaultsAdmin'
-import { SITE_OWNER_EMAIL } from '~/utils/roles'
+} from '~/utils/carousel/carouselDefaultsAdmin'
+import { SITE_OWNER_EMAIL } from '~/utils/auth/roles'
 
 describe('carouselDefaultsAdmin', () => {
   it('resolves admin email from runtime or falls back to site owner', () => {

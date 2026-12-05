@@ -5,8 +5,8 @@ import {
   READER_FONT_I18N_KEYS,
   READER_FONT_OPTIONS_ORDER,
   READER_FONT_STACKS,
-} from '~/composables/useReaderPreferences'
-import type { WriteFolder, WriteProject } from '~/stores/writeProjects'
+} from '~/composables/reader/useReaderPreferences'
+import type { WriteFolder, WriteProject } from '~/stores/write/writeProjects'
 
 const props = withDefaults(
   defineProps<{

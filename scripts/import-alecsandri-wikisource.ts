@@ -16,7 +16,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { PrismaClient } from '@prisma/client'
 import { officialRomanianDiacritics } from '../server/utils/romanianDiacritics'
-import { estimateReadingTime, extractExcerpt, slugify, uniqueSlug } from '../utils/slug'
+import { estimateReadingTime, extractExcerpt, slugify, uniqueSlug } from '../utils/poem/slug'
 
 function loadEnvFromDotenv() {
   if (process.env.DATABASE_URL) return

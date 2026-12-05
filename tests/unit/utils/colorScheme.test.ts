@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { COLOR_SCHEMES, DEFAULT_COLOR_SCHEME, isColorSchemeId } from '~/utils/colorScheme'
+import { COLOR_SCHEMES, DEFAULT_COLOR_SCHEME, isColorSchemeId } from '~/utils/site/colorScheme'
 
 describe('colorScheme', () => {
   it('exposes known schemes and default', () => {

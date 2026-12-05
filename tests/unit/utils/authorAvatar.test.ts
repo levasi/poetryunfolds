@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { authorAvatarUrl, dicebearAuthorUrl } from '~/utils/authorAvatar'
+import { authorAvatarUrl, dicebearAuthorUrl } from '~/utils/poem/authorAvatar'
 
 describe('authorAvatar', () => {
   it('builds dicebear URL from slug', () => {

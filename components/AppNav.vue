@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import { isStaffRole } from '~/utils/roles'
+import { isStaffRole } from '~/utils/auth/roles'
 
 const { t } = useI18n()
 const route = useRoute()

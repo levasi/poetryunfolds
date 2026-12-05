@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import { useFavorites } from '~/composables/useFavorites'
-import { shareOrCopyUrl } from '~/utils/shareUrl'
+import { useFavorites } from '~/composables/reader/useFavorites'
+import { shareOrCopyUrl } from '~/utils/poem/shareUrl'
 
 const { t } = useI18n()
 const { toggle, isFavorite } = useFavorites()

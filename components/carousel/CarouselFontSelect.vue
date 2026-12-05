@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { ReaderFontKey } from '~/composables/useReaderPreferences'
+import type { ReaderFontKey } from '~/composables/reader/useReaderPreferences'
 import {
   READER_FONT_DESC_I18N_KEYS,
   READER_FONT_I18N_KEYS,
   READER_FONT_OPTIONS_ORDER,
-} from '~/composables/useReaderPreferences'
+} from '~/composables/reader/useReaderPreferences'
 
 const props = defineProps<{
   modelValue: ReaderFontKey

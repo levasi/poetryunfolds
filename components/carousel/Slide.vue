@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { CarouselTheme, SlideVariant } from '~/composables/useCarouselGenerator'
-import { CAROUSEL_HEIGHT, CAROUSEL_WIDTH } from '~/composables/useCarouselGenerator'
-import { READER_FONT_STACKS } from '~/composables/useReaderPreferences'
+import type { CarouselTheme, SlideVariant } from '~/composables/carousel/useCarouselGenerator'
+import { CAROUSEL_HEIGHT, CAROUSEL_WIDTH } from '~/composables/carousel/useCarouselGenerator'
+import { READER_FONT_STACKS } from '~/composables/reader/useReaderPreferences'
 import CarouselInstaTemplate from './CarouselInstaTemplate.vue'
 
 withDefaults(

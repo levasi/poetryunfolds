@@ -2,14 +2,14 @@
 import { SignJWT, jwtVerify } from 'jose'
 import type { H3Event } from 'h3'
 import { getCookie, setCookie } from 'h3'
-import type { Role } from '~/utils/roles'
+import type { Role } from '~/utils/auth/roles'
 import {
   isPoemEditorRole,
   isSiteOwnerEmail,
   isStaffRole,
   normalizeRole,
   SITE_OWNER_EMAIL,
-} from '~/utils/roles'
+} from '~/utils/auth/roles'
 
 const TOKEN_COOKIE = 'ph_admin_token'
 const USER_TOKEN_COOKIE = 'ph_user_token'

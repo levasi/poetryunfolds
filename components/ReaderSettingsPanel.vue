@@ -9,7 +9,7 @@ import {
   READER_LINE_HEIGHT_MAX,
   READER_LINE_HEIGHT_MIN,
   READER_LINE_HEIGHT_STEP,
-} from '~/composables/useReaderPreferences'
+} from '~/composables/reader/useReaderPreferences'
 
 const { t } = useI18n()
 

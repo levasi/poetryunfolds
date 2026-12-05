@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import type { Poem } from '~/composables/usePoems'
-import { useFavorites } from '~/composables/useFavorites'
-import { parseStrictPoemWrittenYear } from '~/utils/carouselWrittenIn'
+import type { Poem } from '~/composables/reader/usePoems'
+import { useFavorites } from '~/composables/reader/useFavorites'
+import { parseStrictPoemWrittenYear } from '~/utils/carousel/carouselWrittenIn'
 import {
   getFetchErrorDataCode,
   getFetchErrorMessage,
   getFetchErrorStatus,
-} from '~/utils/fetchApiError'
-import { READER_MOBILE_CLEARANCE } from '~/utils/pageShell'
-import { shareOrCopyUrl } from '~/utils/shareUrl'
+} from '~/utils/site/fetchApiError'
+import { READER_MOBILE_CLEARANCE } from '~/utils/site/pageShell'
+import { shareOrCopyUrl } from '~/utils/poem/shareUrl'
 
 const { t } = useI18n()
 

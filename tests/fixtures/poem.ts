@@ -1,4 +1,4 @@
-import type { Poem } from '~/composables/usePoems'
+import type { Poem } from '~/composables/reader/usePoems'
 
 export const fixturePoem: Poem = {
   id: 'poem-1',

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import { userCanEditPoem } from '~/server/utils/poemEditAuth'
-import { SITE_OWNER_EMAIL } from '~/utils/roles'
+import { SITE_OWNER_EMAIL } from '~/utils/auth/roles'
 
 describe('userCanEditPoem', () => {
   const poem = { submittedByUserId: 'user-1' }

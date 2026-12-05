@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import { RO_DIACRITICS } from '~/utils/writeSearch'
+import { RO_DIACRITICS } from '~/utils/write/writeSearch'
 
 defineProps<{
   canSearch: boolean

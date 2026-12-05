@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CarouselTheme } from '~/composables/useCarouselGenerator'
+import type { CarouselTheme } from '~/composables/carousel/useCarouselGenerator'
 
 withDefaults(
   defineProps<{

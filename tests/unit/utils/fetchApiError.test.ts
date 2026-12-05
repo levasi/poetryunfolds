@@ -4,7 +4,7 @@ import {
   getFetchErrorDataCode,
   getFetchErrorMessage,
   getFetchErrorStatus,
-} from '~/utils/fetchApiError'
+} from '~/utils/site/fetchApiError'
 
 describe('fetchApiError', () => {
   describe('getFetchErrorStatus', () => {

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
-import { useWriteLyricsStore } from '~/stores/writeLyrics'
-import { useWriteProjectsStore } from '~/stores/writeProjects'
+import { useWriteLyricsStore } from '~/stores/write/writeLyrics'
+import { useWriteProjectsStore } from '~/stores/write/writeProjects'
 import {
   joinWriteVerseBlocks,
   splitWriteVerseBlocks,
   type WriteColumnCount,
-} from '~/utils/writeVerseBlocks'
+} from '~/utils/write/writeVerseBlocks'
 
 const { t } = useI18n()
 const { cardStyle } = useWriteCardFont()

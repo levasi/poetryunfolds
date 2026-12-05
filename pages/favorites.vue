@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useFavorites } from '~/composables/useFavorites'
-import type { Poem } from '~/composables/usePoems'
+import { useFavorites } from '~/composables/reader/useFavorites'
+import type { Poem } from '~/composables/reader/usePoems'
 
 const { t } = useI18n()
 const { isLoggedIn } = useAuth()

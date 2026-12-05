@@ -8,11 +8,11 @@ import {
   getDefaultCarouselSiteDefaults,
   parseCarouselSiteDefaults,
   type CarouselSiteDefaultsPayload,
-} from '~/utils/carouselSiteDefaults'
+} from '~/utils/carousel/carouselSiteDefaults'
 import {
   isCarouselSiteOwnerEmail,
   userCanManageCarouselDefaults,
-} from '~/utils/carouselDefaultsAdmin'
+} from '~/utils/carousel/carouselDefaultsAdmin'
 import { invalidateCarouselDefaultsCache } from '~/server/utils/invalidatePublicCache'
 
 export default defineEventHandler(async (event) => {

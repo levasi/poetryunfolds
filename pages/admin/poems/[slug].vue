@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Poem } from '~/composables/usePoems'
-import { getFetchErrorMessage } from '~/utils/fetchApiError'
+import type { Poem } from '~/composables/reader/usePoems'
+import { getFetchErrorMessage } from '~/utils/site/fetchApiError'
 import type { AdminPoemFormModel } from '~/components/admin/AdminPoemForm.vue'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })

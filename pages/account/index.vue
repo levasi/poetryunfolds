@@ -10,8 +10,8 @@ import {
   READER_LETTER_SPACING_MAX,
   READER_LETTER_SPACING_STEP,
   type ReaderFontKey,
-} from '~/composables/useReaderPreferences'
-import { SITE_OWNER_EMAIL } from '~/utils/roles'
+} from '~/composables/reader/useReaderPreferences'
+import { SITE_OWNER_EMAIL } from '~/utils/auth/roles'
 
 definePageMeta({ layout: 'account' })
 

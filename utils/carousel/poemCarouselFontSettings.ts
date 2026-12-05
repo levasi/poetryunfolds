@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { READER_FONT_STACKS } from '~/composables/useReaderPreferences'
-import type { ReaderFontKey } from '~/composables/useReaderPreferences'
-import { CAROUSEL_SITE_FONT_KEYS } from '~/utils/carouselSiteDefaults'
+import { READER_FONT_STACKS } from '~/composables/reader/useReaderPreferences'
+import type { ReaderFontKey } from '~/composables/reader/useReaderPreferences'
+import { CAROUSEL_SITE_FONT_KEYS } from '~/utils/carousel/carouselSiteDefaults'
 
 /** Stored on `Poem.carouselFontSettings` — carousel generator state for this poem only. */
 export const poemCarouselSettingsSchema = z.object({

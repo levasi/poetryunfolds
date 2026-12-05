@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { displayNationality } from '~/utils/nationality'
+import { displayNationality } from '~/utils/poem/nationality'
 
 describe('displayNationality', () => {
   it('returns null for empty input', () => {

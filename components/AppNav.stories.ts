@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@nuxtjs/storybook'
-import type { AuthUser } from '~/composables/useAuth'
+import type { AuthUser } from '~/composables/auth/useAuth'
 import AppNav from './AppNav.vue'
 
 function withAuthUser(user: AuthUser | null) {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { CarouselTheme } from '~/composables/useCarouselGenerator'
-import { CAROUSEL_THEME_IDS } from '~/composables/useCarouselGenerator'
+import type { CarouselTheme } from '~/composables/carousel/useCarouselGenerator'
+import { CAROUSEL_THEME_IDS } from '~/composables/carousel/useCarouselGenerator'
 
 const props = defineProps<{
   modelValue: CarouselTheme

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { highlightSegments } from '~/composables/useCarouselGenerator'
+import { highlightSegments } from '~/composables/carousel/useCarouselGenerator'
 
 const props = withDefaults(
   defineProps<{

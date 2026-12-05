@@ -1,7 +1,7 @@
 // DELETE /api/admin/users/:id — remove a registered user (admin only)
 import { prisma } from '~/server/utils/prisma'
 import { requireAdmin } from '~/server/utils/auth'
-import { SITE_OWNER_EMAIL } from '~/utils/roles'
+import { SITE_OWNER_EMAIL } from '~/utils/auth/roles'
 
 export default defineEventHandler(async (event) => {
   const adminUser = await requireAdmin(event)
