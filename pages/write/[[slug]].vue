@@ -14,15 +14,8 @@ definePageMeta({
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
-const config = useRuntimeConfig()
-const requestUrl = useRequestURL()
-const configuredOrigin = String(config.public.appUrl || '')
-const siteOrigin = computed(() =>
-  configuredOrigin && !configuredOrigin.includes('localhost')
-    ? configuredOrigin
-    : requestUrl.origin || configuredOrigin,
-)
-const canonicalUrl = computed(() => new URL('/write', siteOrigin.value).href)
+const { canonicalUrl: toCanonical } = useSiteOrigin()
+const canonicalUrl = computed(() => toCanonical('/write'))
 
 useSeoMeta({
   title: () => t('write.seoTitle'),

@@ -1,5 +1,6 @@
 /** Shared draft body validation for Write → Save. */
 import { z } from 'zod'
+import { prisma } from '~/server/utils/prisma'
 
 export const draftSavedWordsSchema = z.array(z.string().trim().min(1).max(80)).max(200).default([])
 
@@ -25,4 +26,30 @@ export function normalizeSavedWords(value: unknown): string[] {
     out.push(w)
   }
   return out
+}
+
+const draftSelect = {
+  id: true,
+  title: true,
+  slug: true,
+  authorName: true,
+  language: true,
+  content: true,
+  savedWords: true,
+  folderId: true,
+  updatedAt: true,
+  createdAt: true,
+} as const
+
+/** Load one owned draft by id or slug and normalize `savedWords`. */
+export async function loadUserDraft(userId: string, where: { id: string } | { slug: string }) {
+  const d = await prisma.userPoemDraft.findFirst({
+    where: { userId, ...where },
+    select: draftSelect,
+  })
+  if (!d) throw createError({ statusCode: 404, statusMessage: 'Draft not found' })
+  return {
+    ...d,
+    savedWords: normalizeSavedWords(d.savedWords),
+  }
 }

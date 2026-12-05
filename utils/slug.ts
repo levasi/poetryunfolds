@@ -34,3 +34,26 @@ export function slugify(text: string): string {
     .replace(/[\s_-]+/g, '-')
     .replace(/^-+|-+$/g, '')
 }
+
+/** Append a short random suffix to ensure uniqueness when needed. */
+export function uniqueSlug(text: string): string {
+  const base = slugify(text)
+  const suffix = Math.random().toString(36).slice(2, 7)
+  return `${base || 'item'}-${suffix}`
+}
+
+/** Estimate reading time in seconds (average 200 wpm). */
+export function estimateReadingTime(content: string): number {
+  const words = content.trim().split(/\s+/).filter(Boolean).length
+  return Math.ceil((words / 200) * 60)
+}
+
+/** Extract excerpt: first N non-empty lines. */
+export function extractExcerpt(content: string, lines = 2): string {
+  return content
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .slice(0, lines)
+    .join('\n')
+}

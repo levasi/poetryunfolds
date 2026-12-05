@@ -25,7 +25,6 @@ import CarouselToolbarItem from '~/components/carousel/CarouselToolbarItem.vue'
 import { CAROUSEL_MOBILE_CLEARANCE } from '~/utils/pageShell'
 import { authorAvatarUrl } from '~/utils/authorAvatar'
 import type { CarouselSiteDefaultsPayload } from '~/utils/carouselSiteDefaults'
-import { CAROUSEL_FONT_WEIGHT_PRESETS } from '~/utils/carouselFontWeights'
 import { parseStrictPoemWrittenYear } from '~/utils/carouselWrittenIn'
 import {
   parsePoemCarouselSettings,
@@ -102,15 +101,8 @@ function selectAspectRatio(id: CarouselAspectRatioId) {
   nextTick(() => aspectRatioTriggerRef.value?.focus())
 }
 
-const config = useRuntimeConfig()
-const requestUrl = useRequestURL()
-const siteOrigin = computed(() => {
-  const configuredOrigin = String(config.public.appUrl || '')
-  return configuredOrigin && !configuredOrigin.includes('localhost')
-    ? configuredOrigin
-    : requestUrl.origin || configuredOrigin
-})
-const canonicalUrl = computed(() => new URL(route.path, siteOrigin.value).href)
+const { canonicalUrl: toCanonical } = useSiteOrigin()
+const canonicalUrl = computed(() => toCanonical(route.path))
 
 useSeoMeta({
   title: () => t('carousel.seoTitle'),
@@ -1449,23 +1441,10 @@ function onTouchEnd(e: TouchEvent) {
             </div>
 
             <div>
-              <div
-                class="carousel-page__font-weight-pills"
-                role="group"
-                :aria-label="t('carousel.fieldBodyFontWeight')"
-              >
-                <button
-                  v-for="w in CAROUSEL_FONT_WEIGHT_PRESETS"
-                  :key="w"
-                  type="button"
-                  class="carousel-page__font-weight-pill"
-                  :class="{ 'carousel-page__font-weight-pill--active': bodyFontWeight === w }"
-                  :aria-pressed="bodyFontWeight === w"
-                  @click="bodyFontWeight = w"
-                >
-                  {{ w }}
-                </button>
-              </div>
+              <CarouselFontWeightPills
+                v-model="bodyFontWeight"
+                :label="t('carousel.fieldBodyFontWeight')"
+              />
             </div>
 
             <div>
@@ -1671,23 +1650,10 @@ function onTouchEnd(e: TouchEvent) {
                   @toggle="toggleSettingsPanel"
                 >
                   <div>
-                    <div
-                      class="carousel-page__font-weight-pills"
-                      role="group"
-                      :aria-label="t('carousel.fieldBodyFontWeight')"
-                    >
-                      <button
-                        v-for="w in CAROUSEL_FONT_WEIGHT_PRESETS"
-                        :key="w"
-                        type="button"
-                        class="carousel-page__font-weight-pill"
-                        :class="{ 'carousel-page__font-weight-pill--active': bodyFontWeight === w }"
-                        :aria-pressed="bodyFontWeight === w"
-                        @click="bodyFontWeight = w"
-                      >
-                        {{ w }}
-                      </button>
-                    </div>
+                    <CarouselFontWeightPills
+                      v-model="bodyFontWeight"
+                      :label="t('carousel.fieldBodyFontWeight')"
+                    />
                   </div>
                 </CarouselSettingPopover>
 

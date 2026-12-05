@@ -1,9 +1,13 @@
 import { defineStore } from 'pinia'
-
-/** Remembers only which project/draft was active — not full project payloads. */
-const ACTIVE_KEY = 'poetry-unfolds-write-active-v1'
-const FOLDER_COLLAPSE_KEY = 'poetry-unfolds-write-folder-collapse-v1'
-const PROJECT_ORDER_KEY = 'poetry-unfolds-write-project-order-v1'
+import {
+  clearActivePreferenceStorage,
+  readActivePreference,
+  readCollapsedFolders,
+  readProjectOrder,
+  writeActivePreference,
+  writeCollapsedFolders,
+  writeProjectOrder,
+} from '~/utils/writeProjectsStorage'
 
 export interface WriteFolder {
   id: string
@@ -38,11 +42,6 @@ type ScratchBuffer = {
   savedWords: string[]
 }
 
-type ActivePreference = {
-  token: string
-  name: string
-}
-
 function newId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID()
@@ -66,93 +65,6 @@ function blankSessionProject(name: string, folderId: string | null = null): Writ
 
 function emptyScratch(): ScratchBuffer {
   return { title: '', lyrics: '', savedWords: [] }
-}
-
-function readActivePreference(): ActivePreference | null {
-  if (!import.meta.client) return null
-  try {
-    const raw = localStorage.getItem(ACTIVE_KEY)
-    if (!raw || !raw.trim()) return null
-    const trimmed = raw.trim()
-    if (trimmed === 'project-default') return null
-    // Legacy: plain token string
-    if (!trimmed.startsWith('{')) {
-      return { token: trimmed, name: '' }
-    }
-    const parsed = JSON.parse(trimmed) as { token?: unknown; name?: unknown }
-    const token = typeof parsed.token === 'string' ? parsed.token.trim() : ''
-    if (!token || token === 'project-default') return null
-    const name = typeof parsed.name === 'string' ? parsed.name.trim() : ''
-    return { token, name }
-  } catch {
-    return null
-  }
-}
-
-function writeActivePreference(token: string, name: string) {
-  if (!import.meta.client) return
-  try {
-    localStorage.setItem(ACTIVE_KEY, JSON.stringify({ token, name }))
-  } catch {
-    /* ignore */
-  }
-}
-
-function clearActivePreferenceStorage() {
-  if (!import.meta.client) return
-  try {
-    localStorage.removeItem(ACTIVE_KEY)
-  } catch {
-    /* ignore */
-  }
-}
-
-function readCollapsedFolders(): Set<string> {
-  if (!import.meta.client) return new Set()
-  try {
-    const raw = localStorage.getItem(FOLDER_COLLAPSE_KEY)
-    if (!raw) return new Set()
-    const parsed = JSON.parse(raw) as unknown
-    if (!Array.isArray(parsed)) return new Set()
-    return new Set(parsed.filter((x): x is string => typeof x === 'string'))
-  } catch {
-    return new Set()
-  }
-}
-
-function writeCollapsedFolders(ids: Set<string>) {
-  if (!import.meta.client) return
-  try {
-    localStorage.setItem(FOLDER_COLLAPSE_KEY, JSON.stringify([...ids]))
-  } catch {
-    /* ignore */
-  }
-}
-
-function projectOrderStorageKey(userId?: string | null): string {
-  return userId ? `${PROJECT_ORDER_KEY}:${userId}` : PROJECT_ORDER_KEY
-}
-
-function readProjectOrder(userId?: string | null): string[] {
-  if (!import.meta.client) return []
-  try {
-    const raw = localStorage.getItem(projectOrderStorageKey(userId))
-    if (!raw) return []
-    const parsed = JSON.parse(raw) as unknown
-    if (!Array.isArray(parsed)) return []
-    return parsed.filter((x): x is string => typeof x === 'string' && x.length > 0)
-  } catch {
-    return []
-  }
-}
-
-function writeProjectOrder(order: string[], userId?: string | null) {
-  if (!import.meta.client) return
-  try {
-    localStorage.setItem(projectOrderStorageKey(userId), JSON.stringify(order))
-  } catch {
-    /* ignore */
-  }
 }
 
 function projectToken(p: Pick<WriteProject, 'id' | 'draftId'>): string {

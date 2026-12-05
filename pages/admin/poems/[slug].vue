@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { Poem } from '~/composables/usePoems'
+import { getFetchErrorMessage } from '~/utils/fetchApiError'
+import type { AdminPoemFormModel } from '~/components/admin/AdminPoemForm.vue'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
 const { t } = useI18n()
-const { labelForTag } = useTagLabel()
 
 const route = useRoute()
 const router = useRouter()
@@ -17,10 +18,12 @@ if (!poem.value) throw createError({ statusCode: 404 })
 
 useSeoMeta({ title: computed(() => t('seo.adminEditPoem', { title: poem.value?.title ?? '' })) })
 
-const { data: authors } = await useFetch('/api/authors', { params: { limit: 200 } })
-const { data: tags } = await useFetch('/api/tags')
+const { data: authors } = await useFetch<{ data: { id: string; name: string }[] }>('/api/authors', {
+  params: { limit: 200 },
+})
+const { data: tags } = await useFetch<{ id: string; name: string; slug: string }[]>('/api/tags')
 
-const form = reactive({
+const form = reactive<AdminPoemFormModel>({
   title: poem.value?.title ?? '',
   content: poem.value?.content ?? '',
   authorId: poem.value?.authorId ?? '',
@@ -31,22 +34,21 @@ const form = reactive({
   tagIds: poem.value?.poemTags?.map((pt) => pt.tag.id) ?? [],
 })
 
-function toggleTag(id: string) {
-  const i = form.tagIds.indexOf(id)
-  if (i === -1) form.tagIds.push(id)
-  else form.tagIds.splice(i, 1)
-}
+const authorOptions = computed(() => authors.value?.data ?? [])
+const tagOptions = computed(() => tags.value ?? [])
 
 async function submit() {
   loading.value = true
   error.value = ''
   try {
-    await $fetch(`/api/poems/${slug}`, { method: 'PUT', body: form } as never)
+    // Typed $fetch routes only expose GET for this path; mutate via cast.
+    await $fetch(`/api/poems/${encodeURIComponent(slug)}`, {
+      method: 'PUT',
+      body: { ...form },
+    } as never)
     router.push('/admin/poems')
   } catch (err: unknown) {
-    error.value =
-      (err as { data?: { statusMessage?: string } })?.data?.statusMessage ??
-      t('admin.poemForm.updateFailed')
+    error.value = getFetchErrorMessage(err) ?? t('admin.poemForm.updateFailed')
   } finally {
     loading.value = false
   }
@@ -54,7 +56,7 @@ async function submit() {
 
 async function deletePoem() {
   if (!confirm(t('admin.poemForm.deleteConfirm'))) return
-  await $fetch(`/api/poems/${slug}`, { method: 'DELETE' } as never)
+  await $fetch(`/api/poems/${encodeURIComponent(slug)}`, { method: 'DELETE' } as never)
   router.push('/admin/poems')
 }
 </script>
@@ -79,88 +81,16 @@ async function deletePoem() {
       </button>
     </div>
 
-    <form class="admin-page__form" @submit.prevent="submit">
-      <div v-if="error" class="admin-page__error">{{ error }}</div>
-
-      <div>
-        <label class="admin-page__field-label">{{ t('admin.poemForm.title') }}</label>
-        <input v-model="form.title" type="text" required class="admin-input" />
-      </div>
-
-      <div>
-        <label class="admin-page__field-label">{{ t('admin.poemForm.author') }}</label>
-        <select v-model="form.authorId" required class="admin-input">
-          <option
-            v-for="a in (authors as { data: { id: string; name: string }[] })?.data"
-            :key="a.id"
-            :value="a.id"
-          >
-            {{ a.name }}
-          </option>
-        </select>
-      </div>
-
-      <div>
-        <label class="admin-page__field-label">{{ t('admin.poemForm.content') }}</label>
-        <textarea v-model="form.content" rows="14" required class="admin-input admin-input--mono" />
-      </div>
-
-      <div class="admin-page__year-grid">
-        <div>
-          <label class="admin-page__field-label">{{ t('admin.poemForm.language') }}</label>
-          <select v-model="form.language" class="admin-input">
-            <option value="en">{{ t('lang.en') }}</option>
-            <option value="ro">{{ t('lang.ro') }}</option>
-            <option value="fr">{{ t('lang.fr') }}</option>
-            <option value="de">{{ t('lang.de') }}</option>
-            <option value="es">{{ t('lang.es') }}</option>
-            <option value="ru">{{ t('lang.ru') }}</option>
-          </select>
-        </div>
-        <div>
-          <label class="admin-page__field-label">{{ t('admin.poemForm.source') }}</label>
-          <select v-model="form.source" class="admin-input">
-            <option value="classic">{{ t('admin.poemForm.sources.classic') }}</option>
-            <option value="user-submitted">{{ t('admin.poemForm.sources.user') }}</option>
-            <option value="imported">{{ t('admin.poemForm.sources.imported') }}</option>
-          </select>
-        </div>
-      </div>
-
-      <div>
-        <label class="admin-page__field-label">{{ t('admin.poemForm.sourceUrl') }}</label>
-        <input v-model="form.sourceUrl" type="url" class="admin-input" placeholder="https://…" />
-      </div>
-
-      <div v-if="(tags as unknown[])?.length">
-        <label class="admin-page__field-label">{{ t('admin.poemForm.tags') }}</label>
-        <div class="admin-page__tag-row">
-          <button
-            v-for="tag in tags as { id: string; name: string; slug: string }[]"
-            :key="tag.id"
-            type="button"
-            class="admin-page__tag-chip"
-            :class="form.tagIds.includes(tag.id) ? 'admin-page__tag-chip--active' : ''"
-            @click="toggleTag(tag.id)"
-          >
-            {{ labelForTag(tag.slug, tag.name) }}
-          </button>
-        </div>
-      </div>
-
-      <label class="admin-page__featured-row">
-        <input v-model="form.featured" type="checkbox" class="h-4 w-4 rounded accent-brand" />
-        <span class="admin-page__featured-label">{{ t('admin.poemForm.featuredEdit') }}</span>
-      </label>
-
-      <div class="admin-page__form-actions">
-        <button type="submit" :disabled="loading" class="admin-page__btn-brand">
-          {{ loading ? t('admin.poemForm.saving') : t('admin.poemForm.save') }}
-        </button>
-        <NuxtLink to="/admin/poems" class="admin-page__btn-ghost">{{
-          t('admin.poemForm.cancel')
-        }}</NuxtLink>
-      </div>
-    </form>
+    <AdminPoemForm
+      v-model="form"
+      :loading="loading"
+      :error="error"
+      :authors="authorOptions"
+      :tags="tagOptions"
+      :submit-label="t('admin.poemForm.save')"
+      :saving-label="t('admin.poemForm.saving')"
+      :featured-label="t('admin.poemForm.featuredEdit')"
+      @submit="submit"
+    />
   </div>
 </template>

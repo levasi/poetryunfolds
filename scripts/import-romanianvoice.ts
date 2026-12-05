@@ -24,6 +24,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { PrismaClient } from '@prisma/client'
 import { officialRomanianDiacritics } from '../server/utils/romanianDiacritics'
+import { estimateReadingTime, extractExcerpt, slugify, uniqueSlug } from '../utils/slug'
 
 function loadEnvFromDotenv() {
   if (process.env.DATABASE_URL) return
@@ -65,34 +66,6 @@ function parseArgs() {
     if (key) args[key] = val ?? 'true'
   }
   return args
-}
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .trim()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^\w\s-]/g, '')
-    .replace(/[\s_-]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-}
-
-function uniqueSlug(text: string): string {
-  return `${slugify(text)}-${Math.random().toString(36).slice(2, 7)}`
-}
-
-function estimateReadingTime(content: string): number {
-  return Math.ceil((content.trim().split(/\s+/).filter(Boolean).length / 200) * 60)
-}
-
-function extractExcerpt(content: string, lines = 2): string {
-  return content
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean)
-    .slice(0, lines)
-    .join('\n')
 }
 
 function langFromPoetPageUrl(poetUrl: string): string {

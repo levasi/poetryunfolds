@@ -1,8 +1,14 @@
 <script setup lang="ts">
+import { getFetchErrorMessage } from '~/utils/fetchApiError'
+
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
 const { t } = useI18n()
 useSeoMeta({ title: computed(() => t('seo.adminImport')) })
+
+function fetchErr(err: unknown) {
+  return getFetchErrorMessage(err) ?? String(err)
+}
 
 // ── PoetryDB import ──────────────────────────────────────────────────────────
 const pdbLoading = ref(false)
@@ -20,8 +26,7 @@ async function importPoetryDB() {
       body: { count: pdbCount.value },
     })
   } catch (err: unknown) {
-    pdbError.value =
-      (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? String(err)
+    pdbError.value = fetchErr(err)
   } finally {
     pdbLoading.value = false
   }
@@ -39,8 +44,7 @@ async function importRomanian() {
   try {
     roResult.value = await $fetch('/api/import/romanian', { method: 'POST' })
   } catch (err: unknown) {
-    roError.value =
-      (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? String(err)
+    roError.value = fetchErr(err)
   } finally {
     roLoading.value = false
   }
@@ -82,8 +86,7 @@ async function importJSON() {
   try {
     jsonResult.value = await $fetch('/api/import/bulk', { method: 'POST', body: parsed })
   } catch (err: unknown) {
-    jsonError.value =
-      (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? String(err)
+    jsonError.value = fetchErr(err)
   } finally {
     jsonLoading.value = false
   }

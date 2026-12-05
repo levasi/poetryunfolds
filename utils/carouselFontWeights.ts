@@ -2,3 +2,10 @@
 export const CAROUSEL_FONT_WEIGHT_PRESETS = [300, 400, 500, 600, 700] as const
 
 export type CarouselFontWeightPreset = (typeof CAROUSEL_FONT_WEIGHT_PRESETS)[number]
+
+/** Parse a `<select>` value into an optional font weight (`''` → `null`). */
+export function parseOptionalFontWeight(value: string): number | null {
+  if (value === '') return null
+  const n = Number(value)
+  return Number.isFinite(n) ? n : null
+}

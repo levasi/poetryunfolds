@@ -54,11 +54,7 @@ async function deleteAuthor() {
     await rawFetch(`/api/authors/${encodeURIComponent(slug)}`, { method: 'DELETE' })
     await navigateTo('/')
   } catch (err: unknown) {
-    const msg =
-      err && typeof err === 'object' && 'data' in err
-        ? String((err as { data?: { statusMessage?: string } }).data?.statusMessage ?? '')
-        : ''
-    alert(msg || t('admin.authors.updateFailed'))
+    alert(getFetchErrorMessage(err) || t('admin.authors.updateFailed'))
   } finally {
     deletingAuthor.value = false
   }

@@ -2,9 +2,8 @@
 // Admin panel: User with role admin, or legacy AdminUser row
 import bcrypt from 'bcryptjs'
 import { z } from 'zod'
-import { setCookie } from 'h3'
 import { prisma } from '~/server/utils/prisma'
-import { signAdminToken, TOKEN_COOKIE } from '~/server/utils/auth'
+import { setSessionCookie, signAdminToken, TOKEN_COOKIE } from '~/server/utils/auth'
 
 const schema = z.object({
   email: z.string().email(),
@@ -37,13 +36,7 @@ export default defineEventHandler(async (event) => {
 
     const token = await signAdminToken({ id: user.id, email: user.email })
 
-    setCookie(event, TOKEN_COOKIE, token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 60 * 60 * 24 * 7,
-      path: '/',
-    })
+    setSessionCookie(event, TOKEN_COOKIE, token)
 
     return {
       ok: true,
@@ -64,13 +57,7 @@ export default defineEventHandler(async (event) => {
 
   const token = await signAdminToken({ id: adminUser.id, email: adminUser.email })
 
-  setCookie(event, TOKEN_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    maxAge: 60 * 60 * 24 * 7,
-    path: '/',
-  })
+  setSessionCookie(event, TOKEN_COOKIE, token)
 
   return {
     ok: true,

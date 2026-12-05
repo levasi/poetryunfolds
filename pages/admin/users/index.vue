@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Role } from '~/utils/roles'
 import { SITE_OWNER_EMAIL } from '~/utils/roles'
+import { getFetchErrorMessage } from '~/utils/fetchApiError'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
@@ -75,11 +76,7 @@ async function onRoleSelect(u: AdminUser, ev: Event) {
     toast.value = { ok: true, text: t('admin.users.roleUpdated') }
     await refresh()
   } catch (err: unknown) {
-    const msg =
-      err && typeof err === 'object' && 'data' in err
-        ? (err as { data?: { statusMessage?: string } }).data?.statusMessage
-        : undefined
-    toast.value = { ok: false, text: msg || t('admin.users.roleError') }
+    toast.value = { ok: false, text: getFetchErrorMessage(err) || t('admin.users.roleError') }
     el.value = u.role
   } finally {
     updatingId.value = null
@@ -98,11 +95,7 @@ async function onDeleteUser(u: AdminUser) {
     toast.value = { ok: true, text: t('admin.users.userDeleted') }
     await refresh()
   } catch (err: unknown) {
-    const msg =
-      err && typeof err === 'object' && 'data' in err
-        ? (err as { data?: { statusMessage?: string } }).data?.statusMessage
-        : undefined
-    toast.value = { ok: false, text: msg || t('admin.users.deleteError') }
+    toast.value = { ok: false, text: getFetchErrorMessage(err) || t('admin.users.deleteError') }
   } finally {
     deletingId.value = null
   }

@@ -1,10 +1,9 @@
 // POST /api/user/register
 import bcrypt from 'bcryptjs'
 import { z } from 'zod'
-import { setCookie } from 'h3'
 import { UserRole } from '@prisma/client'
 import { prisma } from '~/server/utils/prisma'
-import { signUserToken, USER_TOKEN_COOKIE } from '~/server/utils/auth'
+import { setSessionCookie, signUserToken, USER_TOKEN_COOKIE } from '~/server/utils/auth'
 import { normalizeRole } from '~/utils/roles'
 
 const schema = z.object({
@@ -40,13 +39,7 @@ export default defineEventHandler(async (event) => {
     role: normalizeRole(user.role),
   })
 
-  setCookie(event, USER_TOKEN_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    maxAge: 60 * 60 * 24 * 7,
-    path: '/',
-  })
+  setSessionCookie(event, USER_TOKEN_COOKIE, token)
 
   return {
     ok: true,

@@ -1,4 +1,5 @@
 import type { Role } from '~/utils/roles'
+import { getFetchErrorMessage } from '~/utils/fetchApiError'
 
 // User auth composable
 export interface AuthUser {
@@ -54,9 +55,7 @@ export function useAuth() {
     } catch (err: unknown) {
       return {
         ok: false,
-        message:
-          (err as { data?: { statusMessage?: string } })?.data?.statusMessage ??
-          'Registration failed',
+        message: getFetchErrorMessage(err) ?? 'Registration failed',
       }
     } finally {
       loading.value = false
@@ -75,8 +74,7 @@ export function useAuth() {
     } catch (err: unknown) {
       return {
         ok: false,
-        message:
-          (err as { data?: { statusMessage?: string } })?.data?.statusMessage ?? 'Login failed',
+        message: getFetchErrorMessage(err) ?? 'Login failed',
       }
     } finally {
       loading.value = false

@@ -4,7 +4,7 @@ import { CAROUSEL_THEME_IDS } from '~/composables/useCarouselGenerator'
 import type { ReaderFontKey } from '~/composables/useReaderPreferences'
 import CarouselFontSelect from '~/components/carousel/CarouselFontSelect.vue'
 import type { CarouselSiteDefaultsPayload } from '~/utils/carouselSiteDefaults'
-import { CAROUSEL_FONT_WEIGHT_PRESETS } from '~/utils/carouselFontWeights'
+import { CAROUSEL_FONT_WEIGHT_PRESETS, parseOptionalFontWeight } from '~/utils/carouselFontWeights'
 import {
   isCarouselSiteOwnerEmail,
   userCanManageCarouselDefaults,
@@ -219,10 +219,7 @@ async function save() {
           class="admin-page__select"
           :value="bodyFontWeight ?? ''"
           @change="
-            bodyFontWeight =
-              ($event.target as HTMLSelectElement).value === ''
-                ? null
-                : Number(($event.target as HTMLSelectElement).value)
+            bodyFontWeight = parseOptionalFontWeight(($event.target as HTMLSelectElement).value)
           "
         >
           <option value="">{{ t('carousel.fontWeightDefault') }}</option>
@@ -241,10 +238,7 @@ async function save() {
           class="admin-page__select"
           :value="titleFontWeight ?? ''"
           @change="
-            titleFontWeight =
-              ($event.target as HTMLSelectElement).value === ''
-                ? null
-                : Number(($event.target as HTMLSelectElement).value)
+            titleFontWeight = parseOptionalFontWeight(($event.target as HTMLSelectElement).value)
           "
         >
           <option value="">{{ t('carousel.fontWeightDefault') }}</option>

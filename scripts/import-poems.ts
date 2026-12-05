@@ -10,34 +10,7 @@
  */
 
 import { PrismaClient } from '@prisma/client'
-
-// ── Helpers ──────────────────────────────────────────────────────────────────
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .trim()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/[\s_-]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-}
-
-function uniqueSlug(text: string): string {
-  return `${slugify(text)}-${Math.random().toString(36).slice(2, 7)}`
-}
-
-function estimateReadingTime(content: string): number {
-  return Math.ceil((content.trim().split(/\s+/).length / 200) * 60)
-}
-
-function extractExcerpt(content: string, lines = 2): string {
-  return content
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean)
-    .slice(0, lines)
-    .join('\n')
-}
+import { estimateReadingTime, extractExcerpt, slugify, uniqueSlug } from '../utils/slug'
 
 // ── CLI argument parsing ──────────────────────────────────────────────────────
 
