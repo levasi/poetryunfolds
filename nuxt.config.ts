@@ -238,20 +238,9 @@ export default defineNuxtConfig({
     viteEnvironmentApi: false,
   },
 
-  modules: [
-    poetryUnfoldsNitroRuntimeCache,
-    '@pinia/nuxt',
-    '@nuxtjs/i18n',
-    '@nuxtjs/storybook',
-    '@nuxt/eslint',
-  ],
-
-  storybook: {
-    host: 'http://127.0.0.1',
-    port: 6006,
-    // Run Storybook standalone: `npm run storybook` (includes its own Nuxt context).
-    enabled: false,
-  },
+  // Keep Storybook out of Nuxt modules — `@nuxtjs/storybook` breaks `nuxt prepare`
+  // (and Vercel install) via storybook core-server. Run standalone: `npm run storybook`.
+  modules: [poetryUnfoldsNitroRuntimeCache, '@pinia/nuxt', '@nuxtjs/i18n', '@nuxt/eslint'],
 
   i18n: {
     locales: [
