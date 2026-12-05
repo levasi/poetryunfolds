@@ -11,7 +11,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { PrismaClient } from '@prisma/client'
 import { fetchWikipediaPortraitUrlForAuthor } from '../server/utils/wikipediaPortrait'
-import { dicebearAuthorUrl } from '../utils/authorAvatar'
+import { dicebearAuthorUrl } from '../utils/poem/authorAvatar'
 
 function loadEnvFromDotenv() {
   if (process.env.DATABASE_URL) return

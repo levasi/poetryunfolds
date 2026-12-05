@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Poem } from '~/composables/reader/usePoems'
+import { authorAvatarUrl } from '~/utils/poem/authorAvatar'
 
 /**
  * Unified poem reading block: optional tags, title, author line, written context, ornament, body.

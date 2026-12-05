@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
 import { $fetch as rawFetch } from 'ofetch'
+import { authorAvatarUrl } from '~/utils/poem/authorAvatar'
 import { displayNationality } from '~/utils/poem/nationality'
 import { SITE_OWNER_EMAIL, isPoemEditorRoleOrSiteOwner, normalizeRole } from '~/utils/auth/roles'
 import type { Poem } from '~/composables/reader/usePoems'
