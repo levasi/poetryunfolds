@@ -55,6 +55,11 @@ function mobileLinkClass(path: string) {
   return ['app-nav__mobile-link', { 'app-nav__mobile-link--active': isActive(path) }]
 }
 
+function signOutMobile() {
+  logout()
+  mobileOpen.value = false
+}
+
 const mobileIcons = {
   home: 'heroicons:home',
   discover: 'heroicons:book-open',
@@ -362,14 +367,7 @@ const mobileIcons = {
                 </span>
                 <span>{{ t('nav.admin') }}</span>
               </NuxtLink>
-              <button
-                type="button"
-                class="app-nav__sign-out"
-                @click="
-                  logout()
-                  mobileOpen = false
-                "
-              >
+              <button type="button" class="app-nav__sign-out" @click="signOutMobile">
                 <span class="app-nav__mobile-link-icon-wrap" aria-hidden="true">
                   <Icon :icon="mobileIcons.signOut" class="app-nav__mobile-link-icon" />
                 </span>
