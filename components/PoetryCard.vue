@@ -2,6 +2,7 @@
 import { Icon } from '@iconify/vue'
 import type { Poem } from '~/composables/reader/usePoems'
 import { useFavorites } from '~/composables/reader/useFavorites'
+import { authorAvatarUrl } from '~/utils/poem/authorAvatar'
 
 const { t } = useI18n()
 
