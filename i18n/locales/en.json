@@ -432,6 +432,12 @@
     "signInToSync": "Sign in to sync across devices",
     "missingFromCatalog": "Some saved poems are no longer in the collection. Remove them from your list by clearing favorites or unfavoriting on a poem page."
   },
+  "pwa": {
+    "installMessage": "Install Poetry Unfolds on this device.",
+    "install": "Install",
+    "dismiss": "Not now",
+    "iosHint": "On iPhone: Share → Add to Home Screen."
+  },
   "auth": {
     "signInSubtitle": "Sign in to your account",
     "signUpSubtitle": "Create your account",

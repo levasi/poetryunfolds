@@ -432,6 +432,12 @@
     "signInToSync": "Autentifică-te pentru sincronizare între dispozitive",
     "missingFromCatalog": "Unele poezii salvate nu mai sunt în colecție. Poți curăța lista din „Șterge tot” sau anulând favoritele de pe pagina poeziei."
   },
+  "pwa": {
+    "installMessage": "Instalează Poetry Unfolds pe acest dispozitiv.",
+    "install": "Instalează",
+    "dismiss": "Nu acum",
+    "iosHint": "Pe iPhone: Share → Adaugă pe ecranul Home."
+  },
   "auth": {
     "signInSubtitle": "Intră în cont",
     "signUpSubtitle": "Creează cont",

@@ -10,7 +10,9 @@ useHead({
 
 <template>
   <div class="app-root">
+    <NuxtPwaManifest />
     <PageLoadingOverlay />
+    <PwaInstallHint />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

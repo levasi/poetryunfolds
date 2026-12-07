@@ -240,7 +240,74 @@ export default defineNuxtConfig({
 
   // Keep Storybook out of Nuxt modules — `@nuxtjs/storybook` breaks `nuxt prepare`
   // (and Vercel install) via storybook core-server. Run standalone: `npm run storybook`.
-  modules: [poetryUnfoldsNitroRuntimeCache, '@pinia/nuxt', '@nuxtjs/i18n', '@nuxt/eslint'],
+  modules: [
+    poetryUnfoldsNitroRuntimeCache,
+    '@pinia/nuxt',
+    '@nuxtjs/i18n',
+    '@nuxt/eslint',
+    '@vite-pwa/nuxt',
+  ],
+
+  pwa: {
+    registerType: 'autoUpdate',
+    registerWebManifestInRouteRules: true,
+    manifest: {
+      name: 'Poetry Unfolds',
+      short_name: 'Poetry',
+      description:
+        'O platformă modernă pentru a citi, descoperi și împărtăși poezie. Răsfoiește poezii clasice după stare, autor și temă.',
+      lang: 'ro',
+      display: 'standalone',
+      orientation: 'portrait-primary',
+      start_url: '/',
+      scope: '/',
+      theme_color: '#f4eee0',
+      background_color: '#f4eee0',
+      icons: [
+        {
+          src: 'pwa-192x192.png',
+          sizes: '192x192',
+          type: 'image/png',
+        },
+        {
+          src: 'pwa-512x512.png',
+          sizes: '512x512',
+          type: 'image/png',
+        },
+        {
+          src: 'pwa-512x512-maskable.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'maskable',
+        },
+      ],
+    },
+    // SSR: keep key present so the module does not inject an SPA navigateFallback.
+    generateSW: {
+      navigateFallback: undefined,
+      globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
+      runtimeCaching: [
+        {
+          urlPattern: /\/api\/.*/i,
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'poetry-api',
+            networkTimeoutSeconds: 8,
+            expiration: {
+              maxEntries: 64,
+              maxAgeSeconds: 60 * 60,
+            },
+            cacheableResponse: {
+              statuses: [0, 200],
+            },
+          },
+        },
+      ],
+    },
+    client: {
+      installPrompt: 'ph-pwa-hide-install',
+    },
+  },
 
   i18n: {
     locales: [
@@ -298,6 +365,12 @@ export default defineNuxtConfig({
   routeRules: {
     '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/favicon.svg': { headers: { 'cache-control': 'public, max-age=86400' } },
+    '/apple-touch-icon.png': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
+    '/pwa-192x192.png': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
+    '/pwa-512x512.png': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
+    '/pwa-512x512-maskable.png': {
+      headers: { 'cache-control': 'public, max-age=604800, immutable' },
+    },
     '/hero-banner.png': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
     '/mark-luceafar.svg': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
     '/_i18n/**': { headers: { 'cache-control': 'public, max-age=86400, s-maxage=86400' } },
@@ -344,9 +417,14 @@ export default defineNuxtConfig({
             'O platformă modernă pentru a citi, descoperi și împărtăși poezie. Răsfoiește poezii clasice după stare, autor și temă.',
         },
         { name: 'theme-color', content: '#f4eee0' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-title', content: 'Poetry Unfolds' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
         // Google Fonts — elegant serif + mono stack
         {
           rel: 'preconnect',

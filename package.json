@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": "^20.19.0 || ^22.13.0"
+    "node": "^20.19.0 || ^22.14.0"
   },
   "imports": {
     "#internal/nuxt/paths": "./nuxt-internal-paths.mjs"
@@ -60,6 +60,7 @@
     "@pinia/nuxt": "^0.11.0",
     "@prisma/adapter-pg": "5.22.0",
     "@prisma/client": "^5.22.0",
+    "@vite-pwa/nuxt": "^2.0.5",
     "bcryptjs": "^2.4.3",
     "fuse.js": "^7.1.0",
     "gsap": "^3.15.0",
@@ -71,6 +72,7 @@
     "pdf-parse": "^2.4.5",
     "pg": "^8.23.1",
     "pinia": "^3.0.0",
+    "rolldown": "^1.4.0",
     "vue": "^3.5.13",
     "vue-router": "^4.4.5",
     "zod": "^3.23.8"
