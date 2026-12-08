@@ -3,7 +3,7 @@
 .carousel-page {
   width: 100%;
   min-width: 0;
-  padding-top: $p-2;
+  padding-top: $p-3;
 
   @media (min-width: $bp-md) {
     padding-top: $p-4;
@@ -11,7 +11,7 @@
 }
 
 .carousel-page__toolbar {
-  margin-bottom: $m-4;
+  margin-bottom: $m-3;
   border-radius: $ph-radius-lg;
   background-color: ph-rgb(surface-raised);
   padding-block: $p-3;
