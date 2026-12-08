@@ -18,17 +18,6 @@ useSeoMeta({
   description: computed(() => t('seo.homeDesc')),
 })
 
-useHead({
-  link: [
-    {
-      rel: 'preload',
-      as: 'image',
-      href: '/hero-banner.png',
-      media: '(max-width: 1023px)',
-    },
-  ],
-})
-
 interface AuthorSpotlight {
   id: string
   name: string
@@ -102,51 +91,25 @@ async function loadRandomPoem() {
   <div class="home-page">
     <!-- Hero -->
     <section class="home-page__hero">
-      <div class="home-page__hero-stage">
-        <!-- Mobile: banner as atmospheric background -->
-        <div class="home-page__hero-bg" role="img" :aria-label="t('home.heroBannerAlt')" />
-        <div class="home-page__hero-veil" aria-hidden="true" />
-
-        <div class="home-page__hero-inner">
-          <!-- Desktop copy column -->
-          <div class="home-page__hero-copy">
-            <h1 class="home-page__title">
-              <span class="home-page__title-line">{{ t('home.heroLine1') }}</span>
-              <span class="home-page__title-line home-page__title-line--brand">{{
-                t('home.heroLine2')
-              }}</span>
-            </h1>
-            <p class="home-page__subtitle">
-              {{ t('home.subtitle') }}
-            </p>
-            <div class="home-page__cta-row">
-              <NuxtLink to="/descopera" class="ds-btn-primary home-page__cta">
-                <Icon icon="mdi:compass-outline" class="home-page__cta-icon" aria-hidden="true" />
-                {{ t('home.explorePoems') }}
-              </NuxtLink>
-              <button
-                type="button"
-                class="ds-btn-secondary home-page__cta"
-                :disabled="randomLoading"
-                :aria-busy="randomLoading"
-                @click="loadRandomPoem"
-              >
-                <span v-if="randomLoading" class="home-page__spinner" aria-hidden="true" />
-                <Icon v-else icon="mdi:dice-5" class="home-page__cta-icon" aria-hidden="true" />
-                {{ t('home.randomPoem') }}
-              </button>
-            </div>
-          </div>
-
-          <!-- Mobile: CTAs pinned to bottom of banner -->
-          <div class="home-page__cta-mobile">
-            <NuxtLink to="/descopera" class="ds-btn-primary home-page__cta-mobile-btn">
+      <div class="home-page__hero-inner">
+        <div class="home-page__hero-copy">
+          <h1 class="home-page__title">
+            <span class="home-page__title-line">{{ t('home.heroLine1') }}</span>
+            <span class="home-page__title-line home-page__title-line--brand">{{
+              t('home.heroLine2')
+            }}</span>
+          </h1>
+          <p class="home-page__subtitle">
+            {{ t('home.subtitle') }}
+          </p>
+          <div class="home-page__cta-row">
+            <NuxtLink to="/descopera" class="ds-btn-primary home-page__cta">
               <Icon icon="mdi:compass-outline" class="home-page__cta-icon" aria-hidden="true" />
               {{ t('home.explorePoems') }}
             </NuxtLink>
             <button
               type="button"
-              class="ds-btn-secondary home-page__cta-mobile-btn"
+              class="ds-btn-secondary home-page__cta"
               :disabled="randomLoading"
               :aria-busy="randomLoading"
               @click="loadRandomPoem"
@@ -156,33 +119,21 @@ async function loadRandomPoem() {
               {{ t('home.randomPoem') }}
             </button>
           </div>
-
-          <figure class="home-page__figure">
-            <div class="home-page__figure-frame">
-              <img
-                src="/hero-banner.png"
-                :alt="t('home.heroBannerAlt')"
-                width="1200"
-                height="800"
-                fetchpriority="high"
-                class="home-page__figure-img"
-              />
-            </div>
-          </figure>
         </div>
+
+        <HomeHeroPoem
+          v-if="heroPoem"
+          class="home-page__hero-poem--desktop"
+          :poem="heroPoem"
+          :loading="randomLoading"
+        />
       </div>
-      <div class="home-page__mobile-copy">
-        <h1 class="home-page__mobile-title">
-          <span class="home-page__title-line">{{ t('home.heroLine1') }}</span>
-          <span class="home-page__title-line home-page__title-line--brand">{{
-            t('home.heroLine2')
-          }}</span>
-        </h1>
-        <p class="home-page__mobile-subtitle">
-          {{ t('home.subtitle') }}
-        </p>
-      </div>
-      <HomeHeroPoem v-if="heroPoem" :poem="heroPoem" :loading="randomLoading" />
+      <HomeHeroPoem
+        v-if="heroPoem"
+        class="home-page__hero-poem--mobile"
+        :poem="heroPoem"
+        :loading="randomLoading"
+      />
       <div class="ds-masthead-rule home-page__masthead-rule" />
     </section>
 

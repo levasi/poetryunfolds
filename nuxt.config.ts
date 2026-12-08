@@ -371,7 +371,6 @@ export default defineNuxtConfig({
     '/pwa-512x512-maskable.png': {
       headers: { 'cache-control': 'public, max-age=604800, immutable' },
     },
-    '/hero-banner.png': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
     '/mark-luceafar.svg': { headers: { 'cache-control': 'public, max-age=604800, immutable' } },
     '/_i18n/**': { headers: { 'cache-control': 'public, max-age=86400, s-maxage=86400' } },
     '/api/home': {
