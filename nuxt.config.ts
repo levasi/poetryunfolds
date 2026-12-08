@@ -406,7 +406,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'Poetry Unfolds — Citește, descoperă și împărtășește poezie',
-      htmlAttrs: { lang: 'ro', 'data-color-scheme': 'paper' },
+      htmlAttrs: { lang: 'ro' },
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },

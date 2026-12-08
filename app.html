@@ -6,7 +6,16 @@
         try {
           var k = 'ph-color-scheme'
           var valid = ['paper', 'ink', 'sepia', 'qi', 'historic', 'parchment']
-          var s = localStorage.getItem(k)
+          var fromCookie = null
+          var parts = document.cookie ? document.cookie.split(';') : []
+          for (var i = 0; i < parts.length; i++) {
+            var p = parts[i].trim()
+            if (p.indexOf(k + '=') === 0) {
+              fromCookie = decodeURIComponent(p.slice(k.length + 1))
+              break
+            }
+          }
+          var s = fromCookie || localStorage.getItem(k)
           if (s && valid.indexOf(s) !== -1) {
             document.documentElement.setAttribute('data-color-scheme', s)
           } else {

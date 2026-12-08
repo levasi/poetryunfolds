@@ -2,17 +2,46 @@ import type { AuthUser } from '~/composables/auth/useAuth'
 import { DEFAULT_COLOR_SCHEME, isColorSchemeId, type ColorSchemeId } from '~/utils/site/colorScheme'
 
 const STORAGE_KEY = 'ph-color-scheme'
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 
 function schemeFromUser(u: AuthUser | null): ColorSchemeId | null {
   if (!u?.colorScheme || !isColorSchemeId(u.colorScheme)) return null
   return u.colorScheme
 }
 
+function readLocalStorage(): ColorSchemeId | null {
+  if (!import.meta.client) return null
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (raw && isColorSchemeId(raw)) return raw
+  } catch {
+    /* ignore quota / private mode */
+  }
+  return null
+}
+
 export function useColorScheme() {
   const { user, isLoggedIn } = useAuth()
-  const scheme = useState<ColorSchemeId>('color_scheme', () => DEFAULT_COLOR_SCHEME)
+  const cookie = useCookie<string | null>(STORAGE_KEY, {
+    maxAge: COOKIE_MAX_AGE,
+    sameSite: 'lax',
+    path: '/',
+  })
 
-  function applyToDom(id: ColorSchemeId) {
+  const scheme = useState<ColorSchemeId>('color_scheme', () => {
+    if (cookie.value && isColorSchemeId(cookie.value)) return cookie.value
+    return DEFAULT_COLOR_SCHEME
+  })
+
+  useHead({
+    htmlAttrs: {
+      'data-color-scheme': () => scheme.value,
+    },
+  })
+
+  function persist(id: ColorSchemeId) {
+    scheme.value = id
+    cookie.value = id
     if (!import.meta.client) return
     document.documentElement.setAttribute('data-color-scheme', id)
     try {
@@ -23,38 +52,34 @@ export function useColorScheme() {
   }
 
   function applyScheme(id: ColorSchemeId) {
-    scheme.value = id
-    applyToDom(id)
+    persist(id)
     scheduleSaveToAccount()
   }
 
-  /** Sync Vue state from DOM (set by inline script before paint) or localStorage */
-  function hydrate() {
-    if (!import.meta.client) return
-    const fromDom = document.documentElement.getAttribute('data-color-scheme')
-    if (fromDom && isColorSchemeId(fromDom)) {
-      scheme.value = fromDom
-      return
-    }
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY)
-      if (raw && isColorSchemeId(raw)) {
-        scheme.value = raw
-        document.documentElement.setAttribute('data-color-scheme', raw)
-      }
-    } catch {
-      /* ignore */
-    }
-  }
-
+  /** Prefer account → cookie → localStorage (migrate into cookie for next SSR). */
   function syncFromUserOrLocal() {
     const fromUser = schemeFromUser(user.value)
     if (fromUser) {
-      scheme.value = fromUser
-      applyToDom(fromUser)
+      persist(fromUser)
       return
     }
-    hydrate()
+
+    if (cookie.value && isColorSchemeId(cookie.value)) {
+      persist(cookie.value)
+      return
+    }
+
+    const fromStorage = readLocalStorage()
+    if (fromStorage) {
+      persist(fromStorage)
+      return
+    }
+
+    persist(DEFAULT_COLOR_SCHEME)
+  }
+
+  function hydrate() {
+    syncFromUserOrLocal()
   }
 
   let saveTimer: ReturnType<typeof setTimeout> | null = null
