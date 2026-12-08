@@ -47,3 +47,20 @@
   top: 50%;
   transform: translateY(-50%);
 }
+
+.search-bar--compact {
+  .search-bar__icon {
+    left: 0.75rem;
+  }
+
+  .search-bar__input {
+    padding: $p-2 $p-9 $p-2 2.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    box-shadow: none;
+  }
+
+  .search-bar__clear {
+    right: 0.5rem;
+  }
+}

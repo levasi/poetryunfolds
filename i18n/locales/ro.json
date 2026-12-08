@@ -407,6 +407,7 @@
   "search": {
     "title": "Căutare",
     "placeholder": "Caută poezii, autori, teme…",
+    "navPlaceholder": "Caută…",
     "clear": "Șterge căutarea",
     "noResults": "Nu s-au găsit poezii pentru „{q}”",
     "tryBrowse": "Încearcă alte cuvinte sau răsfoiește după",
@@ -415,7 +416,9 @@
     "oneResult": "1 rezultat pentru „{q}”",
     "manyResults": "{count} rezultate pentru „{q}”",
     "prompt": "Scrie pentru a căuta în colecție.",
-    "error": "Căutarea a eșuat"
+    "error": "Căutarea a eșuat",
+    "poets": "Poeți",
+    "poems": "Poezii"
   },
   "favorites": {
     "title": "Favorite",
@@ -641,7 +644,8 @@
     "savingPoemEdit": "Se salvează…",
     "cancelPoemEdit": "Renunță",
     "poemTitleRequired": "Introdu un titlu.",
-    "poemEditFailed": "Nu s-au putut salva modificările. Încearcă din nou."
+    "poemEditFailed": "Nu s-au putut salva modificările. Încearcă din nou.",
+    "poemInvalidReplacementChars": "Textul conține caractere invalide (�). Rescrie literele lipsă (ă, â, î, ș, ț) și salvează din nou."
   },
   "insight": {
     "title": "Interpretare",

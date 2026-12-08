@@ -1,11 +1,17 @@
 <script setup lang="ts">
 const { t } = useI18n()
 
-const props = defineProps<{
-  modelValue?: string
-  placeholder?: string
-  autofocus?: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    modelValue?: string
+    placeholder?: string
+    autofocus?: boolean
+    compact?: boolean
+  }>(),
+  {
+    compact: false,
+  },
+)
 
 const emit = defineEmits<{
   'update:modelValue': [value: string]
@@ -36,7 +42,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <form class="search-bar" @submit.prevent="onSubmit">
+  <form class="search-bar" :class="{ 'search-bar--compact': compact }" @submit.prevent="onSubmit">
     <svg
       class="search-bar__icon"
       fill="none"

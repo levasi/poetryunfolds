@@ -44,6 +44,173 @@
   margin-bottom: $m-4;
   font-size: 0.875rem;
   color: ph-rgb(content-muted);
+
+  &--desktop {
+    display: none;
+
+    @media (min-width: $bp-md) {
+      display: block;
+    }
+  }
+}
+
+.search-page__mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+
+  @media (min-width: $bp-md) {
+    display: none;
+  }
+}
+
+.search-page__desktop {
+  display: none;
+
+  @media (min-width: $bp-md) {
+    display: block;
+  }
+}
+
+.search-page__section {
+  min-width: 0;
+}
+
+.search-page__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: $m-3;
+}
+
+.search-page__section-title {
+  margin-bottom: $m-3;
+  font-family: $ph-font-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: ph-rgb(content);
+
+  .search-page__section-head & {
+    margin-bottom: 0;
+  }
+}
+
+.search-page__section-meta {
+  font-size: 0.75rem;
+  color: ph-rgb(content-muted);
+}
+
+.search-page__carousel {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: $p-4;
+  scrollbar-width: none;
+  margin-inline: -$p-4;
+  padding-block: $p-1 $p-2;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &--poems {
+    gap: 1rem;
+    align-items: stretch;
+  }
+}
+
+// Real flex spacers — padding-inline collapses on overflow-x flex rows.
+// Negative margin cancels `gap` so the first/last card align with page inset.
+.search-page__carousel-spacer {
+  flex: 0 0 $p-4;
+  width: $p-4;
+  min-width: $p-4;
+  height: 1px;
+  pointer-events: none;
+
+  &:first-child {
+    margin-inline-end: -0.75rem;
+  }
+
+  &:last-child {
+    margin-inline-start: -0.75rem;
+  }
+}
+
+.search-page__carousel--poems .search-page__carousel-spacer {
+  &:first-child {
+    margin-inline-end: -1rem;
+  }
+
+  &:last-child {
+    margin-inline-start: -1rem;
+  }
+}
+
+.search-page__poet-chip {
+  display: inline-flex;
+  width: 7.5rem;
+  min-height: 2.75rem;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  scroll-snap-align: start;
+  border-radius: $ph-radius-lg;
+  border: 1px solid ph-rgb(edge-subtle);
+  background-color: ph-rgb(surface-raised);
+  padding: $p-3;
+  text-align: center;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: ph-rgb(edge);
+    box-shadow: var(--shadow-ds-card);
+  }
+}
+
+.search-page__poet-avatar {
+  height: 3.5rem;
+  width: 3.5rem;
+  border-radius: $ph-radius-full;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px ph-rgb(edge-subtle);
+}
+
+.search-page__poet-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-family: $ph-font-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: ph-rgb(content);
+}
+
+.search-page__poet-count {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  color: ph-rgb(content-muted);
+}
+
+.search-page__poem-slide {
+  flex: 0 0 min(82vw, 18rem);
+  width: min(82vw, 18rem);
+  scroll-snap-align: start;
+
+  > * {
+    height: 100%;
+  }
 }
 
 .search-page__grid {
