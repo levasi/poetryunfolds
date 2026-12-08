@@ -2,11 +2,7 @@
 
 .write-tools {
   flex-shrink: 0;
-  padding-block: $p-3;
-
-  @media (min-width: $bp-md) {
-    padding-block: $p-4;
-  }
+  padding-block: $ph-space-3;
 }
 
 .write-tools__row {

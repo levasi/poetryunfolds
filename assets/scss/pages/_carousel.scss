@@ -4,10 +4,6 @@
   width: 100%;
   min-width: 0;
   padding-top: $p-3;
-
-  @media (min-width: $bp-md) {
-    padding-top: $p-4;
-  }
 }
 
 .carousel-page__toolbar {
@@ -144,16 +140,16 @@
 .carousel-page__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
+  gap: $ph-space-4;
 
   @media (min-width: $bp-lg) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
-    gap: 2rem;
+    gap: $ph-space-8;
   }
 
   @media (min-width: 1280px) {
-    gap: 2.5rem;
+    gap: $ph-space-3;
   }
 }
 

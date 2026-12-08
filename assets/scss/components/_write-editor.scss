@@ -19,17 +19,16 @@
 }
 
 .write-editor__label {
-  font-family: $ph-font-serif;
+  font-family: $ph-font-sans;
   font-size: 0.875rem;
   font-weight: 600;
-  text-transform: uppercase;
   letter-spacing: 0.025em;
   color: ph-rgb(content-muted);
 }
 
 .write-editor__title-input {
-  margin-block: $m-2;
   width: 100%;
+  margin-bottom: $ph-space-4;
   border-radius: $ph-radius-sm;
   background-color: rgb(var(--color-surface-subtle) / 0.5);
   padding: $p-2 $p-3;
