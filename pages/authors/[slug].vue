@@ -121,7 +121,9 @@ async function loadActivePoem(s: string | null) {
   poemPending.value = true
   poemLoadFailed.value = false
   try {
-    activePoem.value = await $fetch<Poem>(`/api/poems/${encodeURIComponent(s)}`)
+    activePoem.value = await $fetch<Poem>(`/api/poems/${encodeURIComponent(s)}`, {
+      headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' },
+    })
   } catch {
     activePoem.value = null
     poemLoadFailed.value = true
@@ -131,12 +133,6 @@ async function loadActivePoem(s: string | null) {
 }
 
 watch(selectedSlug, loadActivePoem, { immediate: true })
-
-/** Other titles under the poem panel (“Mai multe de …”), excluding the active one. */
-const MORE_WORKS_LIMIT = 12
-const moreWorks = computed(() =>
-  works.value.filter((w) => w.slug !== selectedSlug.value).slice(0, MORE_WORKS_LIMIT),
-)
 
 function selectWork(workSlug: string) {
   router.replace({ query: { ...route.query, poem: workSlug } })
@@ -212,11 +208,14 @@ const canAddPoemFromBibliography = computed(() => {
   return r === 'admin' || r === 'editor'
 })
 
-function onPoemUpdated(updated: Poem) {
+async function onPoemUpdated(updated: Poem) {
   activePoem.value = {
     ...updated,
     navigation: activePoem.value?.navigation ?? updated.navigation,
   }
+  // Refetch so a soft refresh cannot resurrect a stale HTTP/Nitro poem payload.
+  const slug = updated.slug || selectedSlug.value
+  if (slug) await loadActivePoem(slug)
   const entry = data.value?.works?.find((w) => w.slug === updated.slug)
   if (entry) entry.title = updated.title
   authorFetchNonce.value += 1
@@ -879,24 +878,6 @@ async function submitNewPoemFromModal() {
               </p>
             </div>
           </div>
-
-          <section
-            v-if="moreWorks.length && author"
-            class="author-page__more"
-            aria-labelledby="author-more-heading"
-          >
-            <h3 id="author-more-heading" class="author-page__more-title">
-              {{ t('poem.moreBy', { name: author.name }) }}
-            </h3>
-            <ul class="author-page__more-list" role="list">
-              <li v-for="w in moreWorks" :key="w.slug">
-                <button type="button" class="author-page__more-item" @click="selectWork(w.slug)">
-                  <span class="author-page__more-item-title">{{ w.title }}</span>
-                  <PoemCarouselIcon :slug="w.slug" size="sm" class="shrink-0" />
-                </button>
-              </li>
-            </ul>
-          </section>
         </div>
       </section>
 

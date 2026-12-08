@@ -5,9 +5,15 @@ import { isStaffRole } from '~/utils/auth/roles'
 export function usePublicCacheInvalidation() {
   const { user } = useAuth()
 
-  async function invalidatePublicCachesIfStaff() {
+  async function invalidatePublicCachesIfStaff(opts?: { poemSlug?: string; authorSlug?: string }) {
     if (!isStaffRole(user.value?.role)) return
-    await $fetch('/api/admin/invalidate-cache', { method: 'POST' })
+    await $fetch('/api/admin/invalidate-cache', {
+      method: 'POST',
+      body: {
+        ...(opts?.poemSlug ? { poemSlug: opts.poemSlug } : {}),
+        ...(opts?.authorSlug ? { authorSlug: opts.authorSlug } : {}),
+      },
+    })
     useState<Poem[]>('home-for-you-poems', () => []).value = []
     useState<Poem[]>('discover-newest-poems', () => []).value = []
   }

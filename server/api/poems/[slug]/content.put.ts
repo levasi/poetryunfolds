@@ -71,6 +71,15 @@ export default defineEventHandler(async (event) => {
 
   const { content, title, writtenYear, writtenPeriod } = parsed.data
 
+  if (typeof content === 'string' && content.includes('\uFFFD')) {
+    throw createError({
+      statusCode: 400,
+      statusMessage:
+        'Poem text contains invalid replacement characters (\uFFFD). Re-type the broken letters (ă, â, î, ș, ț) and save again.',
+      data: { code: 'INVALID_UNICODE_REPLACEMENT' },
+    })
+  }
+
   let writtenPeriodOut: string | null | undefined
   if (writtenPeriod !== undefined) {
     writtenPeriodOut =

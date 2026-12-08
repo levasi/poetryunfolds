@@ -4,6 +4,9 @@ import { withResolvedAuthorPortrait } from '~/server/utils/authorPortrait'
 
 export default defineCachedEventHandler(
   async (event) => {
+    // Browser/CDN must not keep poem bodies after content edits (diacritics fixes, etc.).
+    setHeader(event, 'cache-control', 'private, no-store')
+
     const slug = getRouterParam(event, 'slug')
 
     const poem = await prisma.poem.findUnique({
@@ -62,7 +65,8 @@ export default defineCachedEventHandler(
   {
     name: 'api-poem-by-slug',
     maxAge: 45,
-    swr: true,
+    // Do not serve stale bodies while refreshing — editors fix diacritics and refresh immediately.
+    swr: false,
     getKey: (event) => `poem:${getRouterParam(event, 'slug') ?? ''}`,
   },
 )

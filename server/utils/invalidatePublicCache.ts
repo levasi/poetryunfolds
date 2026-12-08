@@ -11,11 +11,14 @@ function escapeCacheKey(key: string) {
   return String(key).replace(/\W/g, '')
 }
 
+/** Matches nitropack `defineCachedFunction` key: `[base, group, name, key+".json"].join(":")`. */
 const HANDLER_BASE = '/cache:nitro/handlers'
 
 function handlerStorageKey(handlerName: string, escapedKeyPart: string) {
   return `${HANDLER_BASE}:${handlerName}:${escapedKeyPart}.json`
 }
+
+/** Nitro `defineCachedEventHandler` already escapeKey()'s getKey — pass the raw getKey string. */
 
 async function removeKeysWithPrefix(prefix: string) {
   const storage = useStorage()

@@ -168,7 +168,10 @@ async function savePoemEdit() {
       ...res.poem,
       navigation: props.poem.navigation,
     }
-    await invalidatePublicCachesIfStaff().catch(() => {})
+    await invalidatePublicCachesIfStaff({
+      poemSlug: props.poem.slug,
+      authorSlug: props.poem.author?.slug,
+    }).catch(() => {})
     emit('updated', fresh)
     editingPoem.value = false
     titleDraft.value = fresh.title
@@ -180,6 +183,13 @@ async function savePoemEdit() {
     if (status === 409 || code === 'DUPLICATE_POEM_TITLE') {
       alert(t('authors.duplicatePoemTitle'))
       return
+    }
+    if (status === 400 || code === 'INVALID_UNICODE_REPLACEMENT') {
+      const msg = getFetchErrorMessage(err)
+      if (msg?.includes('\uFFFD') || code === 'INVALID_UNICODE_REPLACEMENT') {
+        alert(t('viewer.poemInvalidReplacementChars'))
+        return
+      }
     }
     alert(getFetchErrorMessage(err) || t('viewer.poemEditFailed'))
   } finally {

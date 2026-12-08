@@ -288,18 +288,11 @@ export default defineNuxtConfig({
       globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}'],
       runtimeCaching: [
         {
+          // Never cache API in the service worker — poem/author edits must show on refresh.
           urlPattern: /\/api\/.*/i,
-          handler: 'NetworkFirst',
+          handler: 'NetworkOnly',
           options: {
             cacheName: 'poetry-api',
-            networkTimeoutSeconds: 8,
-            expiration: {
-              maxEntries: 64,
-              maxAgeSeconds: 60 * 60,
-            },
-            cacheableResponse: {
-              statuses: [0, 200],
-            },
           },
         },
       ],
@@ -390,8 +383,9 @@ export default defineNuxtConfig({
     },
     '/api/poems/random': { headers: { 'cache-control': 'private, no-store' } },
     '/api/poems/by-ids': { headers: { 'cache-control': 'private, no-store' } },
+    // Single-poem GET must not be HTTP-cached — editors fix diacritics and expect refresh to match DB.
     '/api/poems/**': {
-      headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' },
+      headers: { 'cache-control': 'private, no-store' },
     },
     '/api/authors': {
       headers: { 'cache-control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' },
