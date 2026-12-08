@@ -27,6 +27,27 @@ function titleForPath(title: string): string {
   return title.trim().replace(/\s+/g, '_')
 }
 
+function foldName(value: string): string {
+  return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+}
+
+function personSurname(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  return foldName(parts[parts.length - 1] ?? '')
+}
+
+/**
+ * OpenSearch returns near-homonyms ("George Filip" → Georg Philipp Telemann).
+ * Accept a page only when the surname is its own word in the title.
+ */
+export function wikipediaTitleMatchesPerson(pageTitle: string, personName: string): boolean {
+  const surname = personSurname(personName)
+  if (surname.length < 3) return true
+  const title = foldName(pageTitle)
+  const escaped = surname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`).test(title)
+}
+
 async function fetchJson<T>(url: string): Promise<T | null> {
   try {
     const res = await fetch(url, { headers: { 'User-Agent': UA } })
@@ -40,12 +61,17 @@ async function fetchJson<T>(url: string): Promise<T | null> {
 async function getSummaryThumbnail(
   wiki: (typeof WIKIS)[number],
   title: string,
+  personName: string,
 ): Promise<string | null> {
   const path = encodeURIComponent(titleForPath(title))
   const url = `https://${wiki}.wikipedia.org/api/rest_v1/page/summary/${path}`
-  const data = await fetchJson<{ type?: string; thumbnail?: { source?: string } }>(url)
+  const data = await fetchJson<{ type?: string; title?: string; thumbnail?: { source?: string } }>(
+    url,
+  )
   if (!data) return null
   if (data.type === 'disambiguation') return null
+  const resolved = data.title?.trim() || title
+  if (!wikipediaTitleMatchesPerson(resolved, personName)) return null
   const src = data.thumbnail?.source
   if (!src || !isTrustedPortraitUrl(src)) return null
   return normalizeHttps(src)
@@ -76,12 +102,13 @@ export async function fetchWikipediaPortraitUrl(name: string): Promise<string | 
   if (!q) return null
 
   for (const wiki of WIKIS) {
-    const direct = await getSummaryThumbnail(wiki, q)
+    const direct = await getSummaryThumbnail(wiki, q, q)
     if (direct) return direct
 
     const titles = await openSearchTitles(wiki, q)
     for (const title of titles) {
-      const thumb = await getSummaryThumbnail(wiki, title)
+      if (!wikipediaTitleMatchesPerson(title, q)) continue
+      const thumb = await getSummaryThumbnail(wiki, title, q)
       if (thumb) return thumb
     }
   }
@@ -113,12 +140,15 @@ export async function fetchWikipediaPortraitUrlForAuthor(
 async function getSummaryExtract(
   wiki: (typeof WIKIS)[number],
   title: string,
+  personName: string,
 ): Promise<string | null> {
   const path = encodeURIComponent(titleForPath(title))
   const url = `https://${wiki}.wikipedia.org/api/rest_v1/page/summary/${path}`
-  const data = await fetchJson<{ type?: string; extract?: string }>(url)
+  const data = await fetchJson<{ type?: string; title?: string; extract?: string }>(url)
   if (!data) return null
   if (data.type === 'disambiguation') return null
+  const resolved = data.title?.trim() || title
+  if (!wikipediaTitleMatchesPerson(resolved, personName)) return null
   const ex = data.extract?.trim()
   return ex && ex.length > 40 ? ex : null
 }
@@ -129,12 +159,13 @@ export async function fetchWikipediaBiography(name: string): Promise<string | nu
   if (!q) return null
 
   for (const wiki of WIKIS) {
-    const direct = await getSummaryExtract(wiki, q)
+    const direct = await getSummaryExtract(wiki, q, q)
     if (direct) return direct
 
     const titles = await openSearchTitles(wiki, q)
     for (const title of titles) {
-      const ex = await getSummaryExtract(wiki, title)
+      if (!wikipediaTitleMatchesPerson(title, q)) continue
+      const ex = await getSummaryExtract(wiki, title, q)
       if (ex) return ex
     }
   }
