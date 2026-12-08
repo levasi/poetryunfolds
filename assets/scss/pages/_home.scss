@@ -214,10 +214,26 @@
   text-align: left;
 }
 
+.home-page__hero-poem-more {
+  display: block;
+  margin-top: $m-4;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: ph-rgb(brand);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--color-brand) / 0.35);
+  text-underline-offset: 2px;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: ph-rgb(content);
+  }
+}
+
 .home-page__hero-poem-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.25rem;
   margin-top: $m-6;
 }
@@ -231,13 +247,11 @@
     background-color 0.15s ease;
 
   &:hover {
-    background-color: ph-rgb(brand-tint);
     color: ph-rgb(brand);
   }
 
   &--liked {
     color: ph-rgb(brand);
-    background-color: ph-rgb(brand-tint);
   }
 }
 

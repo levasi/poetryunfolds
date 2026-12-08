@@ -8,6 +8,12 @@ import { copyTextToClipboard } from '~/utils/poem/shareUrl'
 const props = defineProps<{
   poem: Poem
   loading?: boolean
+  /** Shared across random poems — persists when the user expands/collapses. */
+  expanded?: boolean
+}>()
+
+const emit = defineEmits<{
+  'update:expanded': [value: boolean]
 }>()
 
 const { t } = useI18n()
@@ -27,6 +33,21 @@ const authorHref = computed(() =>
 )
 
 const authorAvatar = computed(() => (props.poem.author ? authorAvatarUrl(props.poem.author) : ''))
+
+/** Collapse long random poems so the hero stays short; expand in place. */
+const HERO_POEM_MAX_LINES = 19
+
+const isExpanded = computed({
+  get: () => props.expanded ?? false,
+  set: (value: boolean) => emit('update:expanded', value),
+})
+
+const poemLines = computed(() => props.poem.content.split('\n'))
+const needsShowMore = computed(() => poemLines.value.length > HERO_POEM_MAX_LINES)
+const displayedContent = computed(() => {
+  if (!needsShowMore.value || isExpanded.value) return props.poem.content
+  return poemLines.value.slice(0, HERO_POEM_MAX_LINES).join('\n')
+})
 
 const shareOpen = ref(false)
 const copied = ref(false)
@@ -108,8 +129,17 @@ onUnmounted(() => {
       </span>
     </NuxtLink>
     <div class="poem-body home-page__hero-poem-body" :style="poemBodyStyle">
-      {{ poem.content }}
+      {{ displayedContent }}
     </div>
+    <button
+      v-if="needsShowMore"
+      type="button"
+      class="home-page__hero-poem-more"
+      :aria-expanded="isExpanded"
+      @click="isExpanded = !isExpanded"
+    >
+      {{ isExpanded ? t('home.showLess') : t('home.showMore') }}
+    </button>
 
     <div class="home-page__hero-poem-actions">
       <PoemCarouselIcon :slug="poem.slug" size="sm" />

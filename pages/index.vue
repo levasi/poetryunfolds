@@ -69,6 +69,8 @@ const { data: heroPoem } = await useFetch<Poem>('/api/poems/random', {
 })
 
 const randomLoading = ref(false)
+/** Hero show-more preference — kept across random poem swaps. */
+const heroPoemExpanded = ref(false)
 
 async function loadRandomPoem() {
   if (randomLoading.value) return
@@ -123,6 +125,7 @@ async function loadRandomPoem() {
 
         <HomeHeroPoem
           v-if="heroPoem"
+          v-model:expanded="heroPoemExpanded"
           class="home-page__hero-poem--desktop"
           :poem="heroPoem"
           :loading="randomLoading"
@@ -130,6 +133,7 @@ async function loadRandomPoem() {
       </div>
       <HomeHeroPoem
         v-if="heroPoem"
+        v-model:expanded="heroPoemExpanded"
         class="home-page__hero-poem--mobile"
         :poem="heroPoem"
         :loading="randomLoading"
