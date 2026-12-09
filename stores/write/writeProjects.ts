@@ -7,6 +7,7 @@ import {
   writeActivePreference,
   writeCollapsedFolders,
   writeProjectOrder,
+  WRITE_PROJECT_ORDER_KEY,
 } from '~/utils/write/writeProjectsStorage'
 
 export interface WriteFolder {
@@ -255,6 +256,26 @@ export const useWriteProjectsStore = defineStore('writeProjects', () => {
       },
       { flush: 'post' },
     )
+  }
+
+  /**
+   * Wipe all account-bound write state (sign-out / account switch / deletion):
+   * in-memory projects, folders, editor buffer and the remembered active project.
+   */
+  function resetForSignOut() {
+    projects.value = []
+    folders.value = []
+    currentProjectId.value = null
+    projectOrder.value = []
+    clearScratch()
+    clearActivePreference()
+    if (import.meta.client) {
+      try {
+        localStorage.removeItem(WRITE_PROJECT_ORDER_KEY)
+      } catch {
+        /* ignore */
+      }
+    }
   }
 
   /**
@@ -630,6 +651,7 @@ export const useWriteProjectsStore = defineStore('writeProjects', () => {
     lastActiveToken,
     displayProjectName,
     init,
+    resetForSignOut,
     syncRemoteDrafts,
     ensureListedProject,
     createProject,
