@@ -172,6 +172,26 @@ function nitropackSsrBundlePlugin(): import('vite').Plugin {
   }
 }
 
+const GOOGLE_FONTS_CORE =
+  'https://fonts.googleapis.com/css2' +
+  '?family=Courier+Prime:ital,wght@0,400;0,700;1,400' +
+  '&family=Inter:wght@400;500;600;700' +
+  '&family=JetBrains+Mono:wght@400' +
+  '&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400' +
+  '&display=swap'
+
+const GOOGLE_FONTS_EXTRA =
+  'https://fonts.googleapis.com/css2' +
+  '?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400' +
+  '&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400' +
+  '&family=Literata:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400' +
+  '&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400' +
+  '&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400' +
+  '&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400' +
+  '&family=Roboto:ital,wght@0,400;0,500;0,700;1,400' +
+  '&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400' +
+  '&display=swap'
+
 export default defineNuxtConfig({
   /**
    * Default `localhost` so the URL matches typical browser bookmarks and auth cookies (host-only).
@@ -418,29 +438,13 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
-        // Google Fonts — elegant serif + mono stack
-        {
-          rel: 'preconnect',
-          href: 'https://fonts.googleapis.com',
-        },
-        {
-          rel: 'stylesheet',
-          href:
-            'https://fonts.googleapis.com/css2' +
-            '?family=Courier+Prime:ital,wght@0,400;0,700;1,400' +
-            '&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400' +
-            '&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400' +
-            '&family=Inter:wght@400;500;600;700' +
-            '&family=JetBrains+Mono:wght@400' +
-            '&family=Literata:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400' +
-            '&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400' +
-            '&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400' +
-            '&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400' +
-            '&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400' +
-            '&family=Roboto:ital,wght@0,400;0,500;0,700;1,400' +
-            '&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400' +
-            '&display=swap',
-        },
+        // Google Fonts — loaded without blocking first paint (media=print → all on load).
+        // Core: design-system faces (tokens). Extra: reader font picker only.
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        { rel: 'preload', as: 'style', href: GOOGLE_FONTS_CORE },
+        { rel: 'stylesheet', href: GOOGLE_FONTS_CORE, media: 'print', onload: "this.media='all'" },
+        { rel: 'stylesheet', href: GOOGLE_FONTS_EXTRA, media: 'print', onload: "this.media='all'" },
       ],
     },
   },
