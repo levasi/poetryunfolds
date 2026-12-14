@@ -1,11 +1,14 @@
 // GET /api/user/me
 import { prisma } from '~/server/utils/prisma'
-import { requireUser } from '~/server/utils/auth'
+import { getUserFromEvent } from '~/server/utils/auth'
 
 export default defineEventHandler(async (event) => {
-  const tokenUser = await requireUser(event)
+  // Anonymous visitors get 200 + null (not 401) so every logged-out page load
+  // does not log a failed request in the browser console.
+  const tokenUser = await getUserFromEvent(event)
+  if (!tokenUser) return null
   const row = await prisma.user.findUnique({ where: { id: tokenUser.id } })
-  if (!row) throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
+  if (!row) return null
   return {
     id: row.id,
     email: row.email,
