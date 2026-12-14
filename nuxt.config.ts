@@ -266,7 +266,23 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxt/eslint',
     '@vite-pwa/nuxt',
+    '@sentry/nuxt/module',
   ],
+
+  // Sentry build options: source maps upload only when SENTRY_AUTH_TOKEN is set (e.g. on Vercel).
+  sentry: {
+    org: process.env.SENTRY_ORG,
+    project: process.env.SENTRY_PROJECT,
+    authToken: process.env.SENTRY_AUTH_TOKEN,
+    telemetry: false,
+    // Off: it force-bundles `pg`, which breaks at startup (circular init with @prisma/adapter-pg).
+    // Errors and HTTP traces still work; only automatic DB spans are lost.
+    buildTimeInstrumentation: false,
+    // Uploaded maps are deleted from the build output so they are never publicly served.
+    sourcemaps: { filesToDeleteAfterUpload: ['.output/public/**/*.map'] },
+  },
+  // Hidden client source maps (no sourceMappingURL) only when they will be uploaded to Sentry.
+  sourcemap: { client: process.env.SENTRY_AUTH_TOKEN ? 'hidden' : false },
 
   pwa: {
     registerType: 'autoUpdate',
@@ -368,6 +384,11 @@ export default defineNuxtConfig({
         process.env.NUXT_PUBLIC_CAROUSEL_DEFAULTS_ADMIN_EMAIL || CAROUSEL_DEFAULTS_ADMIN_EMAIL,
       /** Vercel Speed Insights script is only served on Vercel deployments (VERCEL=1 at build). */
       speedInsights: process.env.VERCEL === '1',
+      /** Sentry error tracking; empty DSN keeps it off. Override at runtime with NUXT_PUBLIC_SENTRY_DSN. */
+      sentry: {
+        dsn: process.env.NUXT_PUBLIC_SENTRY_DSN || '',
+        environment: process.env.VERCEL_ENV || process.env.NODE_ENV || 'development',
+      },
     },
   },
 

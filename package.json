@@ -60,6 +60,7 @@
     "@pinia/nuxt": "^0.11.0",
     "@prisma/adapter-pg": "5.22.0",
     "@prisma/client": "^5.22.0",
+    "@sentry/nuxt": "^11.27.0",
     "@vite-pwa/nuxt": "^2.0.5",
     "bcryptjs": "^2.4.3",
     "fuse.js": "^7.1.0",
