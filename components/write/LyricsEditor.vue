@@ -908,6 +908,3 @@ onBeforeUnmount(() => {
 </template>
 
 <style src="./LyricsEditor.css"></style>
-
-<!-- Shared `write-tools__modal` styles (delete-verse dialog). -->
-<style src="./WriteToolsBar.css"></style>
