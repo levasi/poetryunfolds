@@ -1,0 +1,196 @@
+.carousel-toolbar-item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.carousel-toolbar-item__tooltip {
+  pointer-events: none;
+  position: absolute;
+  z-index: 50;
+  width: max-content;
+  max-width: min(13rem, 100vw - 1rem);
+  border-radius: var(--ph-radius-md);
+  border: 1px solid rgb(var(--color-edge-subtle));
+  background-color: rgb(var(--color-surface-overlay));
+  padding: var(--ph-space-1-5) var(--ph-space-2-5);
+  text-align: left;
+  opacity: 0;
+  box-shadow: var(--shadow-ds-popover);
+  transition: opacity 0.15s ease;
+}
+.carousel-toolbar-item:hover .carousel-toolbar-item__tooltip,
+.carousel-toolbar-item:focus-within .carousel-toolbar-item__tooltip {
+  opacity: 1;
+}
+.carousel-toolbar-item__tooltip--right {
+  left: 100%;
+  top: 50%;
+  margin-left: var(--ph-space-2);
+  transform: translateY(-50%);
+}
+.carousel-toolbar-item__tooltip--left {
+  right: 100%;
+  top: 50%;
+  margin-right: var(--ph-space-2);
+  transform: translateY(-50%);
+}
+.carousel-toolbar-item__tooltip--bottom {
+  top: 100%;
+  left: 50%;
+  margin-top: var(--ph-space-2);
+  transform: translateX(-50%);
+}
+
+.carousel-toolbar-item__label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.375;
+  color: rgb(var(--color-content));
+}
+
+.carousel-toolbar-item__hint {
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  line-height: 1.375;
+  color: rgb(var(--color-content-muted));
+}
+
+.carousel-font-select {
+  width: 100%;
+  appearance: none;
+  text-align: center;
+  padding-inline: var(--ph-space-4);
+  padding-block: var(--ph-space-2-5);
+}
+.carousel-font-select::-ms-expand {
+  display: none;
+}
+
+.carousel-slide-brand {
+  pointer-events: none;
+  position: absolute;
+  bottom: 2rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  z-index: 10;
+  text-align: center;
+  font-size: 36px;
+  letter-spacing: 0.04em;
+  word-break: break-all;
+}
+.carousel-slide-brand--minimal {
+  color: #888878;
+}
+.carousel-slide-brand--dark {
+  color: #666658;
+}
+.carousel-slide-brand--gradient {
+  color: rgba(255, 255, 255, 0.55);
+}
+.carousel-slide-brand--neon {
+  color: rgba(16, 185, 129, 0.75);
+}
+.carousel-slide-brand--parchment {
+  color: rgba(146, 64, 14, 0.5);
+}
+.carousel-slide-brand--ocean {
+  color: rgba(103, 232, 249, 0.7);
+}
+.carousel-slide-brand--sunset {
+  color: rgba(255, 255, 255, 0.6);
+}
+.carousel-slide-brand--editorial {
+  color: #a1a1aa;
+}
+.carousel-slide-brand--forest {
+  color: rgba(52, 211, 153, 0.65);
+}
+.carousel-slide-brand--cosmos {
+  color: rgba(167, 139, 250, 0.75);
+}
+
+.carousel-verse-blank {
+  display: block;
+  min-height: 0.55em;
+}
+
+.carousel-verse-line {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.carousel-slide-cta {
+  display: flex;
+  max-width: 920px;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  text-align: center;
+}
+@media (min-width: 640px) {
+  .carousel-slide-cta {
+    gap: 3rem;
+  }
+}
+
+.carousel-slide-cta__row {
+  line-height: 1.35;
+}
+
+.carousel-insta__cover,
+.carousel-insta__cta {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.carousel-insta__cover--relative,
+.carousel-insta__cta--relative {
+  position: relative;
+}
+
+.carousel-insta__verse {
+  white-space: pre-wrap;
+}
+
+.carousel-setting {
+  flex-shrink: 0;
+}
+
+.carousel-setting__trigger {
+  border-radius: var(--ph-radius-md);
+}
+.carousel-setting__trigger--active {
+  border-color: rgb(var(--color-brand));
+  background-color: rgb(var(--color-brand) / 0.12);
+  color: rgb(var(--color-brand));
+}
+
+.carousel-setting__panel {
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: var(--ph-radius-md);
+  border: 1px solid rgb(var(--color-edge-subtle));
+  background-color: rgb(var(--color-surface-raised));
+  padding: 0.875rem;
+  box-shadow: var(--shadow-ds-popover);
+}
+
+.carousel-setting__title {
+  margin: 0 0 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(var(--color-content-muted));
+}
+
+.carousel-setting__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}

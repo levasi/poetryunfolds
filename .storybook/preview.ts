@@ -1,6 +1,6 @@
 import type { Preview } from '@nuxtjs/storybook'
 import '../assets/css/color-schemes.css'
-import '../assets/scss/main.scss'
+import '../assets/css/main.css'
 
 const preview: Preview = {
   parameters: {

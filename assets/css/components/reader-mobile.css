@@ -1,0 +1,44 @@
+.reader-mobile-actions {
+  pointer-events: none;
+  position: fixed;
+  inset-inline: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  padding: var(--ph-space-4);
+  bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  .reader-mobile-actions {
+    display: none;
+  }
+}
+
+.reader-mobile-actions__pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: var(--ph-radius-full);
+  border: 1px solid rgb(var(--color-edge-subtle));
+  background-color: rgb(var(--color-surface-overlay) / 0.95);
+  padding: var(--ph-space-1-5) var(--ph-space-2);
+  box-shadow: var(--shadow-ds-popover);
+  backdrop-filter: blur(12px);
+}
+
+.reader-mobile-actions__btn {
+  min-height: 2.75rem !important;
+  min-width: 2.75rem !important;
+  border-radius: var(--ph-radius-full) !important;
+  border-color: transparent;
+}
+.reader-mobile-actions__btn--liked {
+  color: rgb(var(--color-brand));
+}
+
+.reader-mobile-actions__icon {
+  width: var(--ph-icon-size-md);
+  height: var(--ph-icon-size-md);
+  flex-shrink: 0;
+}

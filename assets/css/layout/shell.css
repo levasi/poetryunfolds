@@ -1,0 +1,103 @@
+@charset "UTF-8";
+/* ── Page shell (layouts) ─────────────────────────────────────────────────── */
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  min-width: 0;
+  background-color: rgb(var(--color-surface-page));
+}
+
+.page-shell__main {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.page-shell__main--keyboard-open {
+  padding-bottom: var(--ph-space-2);
+}
+@media (min-width: 768px) {
+  .page-shell__main--keyboard-open {
+    padding-bottom: var(--ph-space-14);
+  }
+}
+
+.page-shell--static-nav .app-nav {
+  position: static;
+}
+
+@media (min-width: 768px) {
+  .page-shell__main--desktop-pad {
+    padding-bottom: var(--ph-space-14);
+  }
+}
+
+.page-shell__inset {
+  margin-inline: auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding-inline: var(--ph-space-4);
+}
+@media (min-width: 768px) {
+  .page-shell__inset {
+    padding-inline: var(--ph-space-8);
+  }
+}
+@media (min-width: 1024px) {
+  .page-shell__inset {
+    padding-inline: var(--ph-space-10);
+  }
+}
+
+.page-shell__footer {
+  display: none;
+}
+@media (min-width: 768px) {
+  .page-shell__footer {
+    display: block;
+  }
+}
+
+.page-shell__tab-clearance {
+  padding-bottom: calc(var(--ph-space-22) + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  .page-shell__tab-clearance {
+    padding-bottom: var(--ph-space-14);
+  }
+}
+
+/* Used alone (e.g. sheets) — mobile tab clearance without desktop override */
+.pb-mobile-tab {
+  padding-bottom: calc(var(--ph-space-22) + env(safe-area-inset-bottom, 0px));
+}
+
+.pb-reader-mobile {
+  padding-bottom: calc(10.75rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  .pb-reader-mobile {
+    padding-bottom: var(--ph-space-0);
+  }
+}
+
+.pb-carousel-mobile {
+  padding-bottom: calc(var(--ph-space-22) + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  .pb-carousel-mobile {
+    padding-bottom: var(--ph-space-16);
+  }
+}
+
+.author-edit-bar-clearance {
+  padding-bottom: calc(9rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  .author-edit-bar-clearance {
+    padding-bottom: 9rem;
+  }
+}

@@ -1,0 +1,192 @@
+.admin-layout {
+  min-height: 100vh;
+  width: 100%;
+  background-color: rgb(var(--color-surface-page));
+}
+
+.admin-layout__mobile-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(var(--color-edge-subtle));
+  background-color: rgb(var(--color-surface-raised) / 0.95);
+  padding: var(--ph-space-3) var(--ph-space-4);
+  backdrop-filter: blur(12px);
+}
+@media (min-width: 768px) {
+  .admin-layout__mobile-header {
+    display: none;
+  }
+}
+
+.admin-layout__menu-icon {
+  width: var(--ph-icon-size-md);
+  height: var(--ph-icon-size-md);
+  flex-shrink: 0;
+}
+
+.admin-layout__body {
+  display: flex;
+  width: 100%;
+}
+
+.admin-layout__sidebar {
+  position: sticky;
+  top: 0;
+  display: none;
+  height: 100vh;
+  width: 14rem;
+  flex-shrink: 0;
+  flex-direction: column;
+  border-right: 1px solid rgb(var(--color-edge-subtle));
+  background-color: rgb(var(--color-surface-raised));
+  box-shadow: var(--shadow-ds-nav);
+}
+@media (min-width: 768px) {
+  .admin-layout__sidebar {
+    display: flex;
+  }
+}
+
+.admin-layout__brand {
+  border-bottom: 1px solid rgb(var(--color-edge-subtle));
+  padding: var(--ph-space-5);
+}
+
+.admin-layout__brand-link {
+  display: block;
+}
+
+.admin-layout__brand-label {
+  margin-top: var(--ph-space-1);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  color: rgb(var(--color-content-soft));
+}
+
+.admin-layout__nav {
+  flex: 1 1 auto;
+  padding: var(--ph-space-4) var(--ph-space-3);
+}
+
+.admin-layout__nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: var(--ph-radius-md);
+  padding: var(--ph-space-2) var(--ph-space-3);
+  font-size: 0.875rem;
+  color: rgb(var(--color-content-muted));
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+.admin-layout__nav-link + .admin-layout__nav-link {
+  margin-top: var(--ph-space-1);
+}
+.admin-layout__nav-link:hover {
+  background-color: rgb(var(--color-surface-subtle));
+  color: rgb(var(--color-content));
+}
+.admin-layout__nav-link--active {
+  background-color: rgb(var(--color-brand-tint));
+  color: rgb(var(--color-content));
+  box-shadow: 0 0 0 1px rgb(var(--color-brand) / 0.25);
+}
+
+.admin-layout__nav-icon {
+  width: var(--ph-icon-size-md);
+  height: var(--ph-icon-size-md);
+  flex-shrink: 0;
+}
+
+.admin-layout__footer {
+  border-top: 1px solid rgb(var(--color-edge-subtle));
+  padding: var(--ph-space-4);
+}
+
+.admin-layout__user-email {
+  margin-bottom: var(--ph-space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  color: rgb(var(--color-content-soft));
+}
+
+.admin-layout__logout {
+  width: 100%;
+  border-radius: var(--ph-radius-md);
+  border: 1px solid rgb(var(--color-edge-subtle));
+  background-color: rgb(var(--color-surface-raised));
+  padding: var(--ph-space-1-5) var(--ph-space-3);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.01em;
+  color: rgb(var(--color-content-muted));
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+.admin-layout__logout:hover {
+  border-color: rgb(var(--color-danger-soft));
+  color: rgb(var(--color-danger));
+}
+
+.admin-layout__main {
+  min-height: 100vh;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: var(--ph-space-6) var(--ph-space-4);
+}
+@media (min-width: 768px) {
+  .admin-layout__main {
+    padding: var(--ph-space-8);
+  }
+}
+@media (min-width: 1024px) {
+  .admin-layout__main {
+    padding-inline: var(--ph-space-10);
+  }
+}
+
+.admin-layout__sheet-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: var(--ph-radius-md);
+  padding: var(--ph-space-3);
+  font-size: 0.875rem;
+  color: rgb(var(--color-content-secondary));
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+.admin-layout__sheet-link + .admin-layout__sheet-link {
+  margin-top: var(--ph-space-1);
+}
+.admin-layout__sheet-link:hover {
+  background-color: rgb(var(--color-surface-subtle));
+}
+.admin-layout__sheet-link--active {
+  background-color: rgb(var(--color-brand-tint));
+  font-weight: 500;
+  color: rgb(var(--color-content));
+}
+
+.admin-layout__sheet-footer {
+  margin-top: var(--ph-space-6);
+  border-top: 1px solid rgb(var(--color-edge-subtle));
+  padding-top: var(--ph-space-4);
+}
+
+.admin-layout__sheet-logout {
+  width: 100%;
+}

@@ -7,13 +7,13 @@ import { readdir, readFile, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 
 const ROOT = new URL('..', import.meta.url).pathname
-const SCAN_DIRS = [join(ROOT, 'components'), join(ROOT, 'pages'), join(ROOT, 'layouts')]
-const SCAN_FILES = [
-  join(ROOT, 'app.vue'),
-  join(ROOT, 'error.vue'),
-  join(ROOT, 'assets/scss/main.scss'),
-  join(ROOT, 'assets/scss/_custom.scss'),
+const SCAN_DIRS = [
+  join(ROOT, 'components'),
+  join(ROOT, 'pages'),
+  join(ROOT, 'layouts'),
+  join(ROOT, 'assets/css'),
 ]
+const SCAN_FILES = [join(ROOT, 'app.vue'), join(ROOT, 'error.vue')]
 const SKIP_SUFFIXES = ['.stories.ts', '.stories.tsx', '.stories.js', '.stories.jsx']
 const LEGACY_RE =
   /(?:^|[^\w-])(?:(?:hover|focus|active|group-hover):)?(?:bg|text|border|ring|accent|divide|from|to|via|placeholder)-(?:ink|gold|rose)-/
@@ -27,10 +27,7 @@ async function walk(dir) {
       if (entry.name === 'node_modules' || entry.name === '.output') continue
       files.push(...(await walk(path)))
     } else if (
-      (entry.name.endsWith('.vue') ||
-        entry.name.endsWith('.ts') ||
-        entry.name.endsWith('.css') ||
-        entry.name.endsWith('.scss')) &&
+      (entry.name.endsWith('.vue') || entry.name.endsWith('.ts') || entry.name.endsWith('.css')) &&
       !SKIP_SUFFIXES.some((s) => entry.name.endsWith(s))
     ) {
       files.push(path)

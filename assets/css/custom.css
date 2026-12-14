@@ -1,0 +1,42 @@
+/* Hand-written overrides / new utilities. */
+/* Prefer semantic classes in `layout/` and `pages/` partials. */
+@keyframes ph-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ph-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ph-spinner {
+  display: inline-block;
+  width: var(--ph-icon-size-md);
+  height: var(--ph-icon-size-md);
+  flex-shrink: 0;
+  animation: ph-spin 1s linear infinite;
+  border-radius: var(--ph-radius-full);
+  border: 2px solid rgb(var(--color-edge-subtle));
+  border-top-color: rgb(var(--color-brand));
+}
+.ph-spinner--lg {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.app-root {
+  min-height: 100vh;
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+  background-color: rgb(var(--color-surface-page));
+  color: rgb(var(--color-content));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

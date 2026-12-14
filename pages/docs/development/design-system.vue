@@ -15,18 +15,18 @@ useHead({ title: 'Design system — Poetry Unfolds documentation' })
 
       <h2>Sources of truth</h2>
       <ul>
-        <li><code>assets/scss/main.scss</code> — SCSS entry (runtime)</li>
+        <li><code>assets/css/main.css</code> — global CSS entry (plain CSS, no preprocessor)</li>
         <li>
-          <code>assets/scss/design-system/_design-system.scss</code> — <code>.ds-*</code> classes,
+          <code>assets/css/design-system/design-system.css</code> — <code>.ds-*</code> classes,
           masonry, poem body
         </li>
         <li>
-          <code>assets/scss/design-system/_tokens.scss</code> +
+          <code>assets/css/design-system/tokens.css</code> +
           <code>assets/css/color-schemes.css</code> — theme variables
         </li>
         <li>
-          <code>assets/scss/design-system/_carousel-export.scss</code> — static utilities for
-          carousel canvas export only
+          <code>assets/css/design-system/carousel-export.css</code> — static utilities for carousel
+          canvas export only
         </li>
         <li><code>components/ds/</code> — reusable Vue primitives</li>
       </ul>

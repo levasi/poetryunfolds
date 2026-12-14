@@ -1,0 +1,38 @@
+.poem-carousel-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ph-radius-sm);
+  color: rgb(var(--color-content-soft));
+  transition: color 0.15s ease;
+}
+.poem-carousel-icon:hover {
+  color: rgb(var(--color-brand));
+}
+.poem-carousel-icon:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(var(--color-brand) / 0.4);
+}
+.poem-carousel-icon--xs {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+.poem-carousel-icon--sm {
+  height: 1.75rem;
+  width: 1.75rem;
+}
+.poem-carousel-icon--md {
+  height: 2.25rem;
+  width: 2.25rem;
+}
+.poem-carousel-icon--lg {
+  height: 2.75rem;
+  width: 2.75rem;
+}
+
+.poem-carousel-icon__glyph {
+  width: var(--ph-icon-size-md);
+  height: var(--ph-icon-size-md);
+  flex-shrink: 0;
+}

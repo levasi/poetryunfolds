@@ -226,7 +226,7 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ['~/assets/css/color-schemes.css', '~/assets/scss/main.scss'],
+  css: ['~/assets/css/main.css'],
 
   vite: {
     server: {

@@ -1,0 +1,46 @@
+.mobile-tab-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  /* Above reader-settings (210) / quick-read (200) so settings can be toggled while reading. */
+  z-index: 220;
+  border-top: 1px solid rgb(var(--color-edge-subtle));
+  background-color: rgb(var(--color-surface-raised) / 0.95);
+  padding-top: var(--ph-space-1);
+  padding-bottom: max(var(--ph-space-2), env(safe-area-inset-bottom));
+  box-shadow: 0 -2px 16px -8px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(12px);
+}
+@media (min-width: 768px) {
+  .mobile-tab-bar {
+    display: none;
+  }
+}
+
+.mobile-tab-bar__inner {
+  margin-inline: auto;
+  display: flex;
+  max-width: 32rem;
+  align-items: stretch;
+  justify-content: space-around;
+}
+
+.mobile-tab-bar__item {
+  display: flex;
+  min-height: 3rem;
+  min-width: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--ph-space-1);
+  color: rgb(var(--color-content-muted));
+  transition: color 0.15s ease;
+}
+.mobile-tab-bar__item--active {
+  color: rgb(var(--color-brand));
+}
+
+.mobile-tab-bar__icon {
+  font-size: var(--ph-icon-size-lg);
+}

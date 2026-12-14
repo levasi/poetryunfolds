@@ -1,0 +1,23 @@
+.auth-page__banner {
+  margin-bottom: var(--ph-space-4);
+}
+
+.auth-page__google {
+  margin-bottom: var(--ph-space-2);
+}
+
+.auth-page__footer {
+  margin-top: var(--ph-space-6);
+  text-align: center;
+  font-size: 0.875rem;
+  color: rgb(var(--color-content-secondary));
+}
+
+.auth-page__link {
+  font-weight: 500;
+  color: rgb(var(--color-brand));
+  text-underline-offset: 2px;
+}
+.auth-page__link:hover {
+  text-decoration: underline;
+}

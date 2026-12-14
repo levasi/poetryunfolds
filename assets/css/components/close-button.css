@@ -1,0 +1,16 @@
+.close-button {
+  flex-shrink: 0;
+  border-color: rgb(var(--color-edge-subtle));
+  min-height: 2rem;
+  min-width: 2rem;
+}
+.close-button--md {
+  min-height: 2.25rem;
+  min-width: 2.25rem;
+}
+
+.close-button__icon {
+  width: var(--ph-icon-size-md);
+  height: var(--ph-icon-size-md);
+  flex-shrink: 0;
+}

@@ -1,0 +1,202 @@
+.ds-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+@media (min-width: 768px) {
+  .ds-sheet {
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+}
+
+.ds-sheet__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgb(var(--color-content) / 0.25);
+  backdrop-filter: blur(1px);
+}
+
+.ds-sheet-panel {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  width: 100%;
+  max-height: 85dvh;
+  flex-direction: column;
+  border-top-left-radius: var(--ph-radius-xl);
+  border-top-right-radius: var(--ph-radius-xl);
+  border-top: 1px solid rgb(var(--color-edge-subtle));
+  background-color: rgb(var(--color-surface-overlay));
+  box-shadow: var(--shadow-ds-popover);
+}
+@media (min-width: 768px) {
+  .ds-sheet-panel {
+    height: 100%;
+    max-height: none;
+    width: 380px;
+    max-width: 90vw;
+    border-radius: 0;
+    border-top: 0;
+    border-left: 1px solid rgb(var(--color-edge-subtle));
+  }
+}
+
+.ds-sheet__handle {
+  margin-inline: auto;
+  margin-bottom: var(--ph-space-3);
+  margin-top: var(--ph-space-2);
+  height: 0.25rem;
+  width: 2.5rem;
+  border-radius: var(--ph-radius-full);
+  background-color: rgb(var(--color-edge-strong));
+}
+@media (min-width: 768px) {
+  .ds-sheet__handle {
+    display: none;
+  }
+}
+
+.ds-sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgb(var(--color-edge-subtle));
+  padding: var(--ph-space-3) var(--ph-space-4);
+}
+@media (min-width: 768px) {
+  .ds-sheet__header {
+    padding-inline: var(--ph-space-5);
+  }
+}
+
+.ds-sheet__title {
+  font-family: var(--ph-font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: rgb(var(--color-content));
+}
+
+.ds-sheet__title-spacer {
+  flex: 1 1 0%;
+}
+
+.ds-sheet__body {
+  min-height: 0;
+  flex: 1 1 0%;
+  overflow-y: auto;
+  padding: var(--ph-space-4);
+  /* Clear the fixed mobile tab bar (z-index above the sheet). */
+  padding-bottom: calc(var(--ph-space-22) + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  .ds-sheet__body {
+    padding-inline: var(--ph-space-5);
+    padding-bottom: var(--ph-space-5);
+  }
+}
+
+.ds-empty__fleuron {
+  margin-bottom: var(--ph-space-6);
+}
+
+.ds-empty__title {
+  font-family: var(--ph-font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: rgb(var(--color-content));
+}
+
+.ds-empty__description {
+  margin-top: var(--ph-space-2);
+  max-width: 24rem;
+  font-size: 0.8125rem;
+  color: rgb(var(--color-content-muted));
+}
+
+.ds-empty__actions {
+  margin-top: var(--ph-space-6);
+}
+
+.ds-fleuron {
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: rgb(var(--color-brand) / 0.45);
+}
+
+.ds-fleuron__line {
+  height: 1px;
+  flex: 1 1 0%;
+  background-color: currentColor;
+}
+
+.ds-fleuron__star {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+  color: rgb(var(--color-brand));
+}
+
+.ds-skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ds-skeleton-stack__line--eyebrow {
+  height: 0.75rem;
+  width: 25%;
+}
+.ds-skeleton-stack__line--title {
+  height: 1.25rem;
+  width: 75%;
+}
+.ds-skeleton-stack__line--body {
+  height: 1rem;
+  width: 100%;
+}
+.ds-skeleton-stack__line--short {
+  width: 83.333%;
+}
+
+.ds-banner__icon {
+  margin-top: 0.125rem;
+  width: var(--ph-icon-size-md);
+  height: var(--ph-icon-size-md);
+  flex-shrink: 0;
+}
+.ds-banner__icon--danger {
+  color: rgb(var(--color-danger));
+}
+.ds-banner__icon--success {
+  color: rgb(var(--color-success));
+}
+.ds-banner__icon--info {
+  color: rgb(var(--color-brand));
+}
+
+.ds-banner__body {
+  min-width: 0;
+  flex: 1 1 0%;
+}
+
+.ds-banner__title {
+  font-weight: 500;
+  color: rgb(var(--color-content));
+}
+
+.ds-banner__content {
+  color: rgb(var(--color-content-secondary));
+}
+.ds-banner__content--spaced {
+  margin-top: 0.125rem;
+}

@@ -1,0 +1,74 @@
+/*
+ * Poetry Unfolds — global CSS entry (plain CSS, no preprocessor).
+ * Order matters: later files win specificity ties. Vite inlines these @imports at build time.
+ * Breakpoints (media queries can't use custom properties): md = 768px, lg = 1024px.
+ */
+@import './color-schemes.css';
+@import './design-system/tokens.css';
+
+/* design-system */
+@import './design-system/preflight.css';
+
+/* base */
+@import './base.css';
+
+/* design-system */
+@import './design-system/helpers.css';
+@import './design-system/design-system.css';
+@import './design-system/carousel-export.css';
+
+/* layout */
+@import './layout/shell.css';
+@import './layout/mobile-tab-bar.css';
+@import './layout/app-nav.css';
+@import './layout/account.css';
+@import './layout/admin.css';
+@import './layout/auth.css';
+@import './layout/docs.css';
+@import './layout/carousel.css';
+
+/* components */
+@import './components/alert.css';
+@import './components/app-footer.css';
+@import './components/app-logo.css';
+@import './components/auth.css';
+@import './components/carousel.css';
+@import './components/close-button.css';
+@import './components/color-scheme.css';
+@import './components/docs.css';
+@import './components/ds-sheet.css';
+@import './components/favorites-flash.css';
+@import './components/home-authors.css';
+@import './components/language-switch.css';
+@import './components/page-loading.css';
+@import './components/pwa-install.css';
+@import './components/pagination.css';
+@import './components/poem-carousel-icon.css';
+@import './components/poem-reader.css';
+@import './components/poem-reels.css';
+@import './components/poem-title.css';
+@import './components/poetry-card.css';
+@import './components/poetry-viewer.css';
+@import './components/reader-mobile.css';
+@import './components/reader-settings.css';
+@import './components/search-bar.css';
+@import './components/tag-badge.css';
+@import './components/write-editor.css';
+@import './components/write-tools.css';
+
+/* pages */
+@import './pages/home.css';
+@import './pages/search.css';
+@import './pages/favorites.css';
+@import './pages/auth.css';
+@import './pages/discover.css';
+@import './pages/author.css';
+@import './pages/poem.css';
+@import './pages/carousel.css';
+@import './pages/account.css';
+@import './pages/admin.css';
+@import './pages/docs.css';
+@import './pages/write.css';
+
+/* base */
+@import './custom.css';

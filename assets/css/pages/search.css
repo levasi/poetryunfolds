@@ -1,0 +1,220 @@
+@charset "UTF-8";
+.search-page {
+  min-width: 0;
+  padding-top: var(--ph-space-5);
+  animation: ph-fade-in 0.6s ease-out;
+}
+
+.search-page__header {
+  margin-bottom: var(--ph-space-6);
+}
+
+.search-page__title {
+  font-family: var(--ph-font-serif);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: rgb(var(--color-content));
+}
+
+.search-page__prompt {
+  margin-top: var(--ph-space-1);
+  font-size: 0.875rem;
+  color: rgb(var(--color-content-muted));
+}
+
+.search-page__bar {
+  margin-bottom: var(--ph-space-6);
+}
+
+.search-page__alert {
+  margin-bottom: var(--ph-space-4);
+  font-size: 0.875rem;
+  color: rgb(var(--color-danger));
+}
+
+.search-page__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: var(--ph-space-4);
+}
+
+.search-page__meta {
+  margin-bottom: var(--ph-space-4);
+  font-size: 0.875rem;
+  color: rgb(var(--color-content-muted));
+}
+.search-page__meta--desktop {
+  display: none;
+}
+@media (min-width: 768px) {
+  .search-page__meta--desktop {
+    display: block;
+  }
+}
+
+.search-page__mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+@media (min-width: 768px) {
+  .search-page__mobile {
+    display: none;
+  }
+}
+
+.search-page__desktop {
+  display: none;
+}
+@media (min-width: 768px) {
+  .search-page__desktop {
+    display: block;
+  }
+}
+
+.search-page__section {
+  min-width: 0;
+}
+
+.search-page__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: var(--ph-space-3);
+}
+
+.search-page__section-title {
+  margin-bottom: var(--ph-space-3);
+  font-family: var(--ph-font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: rgb(var(--color-content));
+}
+.search-page__section-head .search-page__section-title {
+  margin-bottom: 0;
+}
+
+.search-page__section-meta {
+  font-size: 0.75rem;
+  color: rgb(var(--color-content-muted));
+}
+
+.search-page__carousel {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--ph-space-4);
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--ph-space-4));
+  padding-block: var(--ph-space-1) var(--ph-space-2);
+  -webkit-overflow-scrolling: touch;
+}
+.search-page__carousel::-webkit-scrollbar {
+  display: none;
+}
+.search-page__carousel--poems {
+  gap: 1rem;
+  align-items: stretch;
+}
+
+/* Real flex spacers — padding-inline collapses on overflow-x flex rows. */
+/* Negative margin cancels `gap` so the first/last card align with page inset. */
+.search-page__carousel-spacer {
+  flex: 0 0 var(--ph-space-4);
+  width: var(--ph-space-4);
+  min-width: var(--ph-space-4);
+  height: 1px;
+  pointer-events: none;
+}
+.search-page__carousel-spacer:first-child {
+  margin-inline-end: -0.75rem;
+}
+.search-page__carousel-spacer:last-child {
+  margin-inline-start: -0.75rem;
+}
+
+.search-page__carousel--poems .search-page__carousel-spacer:first-child {
+  margin-inline-end: -1rem;
+}
+.search-page__carousel--poems .search-page__carousel-spacer:last-child {
+  margin-inline-start: -1rem;
+}
+
+.search-page__poet-chip {
+  display: inline-flex;
+  width: 7.5rem;
+  min-height: 2.75rem;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  scroll-snap-align: start;
+  border-radius: var(--ph-radius-lg);
+  border: 1px solid rgb(var(--color-edge-subtle));
+  background-color: rgb(var(--color-surface-raised));
+  padding: var(--ph-space-3);
+  text-align: center;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.search-page__poet-chip:hover {
+  border-color: rgb(var(--color-edge));
+  box-shadow: var(--shadow-ds-card);
+}
+
+.search-page__poet-avatar {
+  height: 3.5rem;
+  width: 3.5rem;
+  border-radius: var(--ph-radius-full);
+  object-fit: cover;
+  box-shadow: 0 0 0 2px rgb(var(--color-edge-subtle));
+}
+
+.search-page__poet-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--ph-font-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: rgb(var(--color-content));
+}
+
+.search-page__poet-count {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  color: rgb(var(--color-content-muted));
+}
+
+.search-page__poem-slide {
+  flex: 0 0 min(82vw, 18rem);
+  width: min(82vw, 18rem);
+  scroll-snap-align: start;
+}
+.search-page__poem-slide > * {
+  height: 100%;
+}
+
+.search-page__grid {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .search-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .search-page__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

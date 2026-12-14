@@ -30,12 +30,12 @@ useHead({ title: 'Frontend — Poetry Unfolds documentation' })
       <h2>Styling & design system</h2>
       <ul>
         <li>
-          <strong>SCSS</strong> — <code>assets/scss/main.scss</code> (preflight, tokens, design
-          system, BEM partials)
+          <strong>CSS</strong> — <code>assets/css/main.css</code> (preflight, tokens, design system,
+          BEM partials; plain CSS with custom properties)
         </li>
         <li>
           <strong>Tokens</strong> — <code>assets/css/color-schemes.css</code> +
-          <code>assets/scss/design-system/_tokens.scss</code>
+          <code>assets/css/design-system/tokens.css</code>
         </li>
         <li>
           <strong>Color schemes</strong> — reader themes (<code>assets/css/color-schemes.css</code>,
