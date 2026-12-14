@@ -366,6 +366,8 @@ export default defineNuxtConfig({
       /** Email allowed to save site-wide Instagram carousel defaults (theme, font, verse layout, CTA, keywords). */
       carouselDefaultsAdminEmail:
         process.env.NUXT_PUBLIC_CAROUSEL_DEFAULTS_ADMIN_EMAIL || CAROUSEL_DEFAULTS_ADMIN_EMAIL,
+      /** Vercel Speed Insights script is only served on Vercel deployments (VERCEL=1 at build). */
+      speedInsights: process.env.VERCEL === '1',
     },
   },
 
