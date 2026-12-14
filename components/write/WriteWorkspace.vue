@@ -1580,3 +1580,5 @@ onUnmounted(() => {
     </template>
   </div>
 </template>
+
+<style src="./WriteWorkspace.css"></style>

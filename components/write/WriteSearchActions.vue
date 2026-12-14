@@ -46,3 +46,5 @@ const { t } = useI18n()
     {{ t('write.searchBtn') }}
   </button>
 </template>
+
+<style src="./WriteSearchActions.css"></style>

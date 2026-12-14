@@ -1112,3 +1112,5 @@ onUnmounted(() => {
     </div>
   </Teleport>
 </template>
+
+<style src="./WriteToolsBar.css"></style>

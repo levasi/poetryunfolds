@@ -1,6 +1,6 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
-import WriteSearchActions from '~/components/write/WriteSearchActions.vue'
+import WriteSearchActions from './WriteSearchActions.vue'
 
 describe('WriteSearchActions', () => {
   it('disables search until canSearch is true', async () => {

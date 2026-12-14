@@ -53,8 +53,6 @@
 @import './components/reader-settings.css';
 @import './components/search-bar.css';
 @import './components/tag-badge.css';
-@import './components/write-editor.css';
-@import './components/write-tools.css';
 
 /* pages */
 @import './pages/home.css';
@@ -68,7 +66,6 @@
 @import './pages/account.css';
 @import './pages/admin.css';
 @import './pages/docs.css';
-@import './pages/write.css';
 
 /* base */
 @import './custom.css';
