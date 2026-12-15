@@ -1,37 +1,63 @@
 // GET /api/auth/google/callback — OAuth redirect from Google
 import { UserRole } from '@prisma/client'
-import { deleteCookie, getCookie, getQuery, sendRedirect } from 'h3'
+import type { H3Event } from 'h3'
+import { deleteCookie, getCookie, getQuery, sendRedirect, setHeader } from 'h3'
 import { prisma } from '~/server/utils/prisma'
 import { setSessionCookie, signUserToken, USER_TOKEN_COOKIE } from '~/server/utils/auth'
 import { exchangeGoogleCode, fetchGoogleUserInfo } from '~/server/utils/googleOAuth'
 import { normalizeRole } from '~/utils/auth/roles'
 import { getAppBaseUrl } from '~/server/utils/appBaseUrl'
 import { getGoogleOAuthCredentials } from '~/server/utils/googleOAuthConfig'
+import {
+  GOOGLE_AUTH_MESSAGE_TYPE,
+  isValidAuthAttemptId,
+  renderGoogleAuthPopupHtml,
+} from '~/utils/auth/googlePopup'
 
 const STATE_COOKIE = 'oauth_google_state'
 const REDIRECT_COOKIE = 'oauth_google_redirect'
+const POPUP_COOKIE = 'oauth_google_popup'
+
+/** Popup flow: hand the result to the opener and close. Redirect flow: plain 302. */
+function finish(event: H3Event, popupAttempt: string | null, path: string, error?: string) {
+  const url = `${getAppBaseUrl(event)}${error ? `/login?error=${error}` : path}`
+  if (!popupAttempt) return sendRedirect(event, url, 302)
+  setHeader(event, 'Content-Type', 'text/html; charset=utf-8')
+  setHeader(event, 'Cache-Control', 'no-store')
+  return renderGoogleAuthPopupHtml(
+    error
+      ? { type: GOOGLE_AUTH_MESSAGE_TYPE, attempt: popupAttempt, ok: false, error }
+      : { type: GOOGLE_AUTH_MESSAGE_TYPE, attempt: popupAttempt, ok: true },
+    url,
+  )
+}
 
 export default defineEventHandler(async (event) => {
+  const popupRaw = getCookie(event, POPUP_COOKIE)
+  deleteCookie(event, POPUP_COOKIE, { path: '/' })
+  const popupAttempt = isValidAuthAttemptId(popupRaw) ? popupRaw : null
+  const fail = (error: string) => finish(event, popupAttempt, '/', error)
+
   const { clientId, clientSecret } = getGoogleOAuthCredentials()
   if (!clientId || !clientSecret) {
-    return sendRedirect(event, `${getAppBaseUrl(event)}/login?error=google_config`, 302)
+    return fail('google_config')
   }
 
   const q = getQuery(event)
   if (q.error) {
-    return sendRedirect(event, `${getAppBaseUrl(event)}/login?error=google_denied`, 302)
+    return fail('google_denied')
   }
 
   const code = typeof q.code === 'string' ? q.code : ''
   const state = typeof q.state === 'string' ? q.state : ''
   if (!code || !state) {
-    return sendRedirect(event, `${getAppBaseUrl(event)}/login?error=google_invalid`, 302)
+    return fail('google_invalid')
   }
 
   const cookieState = getCookie(event, STATE_COOKIE)
   deleteCookie(event, STATE_COOKIE, { path: '/' })
   if (!cookieState || cookieState !== state) {
-    return sendRedirect(event, `${getAppBaseUrl(event)}/login?error=google_state`, 302)
+    return fail('google_state')
   }
 
   const redirectRaw = getCookie(event, REDIRECT_COOKIE)
@@ -58,18 +84,18 @@ export default defineEventHandler(async (event) => {
     })
     accessToken = tokens.access_token
   } catch {
-    return sendRedirect(event, `${getAppBaseUrl(event)}/login?error=google_token`, 302)
+    return fail('google_token')
   }
 
   let info
   try {
     info = await fetchGoogleUserInfo(accessToken)
   } catch {
-    return sendRedirect(event, `${getAppBaseUrl(event)}/login?error=google_profile`, 302)
+    return fail('google_profile')
   }
 
   if (!info.email_verified) {
-    return sendRedirect(event, `${getAppBaseUrl(event)}/login?error=google_unverified`, 302)
+    return fail('google_unverified')
   }
 
   const email = info.email.trim().toLowerCase()
@@ -116,5 +142,5 @@ export default defineEventHandler(async (event) => {
 
   setSessionCookie(event, USER_TOKEN_COOKIE, token)
 
-  return sendRedirect(event, `${getAppBaseUrl(event)}${redirectPath}`, 302)
+  return finish(event, popupAttempt, redirectPath)
 })

@@ -1,20 +1,40 @@
-// GET /api/auth/google — start Google OAuth (redirect)
+// GET /api/auth/google — start Google OAuth (redirect, or popup when ?popup=<attempt>)
 import { randomBytes } from 'node:crypto'
-import { getQuery, sendRedirect, setCookie } from 'h3'
+import { deleteCookie, getQuery, sendRedirect, setCookie, setHeader } from 'h3'
 import { getAppBaseUrl } from '~/server/utils/appBaseUrl'
 import { getGoogleOAuthCredentials } from '~/server/utils/googleOAuthConfig'
+import {
+  GOOGLE_AUTH_MESSAGE_TYPE,
+  isValidAuthAttemptId,
+  renderGoogleAuthPopupHtml,
+} from '~/utils/auth/googlePopup'
 
 const STATE_COOKIE = 'oauth_google_state'
 const REDIRECT_COOKIE = 'oauth_google_redirect'
+const POPUP_COOKIE = 'oauth_google_popup'
 const COOKIE_MAX_AGE = 60 * 10
 
 export default defineEventHandler(async (event) => {
+  const q = getQuery(event)
+  const popupAttempt = isValidAuthAttemptId(q.popup) ? q.popup : null
+
   const { clientId, clientSecret } = getGoogleOAuthCredentials()
   if (!clientId || !clientSecret) {
+    if (popupAttempt) {
+      setHeader(event, 'Content-Type', 'text/html; charset=utf-8')
+      return renderGoogleAuthPopupHtml(
+        {
+          type: GOOGLE_AUTH_MESSAGE_TYPE,
+          attempt: popupAttempt,
+          ok: false,
+          error: 'google_config',
+        },
+        `${getAppBaseUrl(event)}/login?error=google_config`,
+      )
+    }
     return sendRedirect(event, `${getAppBaseUrl(event)}/login?error=google_config`, 302)
   }
 
-  const q = getQuery(event)
   const redirectAfter =
     typeof q.redirect === 'string' && q.redirect.startsWith('/') ? q.redirect : '/'
 
@@ -28,6 +48,8 @@ export default defineEventHandler(async (event) => {
   }
   setCookie(event, STATE_COOKIE, state, cookieOpts)
   setCookie(event, REDIRECT_COOKIE, encodeURIComponent(redirectAfter), cookieOpts)
+  if (popupAttempt) setCookie(event, POPUP_COOKIE, popupAttempt, cookieOpts)
+  else deleteCookie(event, POPUP_COOKIE, { path: '/' })
 
   const base = getAppBaseUrl(event)
   const redirectUri = `${base}/api/auth/google/callback`

@@ -13,6 +13,7 @@ export async function useGoogleAuthPage() {
   const { t } = useI18n()
   const { isLoggedIn, loginWithGoogle } = useAuth()
   const route = useRoute()
+  const router = useRouter()
 
   const { data: googleConfig } = await useFetch<{ enabled: boolean }>('/api/auth/google-config', {
     key: 'auth-google-config',
@@ -30,7 +31,14 @@ export async function useGoogleAuthPage() {
 
   function startGoogle() {
     const redirect = (route.query.redirect as string) || '/'
-    loginWithGoogle(redirect.startsWith('/') ? redirect : '/')
+    const query = { ...route.query }
+    if ('error' in query) {
+      delete query.error
+      void router.replace({ query })
+    }
+    loginWithGoogle(redirect.startsWith('/') ? redirect : '/', {
+      onError: (error) => void router.replace({ query: { ...query, error } }),
+    })
   }
 
   return { googleEnabled, googleError, startGoogle }

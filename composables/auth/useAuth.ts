@@ -1,5 +1,19 @@
 import type { Role } from '~/utils/auth/roles'
 import { getFetchErrorMessage } from '~/utils/site/fetchApiError'
+import {
+  buildGoogleAuthStartUrl,
+  createAuthAttemptId,
+  GOOGLE_AUTH_CHANNEL,
+  GOOGLE_AUTH_POPUP_NAME,
+  googleAuthPopupFeatures,
+  isGoogleAuthMessage,
+  type GoogleAuthMessage,
+} from '~/utils/auth/googlePopup'
+
+/** Stop listening for a popup result after this long (user abandoned the popup). */
+const GOOGLE_POPUP_TIMEOUT_MS = 10 * 60 * 1000
+
+let stopPendingGoogleAttempt: (() => void) | null = null
 
 // User auth composable
 export interface AuthUser {
@@ -89,12 +103,67 @@ export function useAuth() {
 
   const isLoggedIn = computed(() => user.value !== null)
 
-  /** Full-page navigation to Google OAuth (sets session cookie on return). */
-  function loginWithGoogle(redirectPath = '/') {
+  /**
+   * Google OAuth in a popup window; on success the session cookie is set, the user is
+   * reloaded and we navigate to `redirectPath`. Falls back to a full-page redirect when
+   * the popup is blocked (or on the server).
+   */
+  function loginWithGoogle(
+    redirectPath = '/',
+    options: { onError?: (error: string) => void } = {},
+  ) {
     const path = redirectPath.startsWith('/') ? redirectPath : '/'
-    const url = `/api/auth/google?redirect=${encodeURIComponent(path)}`
-    if (import.meta.client) window.location.assign(url)
-    else return navigateTo(url, { external: true })
+    if (!import.meta.client) return navigateTo(buildGoogleAuthStartUrl(path), { external: true })
+
+    stopPendingGoogleAttempt?.()
+    const attempt = createAuthAttemptId()
+    const popup = window.open(
+      buildGoogleAuthStartUrl(path, attempt),
+      GOOGLE_AUTH_POPUP_NAME,
+      googleAuthPopupFeatures(),
+    )
+    if (!popup) {
+      window.location.assign(buildGoogleAuthStartUrl(path))
+      return
+    }
+    popup.focus()
+
+    let channel: BroadcastChannel | null = null
+    let timer: ReturnType<typeof setTimeout> | null = null
+
+    const stop = () => {
+      window.removeEventListener('message', onWindowMessage)
+      channel?.close()
+      channel = null
+      if (timer) clearTimeout(timer)
+      timer = null
+      if (stopPendingGoogleAttempt === stop) stopPendingGoogleAttempt = null
+    }
+
+    const handle = async (data: unknown) => {
+      if (!isGoogleAuthMessage(data) || data.attempt !== attempt) return
+      stop()
+      const message: GoogleAuthMessage = data
+      if (message.ok) {
+        await fetchMe()
+        await navigateTo(path)
+      } else {
+        options.onError?.(message.error)
+      }
+    }
+
+    function onWindowMessage(event: MessageEvent) {
+      if (event.origin !== window.location.origin) return
+      void handle(event.data)
+    }
+
+    window.addEventListener('message', onWindowMessage)
+    if (typeof BroadcastChannel !== 'undefined') {
+      channel = new BroadcastChannel(GOOGLE_AUTH_CHANNEL)
+      channel.onmessage = (event) => void handle(event.data)
+    }
+    timer = setTimeout(stop, GOOGLE_POPUP_TIMEOUT_MS)
+    stopPendingGoogleAttempt = stop
   }
 
   return { user, loading, isLoggedIn, fetchMe, register, login, logout, loginWithGoogle }
